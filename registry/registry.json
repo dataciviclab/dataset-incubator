@@ -105,6 +105,18 @@
         "start": 2016,
         "end": 2025
       },
+      "partitions": {
+        "2016": 164195,
+        "2017": 163326,
+        "2018": 174254,
+        "2019": 176770,
+        "2020": 171006,
+        "2021": 169304,
+        "2022": 172304,
+        "2023": 174595,
+        "2024": 177749,
+        "2025": 177635
+      },
       "columns": [
         {
           "name": "anno",
@@ -218,11 +230,10 @@
         "aifa_spesa_consumo__mart_trend_regione"
       ],
       "last_run": {
-        "at": "2026-11-17T17:49:42.081652+00:00",
+        "at": "2026-11-29T22:15:59.886888+00:00",
         "year": 2025,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/aifa_spesa_consumo/*/aifa_spesa_consumo_*_clean.parquet"
+      }
     },
     {
       "slug": "ameco",
@@ -865,6 +876,21 @@
         "start": 2012,
         "end": 2024
       },
+      "partitions": {
+        "2012": 15620,
+        "2013": 15792,
+        "2014": 15696,
+        "2015": 15591,
+        "2016": 14523,
+        "2017": 13105,
+        "2018": 12962,
+        "2019": 20587,
+        "2020": 20526,
+        "2021": 22121,
+        "2022": 23879,
+        "2023": 24374,
+        "2024": 24813
+      },
       "columns": [
         {
           "name": "anno_riferimento",
@@ -1024,11 +1050,10 @@
         "bdap_lea__mart_totale_ente"
       ],
       "last_run": {
-        "at": "2026-11-09T16:04:53.655023+00:00",
+        "at": "2026-11-29T22:18:04.461565+00:00",
         "year": 2024,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/bdap_lea/*/bdap_lea_*_clean.parquet"
+      }
     },
     {
       "slug": "bdap_ssn_ce_per_ente",
@@ -1980,6 +2005,23 @@
         "start": 2010,
         "end": 2024
       },
+      "partitions": {
+        "2010": 42130,
+        "2011": 42075,
+        "2012": 41733,
+        "2013": 41209,
+        "2014": 41437,
+        "2015": 40700,
+        "2016": 41059,
+        "2017": 39929,
+        "2018": 39564,
+        "2019": 40599,
+        "2020": 39943,
+        "2021": 40897,
+        "2022": 40627,
+        "2023": 40376,
+        "2024": 40521
+      },
       "columns": [
         {
           "name": "anno",
@@ -2130,11 +2172,10 @@
         "dipendenti_pubblici__mart_tipo_istituzione"
       ],
       "last_run": {
-        "at": "2026-11-05T12:52:03.393705+00:00",
+        "at": "2026-11-29T22:23:17.982306+00:00",
         "year": 2024,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/dipendenti_pubblici/*/dipendenti_pubblici_*_clean.parquet"
+      }
     },
     {
       "slug": "eu_call_open",
@@ -3065,6 +3106,9 @@
         "start": 1990,
         "end": 2024
       },
+      "partitions": {
+        "2024": 35
+      },
       "columns": [
         {
           "name": "anno",
@@ -3109,11 +3153,10 @@
         "ispra_emissioni_ghg__mart_trend_settori"
       ],
       "last_run": {
-        "at": "2026-11-11T13:51:40.358020+00:00",
+        "at": "2026-11-29T22:16:16.017628+00:00",
         "year": 2024,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/ispra_emissioni_ghg/2024/ispra_emissioni_ghg_2024_clean.parquet"
+      }
     },
     {
       "slug": "istat_abitazioni_censimento",
@@ -3563,6 +3606,9 @@
         "start": 2003,
         "end": 2024
       },
+      "partitions": {
+        "2023": 968
+      },
       "columns": [
         {
           "name": "regione_codice",
@@ -3608,11 +3654,10 @@
         "istat_gini_regionale__mart_gini_regionale"
       ],
       "last_run": {
-        "at": "2026-10-11T18:43:30.225986+00:00",
+        "at": "2026-11-29T22:26:57.686001+00:00",
         "year": 2023,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/istat_gini_regionale/2023/istat_gini_regionale_2023_clean.parquet"
+      }
     },
     {
       "slug": "istat_housing_crowding",
@@ -3629,6 +3674,9 @@
       "period": {
         "start": 2004,
         "end": 2025
+      },
+      "partitions": {
+        "2024": 990
       },
       "columns": [
         {
@@ -3786,11 +3834,10 @@
         "istat_housing_crowding__mart_crowding_tenure_italy"
       ],
       "last_run": {
-        "at": "2026-10-11T20:51:53.373119+00:00",
+        "at": "2026-11-29T22:25:39.956477+00:00",
         "year": 2024,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/istat_housing_crowding/2024/istat_housing_crowding_2024_clean.parquet"
+      }
     },
     {
       "slug": "istat_ipab_aree",
@@ -3807,6 +3854,9 @@
       "period": {
         "start": 2010,
         "end": 2025
+      },
+      "partitions": {
+        "2024": 1024
       },
       "columns": [
         {
@@ -3843,7 +3893,8 @@
           "name": "trimestre",
           "type": "VARCHAR",
           "role": "dimension",
-          "description": "Trimestre di riferimento (YYYY-QQ)"
+          "description": "Trimestre di riferimento (YYYY-QQ)",
+          "semantic_type": "quarter"
         },
         {
           "name": "indice_prezzi",
@@ -3856,11 +3907,10 @@
         "istat_ipab_aree__ipab_aree"
       ],
       "last_run": {
-        "at": "2026-10-11T18:43:34.708034+00:00",
+        "at": "2026-11-29T22:26:55.131437+00:00",
         "year": 2024,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/istat_ipab_aree/2024/istat_ipab_aree_2024_clean.parquet"
+      }
     },
     {
       "slug": "istat_migrazioni",
@@ -4243,6 +4293,9 @@
         "start": 1995,
         "end": 2024
       },
+      "partitions": {
+        "2024": 10584
+      },
       "columns": [
         {
           "name": "territorio_codice",
@@ -4304,11 +4357,10 @@
         "istat_pil_territoriale__pil_territoriale"
       ],
       "last_run": {
-        "at": "2026-10-11T21:03:21.839119+00:00",
+        "at": "2026-11-29T22:23:39.258692+00:00",
         "year": 2024,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/istat_pil_territoriale/2024/istat_pil_territoriale_2024_clean.parquet"
+      }
     },
     {
       "slug": "istat_presidi_residenziali",
@@ -6425,6 +6477,15 @@
         "start": 2019,
         "end": 2025
       },
+      "partitions": {
+        "2019": 803354,
+        "2020": 799314,
+        "2021": 798203,
+        "2022": 798304,
+        "2023": 798001,
+        "2024": 797900,
+        "2025": 797496
+      },
       "columns": [
         {
           "name": "anno",
@@ -6570,11 +6631,10 @@
         "popolazione_istat_comunale_2019_2025__popolazione_indicatori"
       ],
       "last_run": {
-        "at": "2026-07-30T18:27:19.148801+00:00",
+        "at": "2026-11-29T22:29:47.565596+00:00",
         "year": 2025,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/popolazione_istat_comunale_2019_2025/*/popolazione_istat_comunale_2019_2025_*_clean.parquet"
+      }
     },
     {
       "slug": "posti_letto_stabilimento",
