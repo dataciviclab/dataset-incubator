@@ -7786,6 +7786,12 @@
         "start": 2020,
         "end": 2023
       },
+      "partitions": {
+        "2020": 37056,
+        "2021": 43815,
+        "2022": 44211,
+        "2023": 47882
+      },
       "columns": [
         {
           "name": "id_notice_cn",
@@ -7802,13 +7808,13 @@
         {
           "name": "anno_pubblicazione",
           "type": "INTEGER",
-          "role": "dimension",
+          "role": "metric",
           "description": "Anno di pubblicazione del bando"
         },
         {
           "name": "id_tipo_notice",
           "type": "INTEGER",
-          "role": "dimension",
+          "role": "metric",
           "description": "Tipo di notice (2=Contract Notice)"
         },
         {
@@ -7826,7 +7832,7 @@
         {
           "name": "flag_cancellato",
           "type": "BOOLEAN",
-          "role": "metric",
+          "role": "dimension",
           "description": "Bando cancellato"
         },
         {
@@ -7838,13 +7844,13 @@
         {
           "name": "future_can_id",
           "type": "BIGINT",
-          "role": "dimension",
+          "role": "metric",
           "description": "ID della future Contract Award Notice collegata"
         },
         {
           "name": "flag_future_can_estimated",
           "type": "BOOLEAN",
-          "role": "metric",
+          "role": "dimension",
           "description": "Future CAN ID è stimato"
         },
         {
@@ -7905,7 +7911,7 @@
         {
           "name": "tipo_stazione_appaltante",
           "type": "INTEGER",
-          "role": "dimension",
+          "role": "metric",
           "description": "Tipo di stazione (codice: 1=Ministero, 3=Ente locale, ...)"
         },
         {
@@ -8019,7 +8025,7 @@
         {
           "name": "lotti_presentati",
           "type": "VARCHAR",
-          "role": "metric",
+          "role": "dimension",
           "description": "Lotti per cui sono state presentate offerte"
         },
         {
@@ -8173,7 +8179,14 @@
           "description": "Appalto ricorrente"
         }
       ],
-      "location": "gs://dataciviclab-clean/ted_contract_notices/*/ted_contract_notices_*_clean.parquet"
+      "mart_refs": [
+        "ted_contract_notices__mart_bandi_ue_italia"
+      ],
+      "last_run": {
+        "at": "2026-11-29T22:09:43.924988+00:00",
+        "year": 2020,
+        "status": "SUCCESS"
+      }
     }
   ],
   "marts": [
