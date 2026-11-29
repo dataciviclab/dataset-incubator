@@ -1046,6 +1046,21 @@
         "start": 2012,
         "end": 2024
       },
+      "partitions": {
+        "2012": 74867,
+        "2013": 75488,
+        "2014": 74983,
+        "2015": 74708,
+        "2016": 69847,
+        "2017": 64152,
+        "2018": 64359,
+        "2019": 71162,
+        "2020": 71781,
+        "2021": 71711,
+        "2022": 74546,
+        "2023": 75943,
+        "2024": 76124
+      },
       "columns": [
         {
           "name": "anno",
@@ -1136,11 +1151,10 @@
         "bdap_ssn_ce_per_ente__mart_conto_economico_ente"
       ],
       "last_run": {
-        "at": "2026-11-09T15:58:25.966125+00:00",
+        "at": "2026-11-29T21:16:34.845930+00:00",
         "year": 2024,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/bdap_ssn_ce_per_ente/*/bdap_ssn_ce_per_ente_*_clean.parquet"
+      }
     },
     {
       "slug": "bdap_ssn_conto_economico",
@@ -1157,6 +1171,21 @@
       "period": {
         "start": 2012,
         "end": 2024
+      },
+      "partitions": {
+        "2012": 7086,
+        "2013": 7161,
+        "2014": 7191,
+        "2015": 7278,
+        "2016": 7288,
+        "2017": 7262,
+        "2018": 7346,
+        "2019": 8056,
+        "2020": 8111,
+        "2021": 7795,
+        "2022": 8172,
+        "2023": 8149,
+        "2024": 8144
       },
       "columns": [
         {
@@ -1221,11 +1250,10 @@
         "bdap_ssn_conto_economico__mart_composizione_regionale"
       ],
       "last_run": {
-        "at": "2026-11-08T11:58:32.576088+00:00",
+        "at": "2026-11-29T21:11:06.591402+00:00",
         "year": 2024,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/bdap_ssn_conto_economico/*/bdap_ssn_conto_economico_*_clean.parquet"
+      }
     },
     {
       "slug": "bdap_ssn_sp_per_ente",
@@ -1244,6 +1272,21 @@
       "period": {
         "start": 2012,
         "end": 2024
+      },
+      "partitions": {
+        "2012": 36465,
+        "2013": 37045,
+        "2014": 36743,
+        "2015": 36458,
+        "2016": 34116,
+        "2017": 31530,
+        "2018": 31292,
+        "2019": 33423,
+        "2020": 33753,
+        "2021": 33980,
+        "2022": 35118,
+        "2023": 35836,
+        "2024": 36097
       },
       "columns": [
         {
@@ -1335,11 +1378,10 @@
         "bdap_ssn_sp_per_ente__mart_patrimonio_ente"
       ],
       "last_run": {
-        "at": "2026-11-09T14:39:06.825568+00:00",
+        "at": "2026-11-29T21:19:35.258505+00:00",
         "year": 2024,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/bdap_ssn_sp_per_ente/*/bdap_ssn_sp_per_ente_*_clean.parquet"
+      }
     },
     {
       "slug": "bdap_ssn_stato_patrimoniale",
@@ -1357,6 +1399,21 @@
       "period": {
         "start": 2012,
         "end": 2024
+      },
+      "partitions": {
+        "2012": 3648,
+        "2013": 3678,
+        "2014": 3749,
+        "2015": 3756,
+        "2016": 3751,
+        "2017": 3735,
+        "2018": 3716,
+        "2019": 3980,
+        "2020": 3999,
+        "2021": 4001,
+        "2022": 3976,
+        "2023": 4013,
+        "2024": 4014
       },
       "columns": [
         {
@@ -1426,11 +1483,10 @@
         "bdap_ssn_stato_patrimoniale__mart_patrimonio_regionale"
       ],
       "last_run": {
-        "at": "2026-11-09T11:20:26.520373+00:00",
+        "at": "2026-11-29T21:20:25.503925+00:00",
         "year": 2024,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/bdap_ssn_stato_patrimoniale/*/bdap_ssn_stato_patrimoniale_*_clean.parquet"
+      }
     },
     {
       "slug": "centri_accoglienza_italia",
@@ -3074,6 +3130,9 @@
         "start": 2019,
         "end": 2023
       },
+      "partitions": {
+        "2026": 96464
+      },
       "columns": [
         {
           "name": "anno",
@@ -3128,11 +3187,10 @@
         "istat_abitazioni_censimento__mart_affitto_2019"
       ],
       "last_run": {
-        "at": "2026-11-22T22:19:40.348159+00:00",
+        "at": "2026-11-29T21:28:17.400654+00:00",
         "year": 2026,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/istat_abitazioni_censimento/2026/istat_abitazioni_censimento_2026_clean.parquet"
+      }
     },
     {
       "slug": "istat_asia_imprese_addetti",
@@ -3230,6 +3288,9 @@
         "start": 2018,
         "end": 2024
       },
+      "partitions": {
+        "2024": 1558872
+      },
       "columns": [
         {
           "name": "data_type",
@@ -3283,11 +3344,10 @@
         "istat_asia_ul__mart_asia_ul_comuni"
       ],
       "last_run": {
-        "at": "2026-11-11T13:51:42.987612+00:00",
+        "at": "2026-11-29T21:20:29.757294+00:00",
         "year": 2024,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/istat_asia_ul/2024/istat_asia_ul_2024_clean.parquet"
+      }
     },
     {
       "slug": "istat_cittadinanze",
@@ -3304,6 +3364,9 @@
       "period": {
         "start": 2012,
         "end": 2025
+      },
+      "partitions": {
+        "2026": 6923
       },
       "columns": [
         {
@@ -3364,11 +3427,10 @@
         "istat_cittadinanze__mart_cittadinanze_serie"
       ],
       "last_run": {
-        "at": "2026-11-11T14:00:09.473051+00:00",
+        "at": "2026-11-29T21:27:55.791290+00:00",
         "year": 2026,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/istat_cittadinanze/2026/istat_cittadinanze_2026_clean.parquet"
+      }
     },
     {
       "slug": "istat_elenco_comuni",
@@ -4057,6 +4119,9 @@
         "start": 2021,
         "end": 2021
       },
+      "partitions": {
+        "2026": 665175
+      },
       "columns": [
         {
           "name": "motivo",
@@ -4084,11 +4149,10 @@
         "istat_pendolarismo_od__mart_flussi_top"
       ],
       "last_run": {
-        "at": "2026-11-23T12:45:14.019025+00:00",
+        "at": "2026-11-29T21:29:27.465500+00:00",
         "year": 2026,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/istat_pendolarismo_od/2026/istat_pendolarismo_od_2026_clean.parquet"
+      }
     },
     {
       "slug": "istat_permessi",
@@ -4862,7 +4926,12 @@
         "malasanita_compose__mart_compose_regioni_v1",
         "malasanita_compose__mart_compose_regioni_v2",
         "malasanita_compose__mart_compose_regioni_v3"
-      ]
+      ],
+      "last_run": {
+        "at": "2026-11-29T21:32:05.568749+00:00",
+        "year": 2022,
+        "status": "SUCCESS"
+      }
     },
     {
       "slug": "mase_consumi_petroliferi",
@@ -4934,6 +5003,9 @@
         "start": 2004,
         "end": 2025
       },
+      "partitions": {
+        "2025": 7104
+      },
       "columns": [
         {
           "name": "anno",
@@ -4971,11 +5043,10 @@
         "mase_gas_consumi__mart_trend_provincia"
       ],
       "last_run": {
-        "at": "2026-11-04T15:29:42.046256+00:00",
+        "at": "2026-11-29T21:02:46.416382+00:00",
         "year": 2025,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/mase_gas_consumi/2025/mase_gas_consumi_2025_clean.parquet"
+      }
     },
     {
       "slug": "mase_gas_import",
@@ -4992,6 +5063,9 @@
       "period": {
         "start": 1990,
         "end": 2024
+      },
+      "partitions": {
+        "2024": 3984
       },
       "columns": [
         {
@@ -5029,11 +5103,10 @@
         "mase_gas_import__mart_concentrazione"
       ],
       "last_run": {
-        "at": "2026-11-04T15:30:19.409461+00:00",
+        "at": "2026-11-29T21:03:30.268203+00:00",
         "year": 2024,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/mase_gas_import/2024/mase_gas_import_2024_clean.parquet"
+      }
     },
     {
       "slug": "mase_prezzi_carburanti_mensili",
@@ -5865,6 +5938,9 @@
         "start": 2022,
         "end": 2022
       },
+      "partitions": {
+        "2022": 31522
+      },
       "columns": [
         {
           "name": "anno",
@@ -5944,11 +6020,10 @@
         "mortalita_istat_evitabile__mart_regioni_v3"
       ],
       "last_run": {
-        "at": "2026-11-17T18:05:15.152275+00:00",
+        "at": "2026-11-29T21:28:07.196953+00:00",
         "year": 2022,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/mortalita_istat_evitabile/2022/mortalita_istat_evitabile_2022_clean.parquet"
+      }
     },
     {
       "slug": "oneri_pensioni_pa",
@@ -6225,6 +6300,9 @@
         "start": 2010,
         "end": 2021
       },
+      "partitions": {
+        "2021": 18756
+      },
       "columns": [
         {
           "name": "prospetto",
@@ -6323,11 +6401,10 @@
         "personale_ssn__mart_personale_ssn_serie"
       ],
       "last_run": {
-        "at": "2026-11-06T22:12:55.630136+00:00",
+        "at": "2026-11-29T21:04:03.317275+00:00",
         "year": 2021,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/personale_ssn/2021/personale_ssn_2021_clean.parquet"
+      }
     },
     {
       "slug": "popolazione_istat_comunale_2019_2025",
@@ -6847,6 +6924,9 @@
         "start": 2018,
         "end": 2024
       },
+      "partitions": {
+        "2026": 6103
+      },
       "columns": [
         {
           "name": "anno",
@@ -6985,11 +7065,10 @@
         "sai_progetti_italia__progetti_regione"
       ],
       "last_run": {
-        "at": "2026-11-04T10:54:02.227574+00:00",
+        "at": "2026-11-29T21:03:53.918830+00:00",
         "year": 2026,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/sai_progetti_italia/2026/sai_progetti_italia_2026_clean.parquet"
+      }
     },
     {
       "slug": "sai_strutture_italia",
@@ -7005,6 +7084,9 @@
       "period": {
         "start": 2018,
         "end": 2024
+      },
+      "partitions": {
+        "2026": 46299
       },
       "columns": [
         {
@@ -7174,11 +7256,10 @@
         "sai_strutture_italia__strutture_regione"
       ],
       "last_run": {
-        "at": "2026-11-04T10:54:07.221172+00:00",
+        "at": "2026-11-29T21:03:58.894537+00:00",
         "year": 2026,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/sai_strutture_italia/2026/sai_strutture_italia_2026_clean.parquet"
+      }
     },
     {
       "slug": "sbarchi_migranti_italia",
@@ -7194,6 +7275,9 @@
       "period": {
         "start": 2019,
         "end": 2026
+      },
+      "partitions": {
+        "2026": 2465
       },
       "columns": [
         {
@@ -7225,11 +7309,10 @@
         "sbarchi_migranti_italia__mart_sbarchi_mensili"
       ],
       "last_run": {
-        "at": "2026-11-04T10:54:11.090447+00:00",
+        "at": "2026-11-29T21:04:02.722028+00:00",
         "year": 2026,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/sbarchi_migranti_italia/2026/sbarchi_migranti_italia_2026_clean.parquet"
+      }
     },
     {
       "slug": "strutture_asl",
@@ -7245,6 +7328,9 @@
       "period": {
         "start": 2022,
         "end": 2022
+      },
+      "partitions": {
+        "2022": 106
       },
       "columns": [
         {
@@ -7484,11 +7570,10 @@
         "strutture_asl__mart_regioni"
       ],
       "last_run": {
-        "at": "2026-07-31T20:04:02.821252+00:00",
+        "at": "2026-11-29T21:29:58.039507+00:00",
         "year": 2022,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/strutture_asl/2022/strutture_asl_2022_clean.parquet"
+      }
     },
     {
       "slug": "strutture_ricovero_asl",
@@ -7505,6 +7590,9 @@
       "period": {
         "start": 2022,
         "end": 2022
+      },
+      "partitions": {
+        "2022": 508
       },
       "columns": [
         {
@@ -7659,7 +7747,7 @@
         {
           "name": "codice_asl",
           "type": "BIGINT",
-          "role": "dimension",
+          "role": "metric",
           "description": "Codice Azienda Sanitaria Locale"
         },
         {
@@ -7669,7 +7757,14 @@
           "description": "Denominazione ASL"
         }
       ],
-      "location": "gs://dataciviclab-clean/strutture_ricovero_asl/2022/strutture_ricovero_asl_2022_clean.parquet"
+      "mart_refs": [
+        "strutture_ricovero_asl__mart_regioni"
+      ],
+      "last_run": {
+        "at": "2026-11-29T21:31:02.026008+00:00",
+        "year": 2022,
+        "status": "SUCCESS"
+      }
     },
     {
       "slug": "ted_contract_notices",
