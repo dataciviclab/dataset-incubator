@@ -29,10 +29,10 @@ import json
 import re
 import sys
 import urllib.parse
-import urllib.request
 from pathlib import Path
 
 import pandas as pd
+from lab_connectors.http import download
 
 API = "https://sisen.mase.gov.it/dgsaie/api/v1"
 FOLDER = "/sg_dgsaie/consumi_petroliferi/definitivi"
@@ -77,8 +77,10 @@ DETAIL_TOTALE = {"TOTALE", "TOTALE (A)", "TOTALE GASOLI", "T O T A L E"}
 
 
 def _fetch(url: str) -> bytes:
-    with urllib.request.urlopen(url, timeout=TIMEOUT) as response:
-        return response.read()
+    # La fonte MASE resetta le connessioni in modo intermittente: il run del
+    # 2026-11-29 è fallito con URLError/Connection reset su un solo documento.
+    # `download` porta retry + fallback TLS/proxy della libreria condivisa.
+    return download(url, timeout=TIMEOUT, max_retries=3)
 
 
 def _list_documents() -> list[dict]:
