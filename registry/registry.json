@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "dataset-incubator",
   "source_repo": "dataciviclab/dataset-incubator",
-  "updated_at": "2026-11-26",
+  "updated_at": "2026-11-29",
   "gcs": {
     "clean": "year"
   },
@@ -23,6 +23,9 @@
       "period": {
         "start": 2022,
         "end": 2024
+      },
+      "partitions": {
+        "2024": 713
       },
       "columns": [
         {
@@ -79,11 +82,10 @@
         "adm_accertato_accise__mart_trend_regioni"
       ],
       "last_run": {
-        "at": "2026-10-11T12:08:16.711204+00:00",
+        "at": "2026-11-29T20:39:46.272652+00:00",
         "year": 2024,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/adm_accertato_accise/2024/adm_accertato_accise_2024_clean.parquet"
+      }
     },
     {
       "slug": "aifa_spesa_consumo",
@@ -2760,6 +2762,9 @@
         "start": 2021,
         "end": 2025
       },
+      "partitions": {
+        "2026": 375046
+      },
       "columns": [
         {
           "name": "data_rilevazione",
@@ -2879,11 +2884,10 @@
         "inail_malattie_professionali__mart_genere"
       ],
       "last_run": {
-        "at": "2026-10-12T17:10:21.920145+00:00",
+        "at": "2026-11-29T20:47:58.773089+00:00",
         "year": 2026,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/inail_malattie_professionali/2026/inail_malattie_professionali_2026_clean.parquet"
+      }
     },
     {
       "slug": "inps_pensioni_trimestrale",
@@ -3864,6 +3868,9 @@
         "start": 2018,
         "end": 2025
       },
+      "partitions": {
+        "2025": 15118
+      },
       "columns": [
         {
           "name": "ref_area",
@@ -3926,11 +3933,10 @@
         "istat_occupazione_provinciale__mart_occupazione_provinciale"
       ],
       "last_run": {
-        "at": "2026-10-11T21:03:07.643067+00:00",
+        "at": "2026-11-29T20:40:07.872131+00:00",
         "year": 2025,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/istat_occupazione_provinciale/2025/istat_occupazione_provinciale_2025_clean.parquet"
+      }
     },
     {
       "slug": "istat_ospiti_presidi",
@@ -5034,6 +5040,9 @@
         "start": 1996,
         "end": 2026
       },
+      "partitions": {
+        "2026": 2290
+      },
       "columns": [
         {
           "name": "anno",
@@ -5092,11 +5101,10 @@
         "mase_prezzi_carburanti_mensili__mart_mensile_prodotto"
       ],
       "last_run": {
-        "at": "2026-10-11T13:08:24.435544+00:00",
+        "at": "2026-11-29T20:47:42.391125+00:00",
         "year": 2026,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/mase_prezzi_carburanti_mensili/2026/mase_prezzi_carburanti_mensili_2026_clean.parquet"
+      }
     },
     {
       "slug": "mase_prezzi_carburanti_settimanali",
@@ -5113,6 +5121,9 @@
       "period": {
         "start": 2005,
         "end": 2026
+      },
+      "partitions": {
+        "2026": 6936
       },
       "columns": [
         {
@@ -5166,11 +5177,10 @@
         "mase_prezzi_carburanti_settimanali__mart_tagli_accisa"
       ],
       "last_run": {
-        "at": "2026-10-11T13:08:31.866126+00:00",
+        "at": "2026-11-29T20:47:46.799240+00:00",
         "year": 2026,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/mase_prezzi_carburanti_settimanali/2026/mase_prezzi_carburanti_settimanali_2026_clean.parquet"
+      }
     },
     {
       "slug": "minlavoro_agevolazioni",
@@ -5189,6 +5199,9 @@
       "period": {
         "start": 2016,
         "end": 2024
+      },
+      "partitions": {
+        "2024": 2868
       },
       "columns": [
         {
@@ -5251,11 +5264,10 @@
         "minlavoro_agevolazioni__mart_agevolazioni_anno"
       ],
       "last_run": {
-        "at": "2026-10-12T10:39:03.514901+00:00",
+        "at": "2026-11-29T20:48:33.500257+00:00",
         "year": 2024,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/minlavoro_agevolazioni/2024/minlavoro_agevolazioni_2024_clean.parquet"
+      }
     },
     {
       "slug": "minlavoro_flussi",
@@ -5275,6 +5287,9 @@
       "period": {
         "start": 2019,
         "end": 2023
+      },
+      "partitions": {
+        "2023": 23598
       },
       "columns": [
         {
@@ -5301,7 +5316,8 @@
         {
           "name": "trimestre",
           "type": "VARCHAR",
-          "role": "dimension"
+          "role": "dimension",
+          "semantic_type": "quarter"
         },
         {
           "name": "geo_level",
@@ -5373,11 +5389,10 @@
         "minlavoro_flussi__mart_gap_genere"
       ],
       "last_run": {
-        "at": "2026-10-12T10:39:59.059592+00:00",
+        "at": "2026-11-29T20:49:40.259888+00:00",
         "year": 2023,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/minlavoro_flussi/2023/minlavoro_flussi_2023_clean.parquet"
+      }
     },
     {
       "slug": "mit_erp_interventi",
