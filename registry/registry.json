@@ -239,7 +239,10 @@
       "category": "economia",
       "period": {
         "start": 1960,
-        "end": 2027
+        "end": 2028
+      },
+      "partitions": {
+        "2026": 1542
       },
       "columns": [
         {
@@ -289,11 +292,10 @@
         "ameco__mart_sintesi_paese"
       ],
       "last_run": {
-        "at": "2026-10-11T20:10:02.198630+00:00",
+        "at": "2026-11-29T21:35:38.789051+00:00",
         "year": 2026,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/ameco/2026/ameco_2026_clean.parquet"
+      }
     },
     {
       "slug": "anpr_mobilita_residenziale",
@@ -4506,7 +4508,7 @@
         "istat_proiezioni_demografiche__mart_italia"
       ],
       "last_run": {
-        "at": "2026-11-29T20:55:20.991366+00:00",
+        "at": "2026-11-29T21:36:00.956735+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -4949,6 +4951,9 @@
         "start": 2002,
         "end": 2025
       },
+      "partitions": {
+        "2025": 2304
+      },
       "columns": [
         {
           "name": "anno",
@@ -4980,11 +4985,10 @@
         "mase_consumi_petroliferi__mart_stagionalita"
       ],
       "last_run": {
-        "at": "2026-11-04T15:29:03.653488+00:00",
+        "at": "2026-11-29T21:36:26.068881+00:00",
         "year": 2025,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/mase_consumi_petroliferi/2025/mase_consumi_petroliferi_2025_clean.parquet"
+      }
     },
     {
       "slug": "mase_gas_consumi",
@@ -5043,7 +5047,7 @@
         "mase_gas_consumi__mart_trend_provincia"
       ],
       "last_run": {
-        "at": "2026-11-29T21:02:46.416382+00:00",
+        "at": "2026-11-29T21:37:03.466567+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -5103,7 +5107,7 @@
         "mase_gas_import__mart_concentrazione"
       ],
       "last_run": {
-        "at": "2026-11-29T21:03:30.268203+00:00",
+        "at": "2026-11-29T21:37:40.111512+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
