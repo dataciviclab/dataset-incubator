@@ -1,7 +1,7 @@
 -- clean.sql — AMECO: previsioni macro della Commissione UE (Spring 2026)
 --
 -- Perimetro lean: 6 serie chiave × 6 paesi/aggregati.
--- Raw: 18 CSV wide (CODE, COUNTRY, SUB-CHAPTER, TITLE, UNIT, 1960..2027, Unnamed: 73).
+-- Raw: 18 CSV wide (CODE, COUNTRY, SUB-CHAPTER, TITLE, UNIT, 1960..2028, Unnamed: NN).
 -- Output: long format (paese × serie × anno).
 --
 -- Variante unità per serie (dal CODE: PAESE.a.b.UNIT.c.SERIES):
@@ -14,7 +14,11 @@
 
 WITH filtered AS (
     SELECT *
-    EXCLUDE ("SUB-CHAPTER", "Unnamed: 73")
+    -- La colonna residua dell'export si chiama `Unnamed: NN` con NN che cambia
+    -- quando la Commissione estende l'orizzonte (73 → 74 col bundle del
+    -- 2026-11-24, che aggiunge il 2028). Non si esclude per nome: il filtro
+    -- `anno ~ '^[0-9]{4}$'` la scarta comunque.
+    EXCLUDE ("SUB-CHAPTER")
     FROM raw_input
     WHERE
         -- 6 paesi / aggregati peer
@@ -54,6 +58,6 @@ FROM unpivoted
 WHERE
     -- solo colonne-anno (scarta residui non numerici)
     anno ~ '^[0-9]{4}$'
-    AND TRY_CAST(anno AS INTEGER) BETWEEN 1960 AND 2027
+    AND TRY_CAST(anno AS INTEGER) BETWEEN 1960 AND 2028
     -- es righe senza dato (NA)
     AND raw_valore NOT IN ('NA', '')

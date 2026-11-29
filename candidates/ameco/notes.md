@@ -8,7 +8,7 @@
 
 ## Rischi tecnici / quirks della fonte
 
-- **Wide format**: 18 CSV con colonne-anno 1960..2027 + colonna residua `Unnamed: 73` (artefatto pandas nell'export). Esclusa nel clean.
+- **Wide format**: 18 CSV con colonne-anno 1960..2028 + colonna residua `Unnamed: NN` (artefatto dell'export). L'indice `NN` cambia quando la Commissione estende l'orizzonte: col bundle del **2026-11-24** è passato da `Unnamed: 73` (fino al 2027) a `Unnamed: 74` (fino al 2028) e il nome hardcoded in `EXCLUDE` ha rotto la clean. Ora si esclude solo `SUB-CHAPTER`: la colonna residua è scartata dal filtro `anno ~ '^[0-9]{4}$'`.
 - **NA letterali**: valori mancanti = stringa `NA`, non vuoto. Gestiti con `CASE ... WHEN 'NA' THEN NULL`.
 - **Varianti unità nel CODE**: stesso suffisso serie con unità diverse (es. `UDGG` in Mrd EUR, %PIL, PPS). Il clean filtra l'unità corretta per ciascuna serie (vedi commenti in `clean.sql`).
 - **UBLGAPS vs UBLGAP**: `UBLGAPS` è la variante seasonally adjusted — esclusa dal filtro (match esatto sul suffix).
