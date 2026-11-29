@@ -12,9 +12,10 @@ from __future__ import annotations
 import csv
 import io
 import sys
-import urllib.request
 import zipfile
 from pathlib import Path
+
+from lab_connectors.http import download
 
 ZIP_URL = "https://demo.istat.it/data/previsioni/Previsioni-Popolazione_per_eta-Regioni.zip"
 
@@ -52,8 +53,9 @@ def main() -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
 
     print(f"download {ZIP_URL}", file=sys.stderr)
-    with urllib.request.urlopen(ZIP_URL, timeout=120) as r:
-        buf = io.BytesIO(r.read())
+    # Retry + fallback TLS/proxy della libreria condivisa (ISTAT resetta
+    # le connessioni a intermittenza come le fonti MASE).
+    buf = io.BytesIO(download(ZIP_URL, timeout=120, max_retries=3))
 
     n = 0
     with zipfile.ZipFile(buf) as zf, open(out, "w", newline="", encoding="utf-8") as f:

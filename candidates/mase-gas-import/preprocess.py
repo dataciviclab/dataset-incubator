@@ -33,10 +33,10 @@ import json
 import re
 import sys
 import urllib.parse
-import urllib.request
 from pathlib import Path
 
 import pandas as pd
+from lab_connectors.http import download
 
 API = "https://sisen.mase.gov.it/dgsaie/api/v1"
 FOLDER = "/sg_dgsaie/gas_naturale/importazioni"
@@ -94,8 +94,9 @@ TITLE_RE = re.compile(r"IMPORTAZIONI DI GAS NATURALE.*?ANNO\s+(\d{4})", re.IGNOR
 
 
 def _fetch(url: str) -> bytes:
-    with urllib.request.urlopen(url, timeout=TIMEOUT) as response:
-        return response.read()
+    # Fonte MASE: connessioni resettate a intermittenza. Retry della libreria
+    # condivisa invece di una urlopen nuda (vedi mase-consumi-petroliferi).
+    return download(url, timeout=TIMEOUT, max_retries=3)
 
 
 def _list_documents() -> list[dict]:

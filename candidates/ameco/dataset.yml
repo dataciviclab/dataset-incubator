@@ -9,7 +9,7 @@ dataset:
   years: [2026]
   time_coverage:
     start_year: 1960
-    end_year: 2027
+    end_year: 2028
 
 raw:
   output_policy: overwrite
@@ -52,7 +52,7 @@ mart:
   validate:
     table_rules:
       mart_sintesi_paese:
-        required_columns: [paese, paese_nome, serie, titolo, unita, anno_ultimo, valore_ultimo, valore_2025, valore_2026, valore_2027]
+        required_columns: [paese, paese_nome, serie, titolo, unita, anno_ultimo, valore_ultimo, valore_2025, valore_2026, valore_2027, valore_2028]
         primary_key: [paese, serie]
         min_rows: 30
 
