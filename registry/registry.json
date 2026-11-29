@@ -311,6 +311,9 @@
         "start": 2022,
         "end": 2026
       },
+      "partitions": {
+        "2026": 23885
+      },
       "columns": [
         {
           "name": "anno",
@@ -363,11 +366,10 @@
         "anpr_mobilita_residenziale__mart_trend_mensile"
       ],
       "last_run": {
-        "at": "2026-10-15T18:24:38.266719+00:00",
+        "at": "2026-11-29T20:55:19.821511+00:00",
         "year": 2026,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/anpr_mobilita_residenziale/2026/anpr_mobilita_residenziale_2026_clean.parquet"
+      }
     },
     {
       "slug": "art_taxi_ncc",
@@ -1445,6 +1447,9 @@
         "start": 2018,
         "end": 2024
       },
+      "partitions": {
+        "2026": 47213
+      },
       "columns": [
         {
           "name": "anno",
@@ -1631,11 +1636,10 @@
         "centri_accoglienza_italia__centri_regione"
       ],
       "last_run": {
-        "at": "2026-11-04T10:53:56.108771+00:00",
+        "at": "2026-11-29T20:57:12.003145+00:00",
         "year": 2026,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/centri_accoglienza_italia/2026/centri_accoglienza_italia_2026_clean.parquet"
+      }
     },
     {
       "slug": "comuni_master",
@@ -3148,6 +3152,9 @@
         "start": 2012,
         "end": 2024
       },
+      "partitions": {
+        "2024": 10296
+      },
       "columns": [
         {
           "name": "anno",
@@ -3201,11 +3208,10 @@
         "istat_asia_imprese_addetti__mart_asia_imprese_anno"
       ],
       "last_run": {
-        "at": "2026-10-13T09:03:25.808511+00:00",
+        "at": "2026-11-29T20:54:42.948592+00:00",
         "year": 2024,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/istat_asia_imprese_addetti/2024/istat_asia_imprese_addetti_2024_clean.parquet"
+      }
     },
     {
       "slug": "istat_asia_ul",
@@ -4400,6 +4406,9 @@
         "start": 2025,
         "end": 2080
       },
+      "partitions": {
+        "2025": 413952
+      },
       "columns": [
         {
           "name": "territorio_codice",
@@ -4433,11 +4442,10 @@
         "istat_proiezioni_demografiche__mart_italia"
       ],
       "last_run": {
-        "at": "2026-10-15T09:51:50.803428+00:00",
+        "at": "2026-11-29T20:55:20.991366+00:00",
         "year": 2025,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/istat_proiezioni_demografiche/2025/istat_proiezioni_demografiche_2025_clean.parquet"
+      }
     },
     {
       "slug": "istat_sbs_imprese",
@@ -4459,6 +4467,9 @@
       "period": {
         "start": 2008,
         "end": 2024
+      },
+      "partitions": {
+        "2024": 48201
       },
       "columns": [
         {
@@ -4527,11 +4538,10 @@
         "istat_sbs_imprese__mart_sbs_distribuzione"
       ],
       "last_run": {
-        "at": "2026-10-20T18:27:04.565319+00:00",
+        "at": "2026-11-29T20:55:44.343583+00:00",
         "year": 2024,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/istat_sbs_imprese/2024/istat_sbs_imprese_2024_clean.parquet"
+      }
     },
     {
       "slug": "istat_stranieri_residenti",
@@ -4773,6 +4783,9 @@
         "start": 1995,
         "end": 2023
       },
+      "partitions": {
+        "2023": 49770
+      },
       "columns": [
         {
           "name": "territorio_codice",
@@ -4826,11 +4839,10 @@
         "istat_va_branca__mart_va_branca_share"
       ],
       "last_run": {
-        "at": "2026-10-13T09:03:51.427682+00:00",
+        "at": "2026-11-29T20:54:55.257515+00:00",
         "year": 2023,
         "status": "SUCCESS"
-      },
-      "location": "gs://dataciviclab-clean/istat_va_branca/2023/istat_va_branca_2023_clean.parquet"
+      }
     },
     {
       "slug": "malasanita_compose",
