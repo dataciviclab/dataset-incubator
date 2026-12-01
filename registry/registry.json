@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "dataset-incubator",
   "source_repo": "dataciviclab/dataset-incubator",
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-12-01",
   "gcs": {
     "clean": "year"
   },
@@ -5264,7 +5264,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 6936
+        "2026": 6944
       },
       "columns": [
         {
@@ -5318,7 +5318,7 @@
         "mase_prezzi_carburanti_settimanali__mart_tagli_accisa"
       ],
       "last_run": {
-        "at": "2026-11-29T20:47:46.799240+00:00",
+        "at": "2026-12-01T17:49:17.482876+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
