@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "dataset-incubator",
   "source_repo": "dataciviclab/dataset-incubator",
-  "updated_at": "2026-12-01",
+  "updated_at": "2026-12-02",
   "gcs": {
     "clean": "year"
   },
@@ -1728,7 +1728,7 @@
       "slug": "comuni_master",
       "name": "Comuni Master — hub territoriale completo",
       "description": "Golden record dei comuni italiani: codici ISTAT, catastale (Belfiore), IPA, fiscale, superficie, popolazione, NUTS 2021/2024, ripartizione geografica, flag capoluogo, tipologia UTS, codici storici 103/107/110 province, indirizzo e contatti. Fusione di istat-elenco-comuni (ISTAT SITUAS), ISTAT CSV (codici amministrativi) e ipa-enti (AgID IPA).",
-      "source_id": "dataciviclab_composite",
+      "source_id": "istat_situas",
       "tags": [
         "pa",
         "comuni",
@@ -3595,7 +3595,7 @@
       "slug": "istat_gini_regionale",
       "name": "ISTAT - Indice di Gini regionale",
       "description": "Indice di Gini sul reddito netto regionale, con serie storica annuale 2003-2024",
-      "source_id": "istat_sdmx",
+      "source_id": "istat_dbnomics",
       "tags": [
         "finanza-pubblica",
         "istat",
@@ -3843,7 +3843,7 @@
       "slug": "istat_ipab_aree",
       "name": "Istat Ipab Aree",
       "description": "ISTAT — Indice dei prezzi delle abitazioni (IPAB) trimestrale: prezzi per tipo di abitazione (nuove costruzioni, esistenti) e area geografica, base 2015=100, serie 2010-2025.",
-      "source_id": "istat_sdmx",
+      "source_id": "istat_dbnomics",
       "tags": [
         "welfare-lavoro",
         "istat",
@@ -6194,7 +6194,7 @@
       "slug": "pensioni_pa_dag",
       "name": "Pensioni Pa Dag",
       "description": "Pensioni PA: importi pensionistici per gestione, categoria e caratteristiche pensionato",
-      "source_id": "inps",
+      "source_id": "mef_dag",
       "tags": [
         "welfare-lavoro",
         "pensioni",
@@ -6336,7 +6336,7 @@
         "pensioni_pa_dag__mart_territori_dicembre"
       ],
       "last_run": {
-        "at": "2026-11-26T14:02:14.050396+00:00",
+        "at": "2026-12-02T22:52:48.508865+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -6640,7 +6640,7 @@
       "slug": "posti_letto_stabilimento",
       "name": "Posti Letto Stabilimento",
       "description": "Posti letto per stabilimento ospedaliero, disciplina e regime di degenza (ordinaria, day hospital, day surgery). Dati del Ministero della Salute.",
-      "source_id": "ministero_salute_posti_letto",
+      "source_id": "ministero_salute",
       "tags": [
         "sanita",
         "posti",
