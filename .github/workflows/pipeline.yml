@@ -5,9 +5,8 @@
 # Su dispatch: uno o più dataset (slug o path, separati da virgola) se
 # `datasets` è valorizzato, altrimenti tutti. Convenzione: ADR-002.
 #
-# ADR-002: la selezione multipla è normalizzata dall'action condivisa; qui
-# resta il comando di run perché `pipeline-reusable` non espone l'input
-# `datasets` (pattern identico a open-politica/open-mur).
+# ADR-002: la selezione multipla è gestita da `pipeline-reusable` (input
+# `datasets`), normalizzata dall'action condivisa.
 
 name: Pipeline
 
@@ -41,11 +40,11 @@ jobs:
       sync-prefix: ""
       detect-paths: "candidates compose support_datasets"
       # I candidate dipendono da fonti pubbliche instabili: su dispatch manuale
-      # un run fallito non deve fermare gli altri.
-      run-command: >-
-        ${{ inputs.datasets == '' && 'make run-all'
-            || format('for d in $(echo "{0}" | tr "," " "); do toolkit run --config "$d" || echo "⚠️  run fallito (skip): $d"; done', inputs.datasets) }}
+      # un run fallito non deve fermare gli altri (lo gestisce `make run-batch`).
+      run-command: "make run-all"
       run-batch-command: "make run-batch"
+      # Dispatch selettivo gestito dal reusable (ADR-002).
+      datasets: ${{ inputs.datasets }}
       # - TOOLKIT_ALLOW_SCRIPT_SOURCE: alcuni candidate scaricano via script.
       # - BLOCKED_SOURCE_PROXY: fallback su 403/407 (lab-connectors HttpClient);
       #   la variable è configurata a livello repo. Senza questa riga il
