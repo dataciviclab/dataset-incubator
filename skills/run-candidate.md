@@ -44,8 +44,6 @@ Il comando unico mostra: run status, righe/colonne per layer, raw hints e
 **verdict readiness con check**. Risponde a: il dataset è mai stato runnato?
 è pronto? cosa manca?
 
-Oppure MCP: `toolkit_dataset(action="status", config_path=config_path)` → sezione readiness.
-
 ### 2. Run — un anno per volta
 
 ```bash
@@ -64,7 +62,6 @@ toolkit inspect -c candidates/{slug}/dataset.yml -y 2024
 # Ispezione dati — conta righe e campione
 toolkit inspect config -c candidates/{slug}/dataset.yml -l clean -m sql --sql "SELECT count(*) FROM data"
 toolkit inspect config -c candidates/{slug}/dataset.yml -l clean -m preview --limit 5
-# Oppure MCP: toolkit_query(action="run", datasets=["{slug}"], sql="SELECT * FROM data LIMIT 5", layer="clean")
 
 # Se c'è mart
 toolkit inspect config -c candidates/{slug}/dataset.yml -l mart -m sql --sql "SELECT count(*) FROM data"
@@ -79,15 +76,10 @@ da allineare al perimetro del dataset?
 ### 4. Diagnostica (se fallisce o il verdict non torna)
 
 ```bash
-# MCP (raccomandato)
-toolkit_dataset(action="overview", slug="{slug}", layer="raw", profile=True)   → encoding/delimiter
-toolkit_dataset(action="overview", slug="{slug}", layer="clean")              → schema parquet
-toolkit_pipeline(action="runs", config_path=config_path, status="FAILED", limit=5)  → pattern di fallimento
-
-# CLI equivalente
 toolkit inspect config -c candidates/{slug}/dataset.yml -l raw -m profile --json
 toolkit inspect config -c candidates/{slug}/dataset.yml -l clean -m schema --json
 toolkit inspect config -c candidates/{slug}/dataset.yml --diff --json          → drift colonne tra anni
+toolkit inspect runs -c candidates/{slug}/dataset.yml --json                   → run e pattern di fallimento
 ```
 
 ### 5. Ciclo fino a ready

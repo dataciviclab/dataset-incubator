@@ -47,16 +47,16 @@ Se il candidate non esiste, continua con la fase 2.
 Scopo: capire se la fonte è utilizzabile prima di creare il candidate.
 
 ```bash
-# Se è un portale CKAN:
-toolkit_source(action="ckan", endpoint="https://portale.it", package_id="dataset-slug")
-# → risorse, formato, DataStore, metadati
+# Se è un portale CKAN (URL del dataset):
+toolkit scout "https://portale.it/dataset/dataset-slug" --json
+# → ckan_resources: risorse, formato, DataStore, metadati
 
 # Se è un file diretto CSV/TSV:
-toolkit_query(action="preview", url="https://sito.it/dati.csv")
+toolkit preview "https://sito.it/dati.csv" --json
 # → colonne, tipi, encoding, qualità
 
 # Se non sai cos'è:
-toolkit_source(action="probe", url="https://sito.it/pagina", routed=True)
+toolkit scout "https://sito.it/pagina" --json
 # → routing automatico: CKAN | HTML | file
 ```
 
@@ -74,7 +74,7 @@ Il template è già completo di gate: compila `dataset.name`, `source_id`, `tags
 `category`, anni e fonte, poi `sql/clean.sql` e `sql/mart.sql`.
 
 Per i metadati di lettura (encoding, delimitatore, skip) usa il profilo del
-file remoto — stesso motore di `toolkit_query(preview)` e `run preflight`:
+file remoto — stesso motore di `toolkit preview` e `run preflight`:
 
 ```bash
 toolkit preview https://sito.it/dati.csv
@@ -121,7 +121,6 @@ toolkit inspect -c candidates/{slug}/dataset.yml -y 2024
 # 2. Dati — conta righe e vedi un campione
 toolkit inspect config -c candidates/{slug}/dataset.yml -l clean -m sql --sql "SELECT count(*) FROM data"
 toolkit inspect config -c candidates/{slug}/dataset.yml -l clean -m preview --limit 5
-# Oppure MCP: toolkit_query(action="run", datasets=["{slug}"], sql="SELECT * FROM data LIMIT 5", layer="clean")
 
 # 3. Se c'è mart, stessa verifica
 toolkit inspect config -c candidates/{slug}/dataset.yml -l mart -m sql --sql "SELECT count(*) FROM data"
@@ -136,14 +135,10 @@ reale o un check da allineare al perimetro.
 Se la pipeline fallisce → diagnostica rapida:
 
 ```bash
-# MCP
-toolkit_dataset(action="overview", slug="{slug}", layer="raw", profile=True)   → encoding/delimiter
-toolkit_dataset(action="overview", slug="{slug}", layer="clean")              → schema parquet
-
-# CLI
 toolkit inspect config -c candidates/{slug}/dataset.yml -l raw -m profile --json
 toolkit inspect config -c candidates/{slug}/dataset.yml -l clean -m schema --json
 toolkit inspect config -c candidates/{slug}/dataset.yml --diff --json          → drift colonne tra anni
+toolkit inspect runs -c candidates/{slug}/dataset.yml --json                   → run falliti
 ```
 
 Ciclo fix → run → inspect fino a `ready` (o blocker documentato).
