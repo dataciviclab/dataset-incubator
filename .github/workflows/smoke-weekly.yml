@@ -1,117 +1,24 @@
-name: Weekly probe — reachability fonti
+# Weekly sources health — usa il reusable condiviso.
+#
+# Bloccante: config + sintassi SQL (offline, `--sql-only`).
+# Advisory: probe/preview delle fonti e binding (network_check: true), non blocca.
+#
+# Il vecchio workflow aveva un job `verify-catalog` che clonava data-explorer e
+# importava `scripts/generate_catalog.mjs`: file rimosso da mesi, quindi il
+# weekly era rosso ogni settimana per un controllo che non riguarda le fonti.
+
+name: Weekly sources health
 
 on:
   schedule:
     - cron: "0 5 * * 1"
   workflow_dispatch:
 
-env:
-  PYTHON_VERSION: "3.12"
-
 jobs:
-  weekly-probe:
-    runs-on: ubuntu-latest
-    outputs:
-      passed: ${{ steps.probe.outputs.passed }}
-      failed: ${{ steps.probe.outputs.failed }}
-      total: ${{ steps.probe.outputs.total }}
-    steps:
-      - uses: actions/checkout@v7
-      - name: Python setup
-        uses: dataciviclab/.github/actions/python-setup@main
-        with:
-          install-extras: dev,pipeline
-
-      - name: Weekly probe — raggiungibilità fonti
-        id: probe
-        run: |
-          # batch_by_source scansiona candidates/support_datasets/compose e
-          # esegue toolkit run preflight --json per ognuno, con report aggregato.
-          # Sostituisce il loop inline: stessa logica, criterio fix per local_file
-          # (fonti skipped escluse dal denominatore).
-          python3 scripts/batch_by_source.py --json > /tmp/probe_report.json 2>/tmp/probe_stderr.log || true
-          python3 - <<'PY'
-          import json
-          d = json.load(open("/tmp/probe_report.json"))
-          print(f"passed={d['summary']['passed']} failed={d['summary']['failed']} total={d['summary']['total']}")
-          PY
-          echo "passed=$(python3 -c "import json;d=json.load(open('/tmp/probe_report.json'));print(d['summary']['passed'])")" >> "$GITHUB_OUTPUT"
-          echo "failed=$(python3 -c "import json;d=json.load(open('/tmp/probe_report.json'));print(d['summary']['failed'])")" >> "$GITHUB_OUTPUT"
-          echo "total=$(python3 -c "import json;d=json.load(open('/tmp/probe_report.json'));print(d['summary']['total'])")" >> "$GITHUB_OUTPUT"
-
-      - name: Upload probe report
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: probe-report
-          path: /tmp/probe_report.json
-
-      - name: Upload probe stderr
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: probe-stderr
-          path: /tmp/probe_stderr.log
-
-      - name: Report summary
-        if: always()
-        run: |
-          echo "## Weekly probe — ${{ steps.probe.outputs.passed }}/${{ steps.probe.outputs.total }} probe OK" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          python3 -c "
-          import json
-          d = json.load(open('/tmp/probe_report.json'))
-          for r in d['rows']:
-              icon = '✅' if r['ok'] else '🔴'
-              extra = r.get('reachable', '')
-              err = f\" — {r.get('error', '')[:80]}\" if r.get('error') else ''
-              warn = f\" ⚠ {'; '.join(r.get('warnings', []))[:60]}\" if r.get('warnings') else ''
-              print(f'{icon} {r[\"dataset\"]:35s} {extra}{warn}{err}')
-          " >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          if [ -s /tmp/probe_stderr.log ]; then
-            echo "### Warning (stderr)" >> "$GITHUB_STEP_SUMMARY"
-            echo '```' >> "$GITHUB_STEP_SUMMARY"
-            cat /tmp/probe_stderr.log >> "$GITHUB_STEP_SUMMARY"
-            echo '```' >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-  verify-catalog:
-    needs: weekly-probe
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Verify registry.json
-        run: |
-          python3 -c "
-          import json
-          data = json.load(open('registry/registry.json'))
-          n = len(data.get('datasets', []))
-          print(f'registry.json: {n} dataset(s)')
-          assert n > 0
-          print('VALID')
-          "
-
-      - name: Checkout data-explorer and verify catalog compatibility
-        run: |
-          git clone --depth=1 https://github.com/dataciviclab/data-explorer.git /tmp/data-explorer
-          cp registry/registry.json /tmp/data-explorer/
-          cd /tmp/data-explorer
-          node --input-type=module -e "
-          import { generateCatalogEntry } from './scripts/generate_catalog.mjs';
-          import { readFileSync } from 'fs';
-          const reg = JSON.parse(readFileSync('./registry.json', 'utf-8'));
-          for (const ds of reg.datasets) {
-            const entry = generateCatalogEntry(ds);
-            console.log('  ', entry.slug || ds.slug, '-', entry.stage);
-          }
-          console.log('OK: tutti i dataset generano entry explorer valide');
-          "
-
-      - name: Catalog summary
-        if: always()
-        run: |
-          echo "### Catalogo" >> "$GITHUB_STEP_SUMMARY"
-          echo "- registry.json: verificato" >> "$GITHUB_STEP_SUMMARY"
-          echo "- data-explorer: compatibile" >> "$GITHUB_STEP_SUMMARY"
+  health:
+    timeout-minutes: 60
+    uses: dataciviclab/.github/.github/workflows/dataset-config-check-reusable.yml@main
+    with:
+      globs: "candidates compose support_datasets"
+      years: "from-config"
+      network_check: true

@@ -8,9 +8,9 @@ Questo documento definisce il contratto minimo e raccomandato che ogni candidate
 rispettare. **Non duplica** il contratto toolkit: lo referenzia e aggiunge le convenzioni
 specifiche del candidate in `dataset-incubator`.
 
-> **Eseguibile**: `scripts/validate_candidate_structure.py` è il gate unico
-> (struttura + config, `strict` — vedi §4). `scripts/batch_by_source.py` orchestra
-> preflight/run per fonte. I vincoli qui sotto sono verificati automaticamente.
+> **Gate**: il contratto `dataset.yml` è validato da toolkit (`preflight`,
+> `--sql-check`) nella CI condivisa. Layout e file obbligatori qui sotto sono
+> convenzione di review: non c'è più uno script dedicato in questo repo.
 
 ---
 
@@ -26,7 +26,7 @@ candidates/<slug>/                # slug: ^[a-z0-9-]+$   (validator)
     └── mart*.sql                 # almeno 1 in sql/ o sql/mart/   (validator)
 ```
 
-Verifica automatica: `scripts/validate_candidate_structure.py` (CI, hard failure).
+Verifica: review della PR (nessun validator dedicato in questo repo).
 Layout supportati: `single-source`, `multi-source` (sources/), `support-dataset`,
 `compose` (mart-only). **Non** è ammesso convivere `dataset.yml` root + `sources/`
 (layout `ambiguous` → failure).
@@ -227,21 +227,21 @@ Queste falliscono subito (non warning). Tabella completa: config-schema.md §"Le
 
 | Cosa | Dove | Esito |
 |---|---|---|
-| Struttura cartella (layout, file obbligatori, slug) | `validate_candidate_structure.py` (CI) | 🔴 hard |
-| Contratto `dataset.yml`: parse + campi **+ `source_id`/`tags`/`category` obbligatori** | `validate_candidate_structure.py` → `validate_config` (toolkit), `strict=True` | 🔴 hard (mancanza = failure) |
-| Validazione minima clean (`required_columns`, `not_null`) | idem (check strutturale) | 🔴 hard |
+| Struttura cartella (layout, file obbligatori, slug) | review della PR | 🟡 convenzione |
+| Contratto `dataset.yml`: parse + campi **+ `source_id`/`tags`/`category` obbligatori** | `toolkit run preflight` (config check) nella CI condivisa | 🔴 hard |
+| Validazione minima clean (`required_columns`, `not_null`) | `toolkit run preflight` / run | 🔴 hard |
 | `primary_key` | deroga esplicita — verificare l'unicità sul dato quando il candidate è runnato | 🟡 opzionale |
 | Run pipeline (raw → clean → mart) | `toolkit run` | 🔴 hard su fail_on_error |
 | Output + regole (min_rows, not_null, primary_key, transition) | run record | 🔴 hard |
-| Preflight bulk per fonte | `scripts/batch_by_source.py` (preflight/run) | 🟡 report aggregato |
+| Fonti raggiungibili | `toolkit run preflight`; weekly condiviso con `network_check` | 🟡 advisory |
 | Readiness | `toolkit status` | 🟡 informative |
 
 Comandi di verifica locali:
 
 ```bash
-python scripts/validate_candidate_structure.py    # gate unico struttura+config (strict)
-python scripts/batch_by_source.py --fonte <id>    # preflight per fonte
-python scripts/batch_by_source.py --all           # preflight su tutti (lento con fonti giù)
+toolkit run preflight --config candidates/<slug>/dataset.yml   # config + fonti
+toolkit run --dry-run --config candidates/<slug>/dataset.yml    # piano + binding SQL
+make check                                                       # preflight su tutti i dataset del repo
 ```
 
 ---
@@ -266,7 +266,7 @@ python scripts/batch_by_source.py --all           # preflight su tutti (lento co
 Derivata da issue #99 (PULL_REQUEST_TEMPLATE) + contratti v1.47:
 
 - [ ] `dataset.yml` con `name`, `years`, `source_id`, `tags`, `category`
-- [ ] `validate_candidate_structure.py` senza failure
+- [ ] `toolkit run preflight` senza errori di config
 - [ ] `toolkit run` ok su tutti gli anni dichiarati (dry-run non basta — vedi batch-lessons)
 - [ ] `clean.validate` con `required_columns`, `not_null`, `min_rows`, `primary_key` (o deroga)
 - [ ] `mart.validate.table_rules` con `primary_key` dai GROUP BY

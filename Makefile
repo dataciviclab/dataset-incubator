@@ -9,7 +9,7 @@ PYTHON ?= python3
 BATCH ?= batch.txt
 DATASET_DIRS := candidates support_datasets compose
 
-.PHONY: check validate-structure test run run-all run-batch clean registry registry-write help
+.PHONY: check test run run-all run-batch clean registry registry-write help
 
 # Validazione config: preflight su ogni dataset.yml (fonte raggiungibile inclusa).
 check:
@@ -18,10 +18,6 @@ check:
 		$(TOOLKIT) run preflight --config "$$f" > /dev/null 2>&1 || exit 1; \
 	done
 	@echo "✅ All configs valid"
-
-# Gate struttura+config strict: docs/candidate-standard.md.
-validate-structure:
-	$(PYTHON) scripts/validate_candidate_structure.py
 
 test:
 	$(PYTHON) -m pytest tests/ -q

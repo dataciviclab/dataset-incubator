@@ -33,7 +33,7 @@ Se tocchi `candidates/` (standard: `docs/candidate-standard.md`):
 - [ ] `clean.validate` con `required_columns`, `not_null`, `min_rows` (primary_key se dichiarabile)
 - [ ] `mart.validate.table_rules` con `primary_key` dai GROUP BY
 - [ ] `toolkit run` eseguito senza errori su tutti gli anni dichiarati
-- [ ] `python scripts/validate_candidate_structure.py` passato senza failure
+- [ ] `toolkit run preflight` senza errori di config
 - [ ] nessun file dati committato nella root del candidate (`*.csv`, `*.parquet`, `*.xlsx`)
 - [ ] issue di intake collegata
 - [ ] `sql/clean.sql` usa le **macro standard del toolkit** dove applicabile (`normalize_string`, `cast_int`, `cast_double`, `normalize_italian_number`, `decode_flag` — vedi toolkit/docs/standard-macros.md)
@@ -45,12 +45,12 @@ Spiega come hai verificato il cambiamento.
 ```bash
 # Esempi
 toolkit run -c candidates/{slug}/dataset.yml --years 2024
-python scripts/validate_candidate_structure.py
-python scripts/batch_by_source.py --fonte <source_id>   # preflight per fonte
+toolkit run preflight -c candidates/{slug}/dataset.yml   # config + fonti
+make check                                                # preflight su tutti i dataset
 ```
 
 - [ ] `toolkit run` eseguito senza errori (candidate/support)
-- [ ] `python scripts/validate_candidate_structure.py` passato
+- [ ] `toolkit run preflight` senza errori di config
 - [ ] Perimetro stretto: candidate con domanda minima chiara
 
 ## Note / rischi
