@@ -16,7 +16,6 @@ on:
 
 jobs:
   health:
-    timeout-minutes: 60
     uses: dataciviclab/.github/.github/workflows/dataset-config-check-reusable.yml@main
     with:
       globs: "candidates compose support_datasets"
