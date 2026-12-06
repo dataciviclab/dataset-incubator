@@ -92,6 +92,5 @@ jobs:
     if: needs.detect.outputs.found == 'true'
     uses: dataciviclab/.github/.github/workflows/dataset-config-check-reusable.yml@main
     with:
-      install: 'pip install -e ".[dev,pipeline]"'
       configs: ${{ needs.detect.outputs.dirs }}
       years: "from-config"
