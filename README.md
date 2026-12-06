@@ -68,8 +68,7 @@ dataset-incubator/
   templates/
     candidate/                 # template di partenza per filone
   skills/                      # skill markdown (riferimento umano per agenti e operatori)
-  scripts/                     # build, validazione, push artifact
-  tests/                       # test per script e validazione
+  tests/                       # integrazione toolkit e preprocess dei candidate
   out/                         # output runtime — mai versionato
 ```
 

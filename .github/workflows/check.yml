@@ -14,7 +14,6 @@ on:
     paths:
       - ".github/workflows/**"
       - ".github/actions/**"
-      - "scripts/**"
       - "tests/**"
       - "candidates/**"
       - "compose/**"
@@ -25,7 +24,6 @@ on:
   push:
     branches: [main]
     paths:
-      - "scripts/**"
       - "tests/**"
       - "pyproject.toml"
       - "Makefile"
@@ -47,13 +45,9 @@ jobs:
       - name: Ruff, mypy, pytest
         uses: dataciviclab/.github/actions/python-ci@main
         with:
-          lint_paths: "scripts"
-          mypy_paths: "scripts"
+          lint_paths: "tests"
           test_dir: "tests"
           pytest_args: "-q --tb=line"
-          cov_module: "scripts"
-          cov_report: "term"
-          cov_threshold: "55"
 
       - name: Ruff candidate scripts
         run: |

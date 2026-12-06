@@ -212,20 +212,16 @@ python -m toolkit.cli.app run --config ../dataset-incubator/candidates/{slug}/so
 
 ## Test
 
-Prima di aprire una PR che tocca `scripts/` o `tests/`, esegui i test in locale:
+Prima di aprire una PR che tocca `tests/` o un candidate, esegui i test in locale:
 
 ```bash
 # Dalla root del repo
 make test          # pytest
 make check         # preflight di tutti i dataset.yml
-make validate-structure   # gate struttura+config (candidate-standard.md)
 ```
 
-Per vedere la copertura:
-
-```bash
-python -m pytest tests/ --cov=scripts --cov-report=term
-```
+I test coprono l'integrazione toolkit e i `preprocess.py` dei candidate; non
+c'è più un package `scripts/` da misurare con coverage.
 
 I test usano i marker standard del Lab (definiti in `pyproject.toml`):
 
@@ -271,7 +267,7 @@ Vedi [skills/post-merge-candidate.md](skills/post-merge-candidate.md) per il det
 - evita di aprire candidate troppo larghi senza una domanda minima chiara
 - se tocchi struttura o workflow della repo, controlla anche `README.md`
 - se aggiungi o modifichi un candidate, prova almeno `toolkit run --config ...` o il `--dry-run` più adatto
-- se aggiungi o modifichi candidate/support dataset, esegui anche `python scripts/validate_candidate_structure.py`
+- se aggiungi o modifichi candidate/support dataset, esegui anche `toolkit run preflight --config <dataset.yml>`
 
 ## Dove orientarsi
 

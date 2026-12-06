@@ -90,8 +90,8 @@ toolkit run raw -c candidates/{slug}/dataset.yml -y 2024
 > **Standard candidate**: ogni nuovo candidate deve rispettare
 > [`docs/candidate-standard.md`](../docs/candidate-standard.md) — `source_id`,
 > `tags`, `category`, `required_columns` + `not_null` sono obbligatori e
-> verificati dal gate (`validate_candidate_structure.py`, strict).
-> Verifica: `python scripts/validate_candidate_structure.py`.
+> verificati dal config check del toolkit.
+> Verifica: `toolkit run preflight -c candidates/{slug}/dataset.yml`.
 
 ### 4. Run
 

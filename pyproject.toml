@@ -55,8 +55,8 @@ pipeline = [
 Repository = "https://github.com/dataciviclab/dataset-incubator"
 
 [tool.setuptools]
-# Il repo non espone un package Python: gli script in scripts/ sono importati
-# dai test via sys.path (tests/conftest.py), non come package installabile.
+# Il repo non espone un package Python: i test importano i preprocess dei
+# candidate via sys.path (tests/conftest.py), non come package installabile.
 packages = []
 
 [tool.pytest.ini_options]
