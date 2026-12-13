@@ -20,7 +20,7 @@ ITE,Centro,ripartizione
 ITC18,Alessandria,provincia
 ITD1,Provincia Autonoma Bolzano / Bozen,regione
 ITFG,Mezzogiorno,aggregato
-ITC20,Valle d'Aosta / Vallée d'Aoste,aggregato
+ITC20,Valle d'Aosta / Vallée d'Aoste,provincia
 ITD2,Provincia Autonoma Trento,regione
 ITF,Sud,ripartizione
 ITC31,Imperia,provincia
@@ -52,14 +52,14 @@ ITC47,Brescia,provincia
 ITF3,Campania,regione
 ITC48,Pavia,provincia
 ITF4,Puglia,regione
-ITC4A,Cremona,aggregato
+ITC4A,Cremona,provincia
 ITF5,Basilicata,regione
-ITC4B,Mantova,aggregato
+ITC4B,Mantova,provincia
 ITF6,Calabria,regione
 ITNI13,Province non specificate e altri stati membri,aggregato
-ITD10,Bolzano / Bozen,aggregato
+ITD10,Bolzano / Bozen,provincia
 ITG1,Sicilia,regione
-ITD20,Trento,aggregato
+ITD20,Trento,provincia
 ITG2,Sardegna,regione
 ITD31,Verona,provincia
 ITD32,Vicenza,provincia
@@ -91,7 +91,7 @@ ITE16,Livorno,provincia
 ITE17,Pisa,provincia
 ITE18,Arezzo,provincia
 ITE19,Siena,provincia
-ITE1A,Grosseto,aggregato
+ITE1A,Grosseto,provincia
 ITE21,Perugia,provincia
 ITE22,Terni,provincia
 ITE41,Viterbo,provincia
@@ -148,9 +148,9 @@ ITC14,Verbano-Cusio-Ossola,provincia
 ITC1_C,Piemonte (comuni capoluogo),aggregato
 ITG29,Olbia-Tempio,provincia
 ITC1_NC,Piemonte (comuni non capoluogo),aggregato
-ITG2A,Ogliastra,aggregato
-ITG2B,Medio Campidano,aggregato
-ITG2C,Carbonia-Iglesias,aggregato
+ITG2A,Ogliastra,provincia
+ITG2B,Medio Campidano,provincia
+ITG2C,Carbonia-Iglesias,provincia
 IT108,Monza e della Brianza,provincia
 IT109,Fermo,provincia
 IT110,Barletta-Andria-Trani,provincia

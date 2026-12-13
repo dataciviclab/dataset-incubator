@@ -1,0 +1,68 @@
+codice,dominio_codice,dominio,indicatore,unita_misura,fonte
+10AMB001P,BES_10,Ambiente,Concentrazione media annua di PM10,Microgrammi per m3,Istat - Indagine Dati ambientali nelle città
+10AMB002P,BES_10,Ambiente,Concentrazione media annua di PM2.5,Microgrammi per m3,Istat - Indagine Dati ambientali nelle città
+10AMB003,BES_10,Ambiente,Dispersione da rete idrica comunale,Valori percentuali,Istat - Censimento delle acque per uso civile
+10AMB008,BES_10,Ambiente,Disponibilità di verde urbano,M2 per abitante,Istat - Indagine Dati ambientali nelle città
+10AMB011,BES_10,Ambiente,Popolazione esposta al rischio di frane,Valori percentuali,ISPRA - Dissesto idrogeologico in Italia: pericolosità e indicatori di rischio
+10AMB012,BES_10,Ambiente,Popolazione esposta al rischio di alluvioni,Valori percentuali,ISPRA - Dissesto idrogeologico in Italia: pericolosità e indicatori di rischio
+10AMB014,BES_10,Ambiente,Aree protette,Valori percentuali,Istat - Elaborazione su dati Ministero dell'ambiente e della sicurezza energetica
+10AMB016,BES_10,Ambiente,Energia elettrica da fonti rinnovabili,Valori percentuali,Terna S.p.A. - Statistica annuale della produzione e del consumo di energia elettrica in Italia
+10AMB017,BES_10,Ambiente,Raccolta differenziata dei rifiuti urbani,Valori percentuali,Istat - Elaborazione su dati ISPRA
+10AMB018P,BES_10,Ambiente,Impermeabilizzazione del suolo da copertura artificiale,Valori percentuali,"ISPRA - Consumo di suolo, dinamiche territoriali e servizi ecosistemici"
+10AMB024P,BES_10,Ambiente,Rifiuti urbani prodotti,Kg per abitante,Istat - Elaborazione su dati ISPRA
+04BEC001P,BES_04,Benessere economico,Reddito medio disponibile pro capite,Euro,Istituto Tagliacarne - Stime provinciali degli aggregati macroeconomici
+04BEC002P,BES_04,Benessere economico,Retribuzione media annua dei lavoratori dipendenti,Euro,Istat - Elaborazioni su dati Inps - Osservatorio sui lavoratori dipendenti
+04BEC005P,BES_04,Benessere economico,Importo medio annuo pro-capite dei redditi pensionistici,Euro,Istat - Statistiche della previdenza e dell'assistenza sociale
+04BEC006P,BES_04,Benessere economico,Pensionati con reddito pensionistico di basso importo,Valori percentuali,Istat - Statistiche della previdenza e dell'assistenza sociale
+04BEC009P,BES_04,Benessere economico,Tasso di ingresso in sofferenza dei prestiti bancari alle famiglie,Valori percentuali,Banca d'Italia - Centrale dei rischi
+11RIC002,BES_11,"Innovazione, ricerca e creatività",Propensione alla brevettazione,Per milione di abitanti,Ocse - Database Regpat
+11RIC004P,BES_11,"Innovazione, ricerca e creatività",Addetti nelle imprese culturali,Valori percentuali,Istat - Registro Statistico delle Unità Locali (ASIA UL)
+11RIC022,BES_11,"Innovazione, ricerca e creatività",Comuni con servizi per le famiglie interamente online,Valori percentuali,Istat - Rilevazione sulle tecnologie dell'informazione e della comunicazione nelle pubbliche amministrazioni
+11RIC025,BES_11,"Innovazione, ricerca e creatività",Mobilità dei laureati italiani (25-39 anni),Per 1.000 laureati residenti,Istat - Iscrizioni e cancellazioni all'anagrafe per trasferimento di residenza e Censimento permanente della popolazione
+02IST001,BES_02,Istruzione e formazione,Partecipazione al sistema scolastico dei bambini di 4-5 anni,Valori percentuali,Istat - Elaborazione su dati Ministero dell'Istruzione e del Merito
+02IST002-N22,BES_02,Istruzione e formazione,Persone con almeno il diploma (25-64 anni),Valori percentuali,Istat - Rilevazione sulle Forze di lavoro
+02IST003P-N22,BES_02,Istruzione e formazione,Laureati e altri titoli terziari (25-39 anni),Valori percentuali,Istat - Rilevazione sulle Forze di lavoro
+02IST004,BES_02,Istruzione e formazione,Passaggio all'università,Tasso specifico di coorte,Ministero dell'Istruzione; Ministero dell'Università e Ricerca
+02IST006-N22,BES_02,Istruzione e formazione,Giovani che non lavorano e non studiano (NEET),Valori percentuali,Istat - Rilevazione sulle Forze di lavoro
+02IST007-N22,BES_02,Istruzione e formazione,Partecipazione alla formazione continua,Valori percentuali,Istat - Rilevazione sulle Forze di lavoro
+02IST010P,BES_02,Istruzione e formazione,Competenza numerica non adeguata (studenti classi III scuola secondaria primo grado),Valori percentuali,Invalsi - Rilevazioni nazionali sugli apprendimenti
+02IST011P,BES_02,Istruzione e formazione,Competenza alfabetica non adeguata (studenti classi III scuola secondaria primo grado),Valori percentuali,Invalsi - Rilevazioni nazionali sugli apprendimenti
+12SER002,BES_02,Istruzione e formazione,Bambini che hanno usufruito dei servizi comunali per l'infanzia,Valori percentuali,Istat - Indagine sugli interventi e i servizi sociali dei comuni singoli e associati
+03LAV001-N22,BES_03,Lavoro e conciliazione dei tempi di vita,Tasso di occupazione (20-64 anni),Valori percentuali,Istat - Rilevazione sulle Forze di lavoro
+03LAV002-N22,BES_03,Lavoro e conciliazione dei tempi di vita,Tasso di mancata partecipazione al lavoro,Valori percentuali,Istat - Rilevazione sulle Forze di lavoro
+03LAV003P-N22,BES_03,Lavoro e conciliazione dei tempi di vita,Tasso di occupazione giovanile (15-29 anni),Valori percentuali,Istat - Rilevazione sulle Forze di lavoro
+03LAV004P,BES_03,Lavoro e conciliazione dei tempi di vita,Giornate retribuite nell'anno (lavoratori dipendenti),Valori percentuali,Istat - Elaborazioni su dati Inps - Osservatorio sui lavoratori dipendenti
+03LAV006P-N22,BES_03,Lavoro e conciliazione dei tempi di vita,Tasso di mancata partecipazione al lavoro giovanile (15-29 anni),Valori percentuali,Istat - Rilevazione sulle Forze di lavoro
+03LAV007,BES_03,Lavoro e conciliazione dei tempi di vita,Tasso di infortuni sul lavoro mortali e con inabilità permanente,Per 10.000 occupati,Inail
+09PAE002,BES_09,Paesaggio e patrimonio culturale,Densità e rilevanza del patrimonio museale,Per 100 km2,Istat - Indagine sui musei e le istituzioni similari
+09PAE008,BES_09,Paesaggio e patrimonio culturale,Diffusione delle aziende agrituristiche,Per 100 km2,Istat - Rilevazione delle aziende agrituristiche
+09PAE009-N25,BES_09,Paesaggio e patrimonio culturale,Densità di verde storico,Per 100 m2,"Istat - Elaborazione su dati Indagine Dati ambientali nelle città, Basi territoriali dei censimenti"
+06POL001,BES_06,Politica e istituzioni,Partecipazione elettorale,Valori percentuali,Ministero dell'Interno - -
+06POL001P,BES_06,Politica e istituzioni,Partecipazione elettorale (elezioni regionali),Valori percentuali,Ministero dell'Interno
+06POL002P,BES_06,Politica e istituzioni,Amministratori comunali donne,Valori percentuali,Istat - Elaborazione su dati Ministero dell'Interno - Anagrafe degli amministratori locali
+06POL003P,BES_06,Politica e istituzioni,Amministratori comunali con meno di 40 anni,Valori percentuali,Istat - Elaborazione su dati Ministero dell'Interno - Anagrafe degli amministratori locali
+06POL007P,BES_06,Politica e istituzioni,Amministrazioni provinciali: capacità di riscossione,Valori percentuali,Istat - Elaborazione su dati Ministero dell'Economia e delle Finanze
+06POL009P,BES_06,Politica e istituzioni,Comuni: capacità di riscossione,Valori percentuali,Istat - Elaborazione su dati Ministero dell'Economia e delle Finanze
+06POL012P,BES_06,Politica e istituzioni,Affollamento degli istituti di pena,Valori percentuali,"Istat - Elaborazione su dati Ministero della Giustizia, Dipartimento amministrazione penitenziaria"
+12SER002P,BES_12,Qualità dei servizi,Medici specialisti,Per 10.000 abitanti,Istat - Elaborazione su dati di IQVIA (OneKey database)
+12SER003P-N25,BES_12,Qualità dei servizi,Posti letto negli ospedali,Per 10.000 abitanti,Istat - Elaborazione su dati Ministero della Salute
+12SER007,BES_12,Qualità dei servizi,Irregolarità del servizio elettrico,Numero medio per utente,Istat - Elaborazione su dati Autorità di Regolazione per Energia Reti e Ambiente (Arera)
+12SER008,BES_12,Qualità dei servizi,Posti-km offerti dal Tpl,Valori per abitante,Istat - Indagine Dati ambientali nelle città
+12SER020,BES_12,Qualità dei servizi,Copertura della rete fissa di accesso ultra veloce a internet,Valori percentuali,Istat - Elaborazione su dati Agcom
+12SER022,BES_12,Qualità dei servizi,Posti letto per specialità ad elevata assistenza,Per 10.000 abitanti,Istat - Elaborazione su dati Ministero della Salute
+12SER024,BES_12,Qualità dei servizi,Servizio di raccolta differenziata dei rifiuti urbani,Valori percentuali,Istat - Elaborazione su dati ISPRA
+12SER025,BES_12,Qualità dei servizi,Emigrazione ospedaliera in altra regione,Valori percentuali,Istat - Elaborazioni su dati delle Schede di Dimissione Ospedaliera (SDO) del Ministero della salute
+05REL007P,BES_05,Relazioni sociali,Scuole accessibili,Valori percentuali,"Istat - Indagine sull'inserimento degli alunni con disabilità nelle scuole primarie e secondarie di 1° grado, statali e non statali"
+05REL008,BES_05,Relazioni sociali,Organizzazioni non profit,Per 10.000 abitanti,Istat - Censimento sulle istituzioni non profit; Registro statistico delle istituzioni non profit
+01SAL001,BES_01,Salute,Speranza di vita alla nascita,Numero medio di anni,Istat - Tavole di mortalità della popolazione italiana
+01SAL004,BES_01,Salute,Mortalità infantile,Per 1.000 nati vivi,Istat - Per i decessi: Indagine sui decessi e sulle cause di morte. Per i nati vivi: Rilevazione annuale Movimento e calcolo della popolazione residente
+01SAL005,BES_01,Salute,Mortalità per incidenti stradali (15-34 anni),Tassi standardizzati per 10.000 residenti,"Istat - Per i decessi: Rilevazione degli incidenti stradali con lesioni alle persone. Per la popolazione: Rilevazione sulla Popolazione residente comunale per sesso, anno di nascita e stato civile"
+01SAL006,BES_01,Salute,Mortalità per tumore (20-64 anni),Tassi standardizzati per 10.000 residenti,"Istat - Per i decessi: Istat, Indagine sui decessi e sulle cause di morte. Per la popolazione: Istat, Rilevazione sulla Popolazione residente comunale."
+01SAL007,BES_01,Salute,Mortalità per demenze e malattie del sistema nervoso (65 anni e più),Tassi standardizzati per 10.000 residenti,"Istat - Per i decessi: Istat, Indagine sui decessi e sulle cause di morte. Per la popolazione: Istat, Rilevazione sulla Popolazione residente comunale."
+01SAL020,BES_01,Salute,Mortalità evitabile (0-74 anni),Tassi standardizzati per 10.000 residenti,Istat - Indagine sui decessi e sulle cause di morte
+07SIC001P,BES_07,Sicurezza,Omicidi volontari,Per 100.000 abitanti,Istat - Elaborazione su dati Ministero dell'Interno - SDI (Sistema Di Indagine)
+07SIC004P,BES_07,Sicurezza,Denunce di furto in abitazione,Per 100.000 abitanti,Istat - Elaborazione su dati Ministero dell'Interno - SDI (Sistema Di Indagine)
+07SIC005P,BES_07,Sicurezza,Denunce di borseggio,Per 100.000 abitanti,Istat - Elaborazione su dati Ministero dell'Interno - SDI (Sistema Di Indagine)
+07SIC006P,BES_07,Sicurezza,Denunce di rapina,Per 100.000 abitanti,Istat - Elaborazione su dati Ministero dell'Interno - SDI (Sistema Di Indagine)
+07SIC007P,BES_07,Sicurezza,Altri delitti mortali denunciati,Per 100.000 abitanti,Istat - Elaborazione su dati Ministero dell'Interno - SDI (Sistema Di Indagine)
+07SIC008P,BES_07,Sicurezza,Mortalità stradale in ambito extraurbano,Valori percentuali,Istat - Rilevazione degli incidenti stradali con lesione a persone

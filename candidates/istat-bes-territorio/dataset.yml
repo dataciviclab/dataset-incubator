@@ -1,0 +1,113 @@
+root: "../../out"
+schema_version: 1
+
+dataset:
+  name: "istat_bes_territorio"
+  source_id: "istat_dbnomics"
+  tags: [welfare-lavoro, istat, bes, benessere, territorio, province]
+  category: welfare-lavoro
+  description: "Indicatori BES dei territori (BesT): 67 indicatori di benessere per Italia, ripartizioni, regioni e province, serie 2004-2024. Edizione 2025. Fonte: ISTAT via DBnomics."
+  years: [2024]
+  time_coverage:
+    mode: full_series
+    start_year: 2004
+    end_year: 2024
+
+# BES dei territori (BesT) — ISTAT, edizione 2025 (67 indicatori provinciali).
+#
+# Canale: DBnomics (provider ISTAT, dataset DF_BES_TERRIT_0 = unione dei
+# dataflow per dominio DF_BES_TERRIT_1..12). Motivo: l'endpoint SDMX
+# esploradati è rate-limited (5 req/min, ban 1-2 giorni per IP) e il flusso
+# BES_T espone ~195k osservazioni; il mirror serve le stesse 14.253 serie
+# (67 indicatori x 139 territori x sesso) senza bruciare il budget ISTAT.
+# Freschezza: il mirror è all'edizione 2025; l'edizione 2026 (76 indicatori,
+# dati al 2025) è solo su SDMX e richiede 1-2 call mirate (vedi notes.md).
+#
+# Etichette: codelist condivisi (territori) + codelist indicatori generata
+# dalle tavole ufficiali BesT (`scripts/build_codelist.py`). I codici sono
+# NUTS/ISTAT (IT, ITC1, ITC45, IT108...) e restano la chiave per i join.
+
+support:
+  - name: territori
+    type: file
+    path: "../../codelists/istat_territori.csv"
+  - name: indicatori
+    type: file
+    path: "../../codelists/istat_bes_indicatori.csv"
+
+raw:
+  output_policy: overwrite
+  sources:
+    - name: "istat_dbnomics_bes_territorio"
+      type: "dbnomics"
+      client:
+        timeout: 180
+        retries: 2
+      args:
+        provider: "ISTAT"
+        dataset: "DF_BES_TERRIT_0"
+        dimensions:
+          FREQ: [A]
+        page_size: 1000
+        max_pages: 50
+        filename: "istat_bes_territorio_series.csv"
+      primary: true
+
+clean:
+  sql: "sql/clean.sql"
+  read:
+    source: "auto"
+    mode: "latest"
+    delim: ","
+    encoding: "utf-8"
+    header: true
+  required_columns:
+    - anno
+    - edizione
+    - territorio_codice
+    - territorio
+    - livello
+    - dominio_codice
+    - dominio
+    - indicatore_codice
+    - indicatore
+    - unita_misura
+    - sesso_codice
+    - sesso
+    - valore
+  validate:
+    not_null: [anno, edizione, territorio_codice, indicatore_codice, sesso_codice, valore]
+    primary_key: [anno, territorio_codice, indicatore_codice, sesso_codice]
+    min_rows: 100000
+
+mart:
+  tables:
+    - name: "mart_bes_territorio"
+      sql: "sql/mart_bes_territorio.sql"
+    - name: "mart_bes_ultimo"
+      sql: "sql/mart_bes_ultimo.sql"
+  required_tables:
+    - "mart_bes_territorio"
+    - "mart_bes_ultimo"
+  validate:
+    table_rules:
+      mart_bes_territorio:
+        required_columns:
+          - anno
+          - territorio_codice
+          - indicatore_codice
+          - valore
+        primary_key: [anno, territorio_codice, indicatore_codice, sesso_codice]
+        min_rows: 100000
+      mart_bes_ultimo:
+        required_columns:
+          - territorio_codice
+          - indicatore_codice
+          - n_anni
+          - anno_ultimo
+          - valore_ultimo
+        primary_key: [territorio_codice, indicatore_codice, sesso_codice]
+        min_rows: 10000
+
+validation:
+  fail_on_error: true
