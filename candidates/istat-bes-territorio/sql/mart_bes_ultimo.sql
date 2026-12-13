@@ -6,6 +6,10 @@
 -- dà, per ogni serie, l'ultimo valore realmente osservato — così una mappa
 -- o un ranking non mescola anni diversi senza dichiararlo.
 --
+-- `n_anni` = numero di osservazioni della serie. Se è 1 la serie è mono-anno:
+-- `variazione` è NULL (non 0), perché "una sola osservazione" non è
+-- "nessun cambiamento". `anno_primo`/`anno_ultimo` restano valorizzati.
+--
 -- ⚠️ `variazione` è nella stessa unità dell'indicatore: per gli indicatori
 -- in % è una differenza in punti percentuali, non una variazione relativa.
 
@@ -29,6 +33,9 @@ with base as (
 ordinata as (
     select
         *,
+        count(*) over (
+            partition by territorio_codice, indicatore_codice, sesso_codice
+        ) as n_anni,
         row_number() over (
             partition by territorio_codice, indicatore_codice, sesso_codice
             order by anno
@@ -56,11 +63,14 @@ select
     u.unita_misura,
     u.sesso_codice,
     u.sesso,
+    u.n_anni,
     p.anno as anno_primo,
     p.valore as valore_primo,
     u.anno as anno_ultimo,
     u.valore as valore_ultimo,
-    round(u.valore - p.valore, 4) as variazione
+    case
+        when p.anno <> u.anno then round(u.valore - p.valore, 4)
+    end as variazione
 from ultimo u
 inner join primo p
     on p.territorio_codice = u.territorio_codice

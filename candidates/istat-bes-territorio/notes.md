@@ -12,6 +12,10 @@ Edizione BesT **2025** (67 indicatori provinciali), serie 2004-2024.
 | `mart_bes_territorio` | 168.204 |
 | `mart_bes_ultimo` | 14.231 (67 indicatori × 139 territori × sesso, meno 22 serie vuote) |
 
+`mart_bes_ultimo` espone `n_anni`: **244 serie sono mono-anno** (`n_anni = 1`) e per
+loro `variazione` è NULL, non 0. Le serie con `variazione = 0` e più di un anno
+sono 483: cambiamenti reali nulli, non assenza di storia.
+
 ## Canale: perché DBnomics e non SDMX
 
 - `esploradati.istat.it` limita a **~5 req/min per IP con ban 1–2 giorni** (documentato in `toolkit/docs/dbnomics-source.md`). Il flusso `DF_BES_TERRIT` espone ~195k osservazioni: un fetch unico è fuori budget.
@@ -37,7 +41,7 @@ Edizione BesT **2025** (67 indicatori provinciali), serie 2004-2024.
 
 ## Cautele
 
-- **Non sommare i livelli**: `livello` distingue nazionale/ripartizione/regione/provincia/aggregato. Trentino-Alto Adige esiste solo come `aggregato` (`ITDA`); le due PA sono `provincia`.
+- **Non sommare i livelli**: `livello` distingue nazionale/ripartizione/regione/provincia/aggregato. Trentino-Alto Adige esiste solo come `aggregato` (`ITDA`); le due PA sono `provincia`. Gli altri due aggregati sono **macro-aree**: `ITCD` (Nord) e `ITFG` (Mezzogiorno), che si sovrappongono alle ripartizioni.
 - **Anni diversi per indicatore**: solo 19 indicatori arrivano al 2024, 21 si fermano al 2022 o prima. Usare `mart_bes_ultimo` (con `anno_ultimo`) per mappe e classifiche; non assumere "2024" come anno comune.
 - **Unità diverse**: 34 unità di misura (percentuali, euro, per 100.000 abitanti, µg/m³…). Nessun confronto tra indicatori senza normalizzazione esplicita.
 - **Sesso solo per 19 indicatori**: gli altri 48 hanno la sola riga `T`. Non trattare `T` come somma di M+F in quei casi (non ci sono M e F).

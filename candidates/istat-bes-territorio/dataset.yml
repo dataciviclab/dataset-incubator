@@ -103,6 +103,7 @@ mart:
         required_columns:
           - territorio_codice
           - indicatore_codice
+          - n_anni
           - anno_ultimo
           - valore_ultimo
         primary_key: [territorio_codice, indicatore_codice, sesso_codice]

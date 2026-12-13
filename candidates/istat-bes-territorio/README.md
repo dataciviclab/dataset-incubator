@@ -20,7 +20,7 @@ La tensione: il dibattito pubblico misura lo sviluppo col PIL (nazionale, senza 
 | Dimensione | Valore |
 |---|---|
 | Indicatori | **67** (11 domini; Benessere soggettivo assente a livello territoriale) |
-| Territori | **139** = Italia + 5 ripartizioni + 19 regioni + 111 province ([+ Trentino AA come aggregato]) |
+| Territori | **139** = Italia + 5 ripartizioni + 19 regioni + 111 province + **3 aggregati** (`ITCD` Nord, `ITFG` Mezzogiorno, `ITDA` Trentino AA) |
 | Anni | **2004-2024**, 168.204 osservazioni |
 | Sesso | 3 valori per **19** indicatori (M/F/T), solo totale per **48** |
 | Serie con almeno un valore | **14.231** su 14.253 (22 serie vuote nella fonte) |
@@ -35,16 +35,18 @@ La tensione: il dibattito pubblico misura lo sviluppo col PIL (nazionale, senza 
 ## Output
 
 - `mart_bes_territorio` — forma lunga: anno × territorio × indicatore × sesso, con `dominio`, `indicatore`, `unita_misura`, `livello`, `valore` (168.204 righe)
-- `mart_bes_ultimo` — per ogni serie: primo/ultimo anno osservato, `valore_ultimo`, `variazione` (14.231 righe). Serve a non mescolare anni diversi in mappe e ranking.
+- `mart_bes_ultimo` — per ogni serie: `n_anni`, primo/ultimo anno osservato, `valore_ultimo`, `variazione` (14.231 righe). Serve a non mescolare anni diversi in mappe e ranking.
 
 ## Perimetro v0
 
 - **Tutti i livelli territoriali convivono** nella stessa tabella, marcati in `livello`: `nazionale`, `ripartizione`, `regione`, `provincia`, `aggregato`.
   - Province: `livello = 'provincia'` (111 codici; **107** con dato al 2024)
   - Regioni: `livello = 'regione'` (19 — **il Trentino-Alto Adige compare come `aggregato` `ITDA`, con le PA `ITD10`/`ITD20` a livello provincia**)
-  - ⚠️ **Non sommare righe di livelli diversi**: Italia + ripartizioni + regioni + province si sovrappongono.
+  - Aggregati: `livello = 'aggregato'` (3 — `ITDA` Trentino AA, **`ITCD` Nord e `ITFG` Mezzogiorno**). `ITCD` e `ITFG` sono **macro-aree**, non ripartizioni: si sovrappongono alle 5 ripartizioni NUTS1 (Nord = Nord-ovest + Nord-est, Mezzogiorno = Sud + Isole) e quindi anche a regioni e province.
+  - ⚠️ **Non sommare righe di livelli diversi**: Italia + ripartizioni + regioni + province + macro-aree si sovrappongono.
 - `ITG2A`/`ITG2B`/`ITG2C` (Ogliastra, Medio Campidano, Carbonia-Iglesias) sono **province soppresse nel 2016**: hanno serie storiche ma nessun dato corrente.
 - Il valore è nella **unità dell'indicatore** (`unita_misura`): non confrontare valori tra indicatori diversi; `variazione` in `mart_bes_ultimo` è assoluta (per gli indicatori in % è una differenza in punti percentuali).
+- **Serie mono-anno**: 244 serie hanno una sola osservazione (`n_anni = 1`), per loro `variazione` è **NULL**, non 0 — una sola osservazione non è "nessun cambiamento".
 - L'**edizione** è nel campo `edizione` (oggi `2025`): ISTAT riscrive le serie a ogni edizione, non le accoda.
 
 ## Criterio di promozione
