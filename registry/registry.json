@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "dataset-incubator",
   "source_repo": "dataciviclab/dataset-incubator",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-13",
   "gcs": {
     "clean": "year"
   },
@@ -3390,6 +3390,106 @@
       ],
       "last_run": {
         "at": "2026-11-29T21:20:29.757294+00:00",
+        "year": 2024,
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "slug": "istat_bes_territorio",
+      "name": "Istat Bes Territorio",
+      "description": "Indicatori BES dei territori (BesT): 67 indicatori di benessere per Italia, ripartizioni, regioni e province, serie 2004-2024. Edizione 2025. Fonte: ISTAT via DBnomics.",
+      "source_id": "istat_dbnomics",
+      "tags": [
+        "welfare-lavoro",
+        "istat",
+        "bes",
+        "benessere",
+        "territorio",
+        "province"
+      ],
+      "category": "welfare-lavoro",
+      "period": {
+        "start": 2004,
+        "end": 2024
+      },
+      "partitions": {
+        "2024": 168204
+      },
+      "columns": [
+        {
+          "name": "anno",
+          "type": "INTEGER",
+          "role": "dimension",
+          "semantic_type": "year"
+        },
+        {
+          "name": "edizione",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "territorio_codice",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "territorio",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "livello",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "dominio_codice",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "dominio",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "indicatore_codice",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "indicatore",
+          "type": "VARCHAR",
+          "role": "dimension",
+          "semantic_type": "indicatore_code"
+        },
+        {
+          "name": "unita_misura",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "sesso_codice",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "sesso",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "valore",
+          "type": "DOUBLE",
+          "role": "metric"
+        }
+      ],
+      "mart_refs": [
+        "istat_bes_territorio__mart_bes_territorio",
+        "istat_bes_territorio__mart_bes_ultimo"
+      ],
+      "last_run": {
+        "at": "2026-12-13T11:30:27.855249+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -8724,6 +8824,31 @@
       ]
     },
     {
+      "slug": "istat_bes_territorio__mart_bes_territorio",
+      "dataset": "istat_bes_territorio",
+      "table": "mart_bes_territorio",
+      "layout": "year",
+      "year": 2024,
+      "primary_key": [
+        "anno",
+        "territorio_codice",
+        "indicatore_codice",
+        "sesso_codice"
+      ]
+    },
+    {
+      "slug": "istat_bes_territorio__mart_bes_ultimo",
+      "dataset": "istat_bes_territorio",
+      "table": "mart_bes_ultimo",
+      "layout": "year",
+      "year": 2024,
+      "primary_key": [
+        "territorio_codice",
+        "indicatore_codice",
+        "sesso_codice"
+      ]
+    },
+    {
       "slug": "istat_cittadinanze__mart_cittadinanze",
       "dataset": "istat_cittadinanze",
       "table": "mart_cittadinanze",
@@ -9530,6 +9655,7 @@
   ],
   "checks": [],
   "codelists": [
+    "istat_bes_indicatori",
     "istat_cittadinanze",
     "istat_territori"
   ]
