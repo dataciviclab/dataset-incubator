@@ -1,3 +1,8 @@
+-- La fonte INPS (dataset_6002.csv) e' UTF-8 valido ma con la "a accentata"
+-- codificata due volte all'origine: al posto di U+00E0 compare la coppia
+-- U+00C3 U+00A0 (si legge "contabilitÃ  separata"). E' l'unica sequenza non
+-- ASCII del file e colpisce gestione e tgestio. Si ripristina qui, nel dato,
+-- su tutte le colonne testuali (issue #984).
 with base as (
     select
         try_cast("Anno_decorrenza" as integer) as anno,
@@ -8,14 +13,14 @@ with base as (
             when 'IV trimestre' then 4
             else null
         end as trimestre,
-        trim("SESSO") as sesso,
-        trim("classe_eta") as classe_eta,
-        trim("classe_importo") as classe_importo,
-        trim("area_geografica") as area_geografica,
-        trim("gestione") as gestione,
-        trim("tgestio") as tipo_gestione,
-        trim("Categoria") as categoria,
-        trim("Regione") as regione,
+        replace(trim("SESSO"), chr(195) || chr(160), chr(224)) as sesso,
+        replace(trim("classe_eta"), chr(195) || chr(160), chr(224)) as classe_eta,
+        replace(trim("classe_importo"), chr(195) || chr(160), chr(224)) as classe_importo,
+        replace(trim("area_geografica"), chr(195) || chr(160), chr(224)) as area_geografica,
+        replace(trim("gestione"), chr(195) || chr(160), chr(224)) as gestione,
+        replace(trim("tgestio"), chr(195) || chr(160), chr(224)) as tipo_gestione,
+        replace(trim("Categoria"), chr(195) || chr(160), chr(224)) as categoria,
+        replace(trim("Regione"), chr(195) || chr(160), chr(224)) as regione,
         try_cast("Numero_pensioni" as double) as numero_pensioni
     from raw_input
 )
