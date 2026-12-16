@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "dataset-incubator",
   "source_repo": "dataciviclab/dataset-incubator",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-16",
   "gcs": {
     "clean": "year"
   },
@@ -3085,7 +3085,7 @@
         "inps_pensioni_trimestrale__mart_pensioni_regione_importo"
       ],
       "last_run": {
-        "at": "2026-11-26T10:09:57.069530+00:00",
+        "at": "2026-12-16T13:26:52.910160+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -9653,7 +9653,841 @@
       "layout": "glob"
     }
   ],
-  "checks": [],
+  "checks": [
+    {
+      "id": "bdap_anagrafe_enti",
+      "status": "warn",
+      "detail": "clean.required_columns o clean.validate.not_null assenti",
+      "action": "dichiarare le colonne attese e i vincoli not_null",
+      "rule": "missing_clean_validation"
+    },
+    {
+      "id": "istat_elenco_comuni",
+      "status": "warn",
+      "detail": "clean.required_columns o clean.validate.not_null assenti",
+      "action": "dichiarare le colonne attese e i vincoli not_null",
+      "rule": "missing_clean_validation"
+    },
+    {
+      "id": "istat_pil_territoriale",
+      "status": "warn",
+      "detail": "clean.required_columns o clean.validate.not_null assenti",
+      "action": "dichiarare le colonne attese e i vincoli not_null",
+      "rule": "missing_clean_validation"
+    },
+    {
+      "id": "adm_accertato_accise",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "aifa_spesa_consumo",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "ameco",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "anpr_mobilita_residenziale",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "art_taxi_ncc",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "bdap_anagrafe_enti",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "bdap_ssn_conto_economico",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "centri_accoglienza_italia",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "comuni_master",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "dipendenti_pubblici",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "farmacie",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "fts_eu_grants",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "gse_cer_elenco",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "inps_pensioni_trimestrale",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "istat_abitazioni_censimento",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "istat_asia_imprese_addetti",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "istat_elenco_comuni",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "istat_gini_regionale",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "istat_housing_crowding",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "istat_ipab_aree",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "istat_migrazioni",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "istat_occupazione_provinciale",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "istat_ospiti_presidi",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "istat_permessi",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "istat_pil_territoriale",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "istat_presidi_residenziali",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "istat_proiezioni_demografiche",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "istat_sbs_imprese",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "istat_stranieri_residenti",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "istat_va_branca",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "malasanita_compose",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "mase_consumi_petroliferi",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "mase_gas_consumi",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "mase_gas_import",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "mase_prezzi_carburanti_mensili",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "mase_prezzi_carburanti_settimanali",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "mit_incidentalita_mensile",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "mit_opere_incompiute_2020",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "mortalita_istat_evitabile",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "pensioni_pa_dag",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "personale_ssn",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "popolazione_istat_comunale_2019_2025",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "posti_letto_stabilimento",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "reparti_ricovero",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "sai_progetti_italia",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "sai_strutture_italia",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "sbarchi_migranti_italia",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "strutture_asl",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "strutture_ricovero_asl",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "ted_contract_notices",
+      "status": "warn",
+      "detail": "dataset.description assente",
+      "action": "aggiungere una descrizione di perimetro e unità di analisi",
+      "rule": "missing_description"
+    },
+    {
+      "id": "bdap_anagrafe_enti",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_anagrafe_enti",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "centri_accoglienza_italia",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: centri_regione",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "comuni_master",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_comuni_master",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "dipendenti_pubblici",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_comparti_anno, mart_genere_categoria, mart_turnover_enti, mart_part_time, mart_tipo_istituzione",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "farmacie",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: farmacie",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "inps_pensioni_trimestrale",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_pensioni_regione_importo",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "istat_abitazioni_censimento",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_comuni_sfitto, mart_italia_serie, mart_affitto_2019",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "istat_asia_ul",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_asia_ul_comuni",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "istat_elenco_comuni",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_superficie, mart_codici_catastali",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "istat_gini_regionale",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_gini_regionale",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "istat_housing_crowding",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_crowding_tenure_italy",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "istat_ipab_aree",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: ipab_aree",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "istat_occupazione_provinciale",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_occupazione_provinciale",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "istat_pendolarismo_od",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_comuni_pendolarismo, mart_flussi_top",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "istat_pil_territoriale",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: pil_territoriale",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "istat_va_branca",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_va_branca_share",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "malasanita_compose",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_compose_regioni_v1, mart_compose_regioni_v2, mart_compose_regioni_v3",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "minlavoro_agevolazioni",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_agevolazioni_anno",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "minlavoro_flussi",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_trasformazioni, mart_gap_genere",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "mit_erp_interventi",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_comuni_erp, mart_regioni_erp, mart_stati_intervento",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "mit_incidentalita_mensile",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_mensile",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "mit_opere_incompiute_2020",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_opere_snapshot",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "mortalita_istat_evitabile",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_regioni_v1, mart_regioni_v2, mart_regioni_v3",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "personale_ssn",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_personale_ssn_serie",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "popolazione_istat_comunale_2019_2025",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: popolazione_by_comune, popolazione_by_eta, popolazione_by_regione, popolazione_by_provincia, popolazione_indicatori",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "posti_letto_stabilimento",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_regioni_disciplina",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "reparti_ricovero",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_regioni, mart_regioni_disciplina",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "sai_progetti_italia",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: progetti_regione",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "sai_strutture_italia",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: strutture_regione",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "sbarchi_migranti_italia",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_sbarchi_mensili",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "strutture_asl",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_regioni",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "strutture_ricovero_asl",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_regioni",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "ted_contract_notices",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_bandi_ue_italia",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "aifa_spesa_consumo",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "bdap_anagrafe_enti",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "centri_accoglienza_italia",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "dipendenti_pubblici",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "farmacie",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "fts_eu_grants",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "gse_cer_elenco",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "inail_malattie_professionali",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "inps_pensioni_trimestrale",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "istat_elenco_comuni",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "istat_gini_regionale",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "istat_housing_crowding",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "istat_ipab_aree",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "istat_migrazioni",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "istat_occupazione_provinciale",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "istat_permessi",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "istat_pil_territoriale",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "istat_stranieri_residenti",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "istat_trasporto_ferroviario",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "istat_trasporto_merci_strada",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "minlavoro_agevolazioni",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "minlavoro_flussi",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "mit_incidentalita_mensile",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "mit_opere_incompiute_2020",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "personale_ssn",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "popolazione_istat_comunale_2019_2025",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "posti_letto_stabilimento",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "reparti_ricovero",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "sai_progetti_italia",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "sai_strutture_italia",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "strutture_asl",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "strutture_ricovero_asl",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "ted_contract_notices",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    }
+  ],
   "codelists": [
     "istat_bes_indicatori",
     "istat_cittadinanze",
