@@ -34,6 +34,7 @@ def _run_clean(rows: list[tuple]) -> list[tuple]:
     return con.execute(f"select gestione, tipo_gestione from ({sql})").fetchall()
 
 
+@pytest.mark.regression
 def test_clean_ripristina_la_a_accentata_della_fonte() -> None:
     rows = [
         ("2024", "I trimestre", "F", "65-69", "1000-1499", "Nord", f"Gestioni a contabilit{MOJIBAKE} separata",
