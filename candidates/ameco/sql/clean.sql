@@ -44,20 +44,17 @@ SELECT
     split_part(CODE, '.', 6) AS serie,
     TITLE AS titolo,
     UNIT AS unita,
-    TRY_CAST(anno AS INTEGER) AS anno,
-    CASE
-        WHEN raw_valore IN ('NA', '') THEN NULL
-        ELSE TRY_CAST(raw_valore AS DOUBLE)
-    END AS valore,
+    cast_int(anno) AS anno,
+    cast_double(raw_valore) AS valore,
     -- Spring 2026: 2025+ sono previsioni ECFIN, non osservati
     CASE
-        WHEN TRY_CAST(anno AS INTEGER) >= 2025 THEN 'previsione'
+        WHEN cast_int(anno) >= 2025 THEN 'previsione'
         ELSE 'osservato'
     END AS tipo_dato
 FROM unpivoted
 WHERE
     -- solo colonne-anno (scarta residui non numerici)
     anno ~ '^[0-9]{4}$'
-    AND TRY_CAST(anno AS INTEGER) BETWEEN 1960 AND 2028
+    AND cast_int(anno) BETWEEN 1960 AND 2028
     -- es righe senza dato (NA)
     AND raw_valore NOT IN ('NA', '')

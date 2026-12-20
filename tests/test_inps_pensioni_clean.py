@@ -13,12 +13,17 @@ import pytest
 
 duckdb = pytest.importorskip("duckdb")
 
-CLEAN_SQL = Path(__file__).resolve().parents[1] / "candidates" / "inps-pensioni" / "sql" / "clean.sql"
+CLEAN_SQL = (
+    Path(__file__).resolve().parents[1] / "candidates" / "inps-pensioni" / "sql" / "clean.sql"
+)
 MOJIBAKE = "Ã "  # "à" codificata due volte, come nella fonte
 
 
 def _run_clean(rows: list[tuple]) -> list[tuple]:
+    from toolkit.clean.sql_execute import _load_standard_macros
+
     con = duckdb.connect()
+    _load_standard_macros(con, logger=None)
     con.execute(
         """
         create table raw_input (
@@ -37,10 +42,32 @@ def _run_clean(rows: list[tuple]) -> list[tuple]:
 @pytest.mark.regression
 def test_clean_ripristina_la_a_accentata_della_fonte() -> None:
     rows = [
-        ("2024", "I trimestre", "F", "65-69", "1000-1499", "Nord", f"Gestioni a contabilit{MOJIBAKE} separata",
-         f"FPLD comprese le gestioni a contabilit{MOJIBAKE} separata", "Vecchiaia", "Lombardia", "10"),
-        ("2024", "II trimestre", "M", "70-74", "500-999", "Sud", f"FPLD escluse le gestioni a contabilit{MOJIBAKE} separata",
-         "Dipendenti privati", "Anzianita", "Puglia", "5"),
+        (
+            "2024",
+            "I trimestre",
+            "F",
+            "65-69",
+            "1000-1499",
+            "Nord",
+            f"Gestioni a contabilit{MOJIBAKE} separata",
+            f"FPLD comprese le gestioni a contabilit{MOJIBAKE} separata",
+            "Vecchiaia",
+            "Lombardia",
+            "10",
+        ),
+        (
+            "2024",
+            "II trimestre",
+            "M",
+            "70-74",
+            "500-999",
+            "Sud",
+            f"FPLD escluse le gestioni a contabilit{MOJIBAKE} separata",
+            "Dipendenti privati",
+            "Anzianita",
+            "Puglia",
+            "5",
+        ),
     ]
     out = _run_clean(rows)
     assert out == [

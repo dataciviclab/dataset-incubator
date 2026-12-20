@@ -9,14 +9,14 @@
 -- Unità: migliaia di tonnellate (,000 tonn.).
 
 SELECT
-    TRY_CAST(NULLIF(TRIM(anno), '') AS INTEGER) AS anno,
-    TRY_CAST(NULLIF(TRIM(mese), '') AS INTEGER) AS mese,
+    cast_int(normalize_string(anno)) AS anno,
+    cast_int(normalize_string(mese)) AS mese,
     prodotto,
-    TRY_CAST(NULLIF(TRIM(consumo_kt), '') AS DOUBLE) AS consumo_kt
+    cast_double(normalize_string(consumo_kt)) AS consumo_kt
 FROM raw_input
 WHERE (prodotto = 'benzina' AND dettaglio = 'AUTO TOTALE')
    OR (prodotto IN ('carboturbo', 'gasolio', 'olio combustibile') AND dettaglio = 'TOTALE')
    OR (
         prodotto IN ('lubrificanti', 'gpl', 'bitumi', 'totale prodotti principali')
-        AND NULLIF(TRIM(dettaglio), '') IS NULL
+        AND normalize_string(dettaglio) IS NULL
       )
