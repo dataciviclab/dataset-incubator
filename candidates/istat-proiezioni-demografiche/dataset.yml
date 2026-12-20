@@ -21,6 +21,8 @@ raw:
   sources:
     - name: "istat_demo_proiezioni"
       type: "script"
+      purpose: "format_parse"
+      reason: "ZIP ISTAT con più file età×sesso×regione da normalizzare in un CSV lungo"
       args:
         command: "python preprocess.py raw_input.csv"
         output: "raw_input.csv"

@@ -17,6 +17,8 @@ raw:
   sources:
     - name: "mase_gas_consumi_cmis"
       type: script
+      purpose: "format_parse"
+      reason: "serie 2004-2025 in XLS/XLSX CMIS; regione solo sulla riga TOTALE del blocco"
       args:
         command: "python preprocess.py raw_input.csv"
         output: "raw_input.csv"

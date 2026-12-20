@@ -36,6 +36,8 @@ raw:
   sources:
     - name: "istat_sdmx_asia_ul"
       type: "script"
+      purpose: "api_harvest"
+      reason: "SDMX ISTAT live in 36 richieste rate-limited; il plugin SDMX unico è troppo grande/lento"
       client:
         timeout: 3000
       args:

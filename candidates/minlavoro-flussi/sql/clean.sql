@@ -12,10 +12,7 @@ SELECT
     normalize_string(geo_level) AS geo_level,
     normalize_string(geo) AS geo,
     normalize_string(genere) AS genere,
-    CASE
-        WHEN normalize_string(genere) = 'Totale' THEN TRUE
-        ELSE FALSE
-    END AS is_totale_genere,
+    decode_flag(genere, 'Totale') AS is_totale_genere,
     normalize_string(tipologia_contratto) AS tipologia_contratto,
     normalize_string(settore) AS settore,
     normalize_string(classe_eta) AS classe_eta,

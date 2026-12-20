@@ -19,6 +19,8 @@ raw:
   sources:
     - name: "ispra_emissioni_ghg_xls"
       type: script
+      purpose: "format_parse"
+      reason: "XLSX ISPRA (fogli Dati/Metadati, riga unità) da URL che cambia a ogni rilascio"
       args:
         command: "python preprocess.py raw_input.csv"
         output: "raw_input.csv"

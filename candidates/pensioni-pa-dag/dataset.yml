@@ -17,6 +17,8 @@ raw:
   sources:
     - name: "dag_pensioni_dicembre"
       type: "script"
+      purpose: "api_harvest"
+      reason: "DAG MEF senza URL statici: POST form-encoded mensile per anno"
       args:
         command: "python scripts/download_dag.py --year {year} --output dag_pensioni_{year}.csv"
         output: "dag_pensioni_{year}.csv"

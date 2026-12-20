@@ -18,6 +18,8 @@ raw:
   sources:
     - name: "mase_gas_import_cmis"
       type: script
+      purpose: "format_parse"
+      reason: "serie 1990-2024 in XLS/XLSX CMIS (era annuale e mensile, unità da riconciliare)"
       args:
         command: "python preprocess.py raw_input.csv"
         output: "raw_input.csv"

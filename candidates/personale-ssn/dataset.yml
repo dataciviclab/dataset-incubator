@@ -17,6 +17,8 @@ raw:
   output_policy: overwrite
   sources:
     - type: script
+      purpose: "format_parse"
+      reason: "XLS/XLSX Ministero Salute (3 file multi-foglio) con TAB1 e MEDICI_E_INFERMIERI"
       args:
         command: "python preprocess.py {year} raw_input.csv"
         output: "raw_input.csv"
