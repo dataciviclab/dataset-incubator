@@ -4849,7 +4849,7 @@
     {
       "slug": "istat_trasporto_ferroviario",
       "name": "Istat Trasporto Ferroviario",
-      "description": "ISTAT 117_1057 via DBnomics",
+      "description": "Trasporto ferroviario di merci in Italia (ISTAT 117_1057): tonnellate-km per area, merceologia, unità di carico e paese di origine/destinazione, 2004-2024.",
       "source_id": "istat_dbnomics",
       "tags": [
         "trasporti",
@@ -4927,7 +4927,7 @@
     {
       "slug": "istat_trasporto_merci_strada",
       "name": "Istat Trasporto Merci Strada",
-      "description": "ISTAT 121_330 via DBnomics — tonnellate-km per regione di carico e scarico",
+      "description": "Trasporto merci su strada per regione di carico e scarico, merceologia, tipo di trasporto e classe di distanza (ISTAT 121_330), 2008-2024.",
       "source_id": "istat_dbnomics",
       "tags": [
         "trasporti",
