@@ -6,6 +6,7 @@ dataset:
   source_id: "dataciviclab_composite"
   tags: [sanita, malasanita, compose]
   category: sanita
+  description: "Compose sanitario regionale: mortalità evitabile, personale e posti letto ospedalieri, medici di medicina generale e pediatri per regione e anno (baseline v1/v2/v3)."
   years: [2022]
 
 support:
@@ -29,9 +30,18 @@ mart:
       sql: "sql/mart_compose_regioni_v3.sql"
   validate:
     table_rules:
-      mart_compose_regioni_v1: { min_rows: 21 }
-      mart_compose_regioni_v2: { min_rows: 21 }
-      mart_compose_regioni_v3: { min_rows: 21 }
+      mart_compose_regioni_v1:
+        required_columns: [anno, codice_regione, cod_territorio, regione, territorio_istat, pop_residente, medici_mmg, pediatri, personale_ospedaliero, medici_ospedalieri, infermieri, posti_letto_previsti, posti_letto_utilizzati, decessi_regionali, pop_media_30plus, tasso_grezzo_10000_30plus, medici_mmg_per_100k, pediatri_per_100k, medici_osp_per_100k, infermieri_per_100k, personale_osp_per_100k, posti_letto_previsti_per_100k, posti_letto_utilizzati_per_100k, decessi_30plus_per_100k_pop_totale, join_c_ok, join_d_ok]
+        primary_key: [anno, codice_regione]
+        min_rows: 21
+      mart_compose_regioni_v2:
+        required_columns: [anno, codice_regione, cod_territorio, regione, territorio_istat, pop_residente, medici_mmg, pediatri, personale_ospedaliero, medici_ospedalieri, infermieri, posti_letto_previsti, posti_letto_utilizzati, decessi_evitabili_regionali, pop_media_30plus, tasso_grezzo_evitabile_10000_30plus, medici_mmg_per_100k, pediatri_per_100k, medici_osp_per_100k, infermieri_per_100k, personale_osp_per_100k, posti_letto_previsti_per_100k, posti_letto_utilizzati_per_100k, decessi_evitabili_30plus_per_100k_pop_totale, join_c_ok, join_d_ok]
+        primary_key: [anno, codice_regione]
+        min_rows: 21
+      mart_compose_regioni_v3:
+        required_columns: [anno, codice_regione, cod_territorio, regione, territorio_istat, pop_residente, medici_mmg, pediatri, personale_ospedaliero, medici_ospedalieri, infermieri, posti_letto_previsti, posti_letto_utilizzati, decessi_evitabili_regionali, pop_media_30plus, tasso_grezzo_evitabile_10000_30plus, tasso_std_broad_evitabile_10000_30plus, tasso_std_broad_evitabile_100k_30plus, medici_mmg_per_100k, pediatri_per_100k, medici_osp_per_100k, infermieri_per_100k, personale_osp_per_100k, posti_letto_previsti_per_100k, posti_letto_utilizzati_per_100k, join_c_ok, join_d_ok]
+        primary_key: [anno, codice_regione]
+        min_rows: 21
 
 validation:
   fail_on_error: true

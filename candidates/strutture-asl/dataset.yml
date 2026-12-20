@@ -6,6 +6,7 @@ dataset:
   source_id: "ministero_salute"
   tags: [sanita, strutture, asl]
   category: sanita
+  description: "Strutture e personale delle Aziende sanitarie locali per regione (Ministero della Salute): medici, pediatri e residenti."
   years: [2022]
 
 raw:
@@ -29,6 +30,7 @@ clean:
   validate:
     not_null: [anno]
     min_rows: 20
+    primary_key: [anno, codice_regione, codice_asl]
 
 mart:
   tables:
@@ -36,7 +38,10 @@ mart:
       sql: "sql/mart.sql"
   validate:
     table_rules:
-      mart_regioni: { min_rows: 21 }
+      mart_regioni:
+        required_columns: [anno, codice_regione, regione, medici_mmg, pediatri, pop_residente, medici_mmg_per_100k, pediatri_per_100k]
+        primary_key: [anno, codice_regione, regione]
+        min_rows: 21
 
 validation:
   fail_on_error: true

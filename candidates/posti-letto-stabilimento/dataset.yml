@@ -6,6 +6,7 @@ dataset:
   source_id: "ministero_salute"
   tags: [sanita, posti, letto, stabilimento]
   category: sanita
+  description: "Posti letto per stabilimento ospedaliero, disciplina e anno (Ministero della Salute), 2020-2023."
   years: [2020, 2021, 2022, 2023]
 
 raw:
@@ -37,6 +38,7 @@ clean:
   validate:
     not_null: [anno]
     min_rows: 100
+    primary_key: [anno, codice_regione, codice_azienda, codice_struttura, subcodice, codice_disciplina, tipo_di_disciplina]
 
 mart:
   tables:
@@ -44,7 +46,10 @@ mart:
       sql: "sql/mart.sql"
   validate:
     table_rules:
-      mart_regioni_disciplina: { min_rows: 500 }
+      mart_regioni_disciplina:
+        required_columns: [anno, descrizione_regione, codice_regione, descrizione_disciplina, codice_disciplina, tipo_di_disciplina, strutture_con_reparto, tot_posti_letto_degenza_ordinaria, tot_posti_letto_day_hospital, tot_posti_letto_day_surgery, tot_posti_letto, tot_reparti]
+        primary_key: [anno, codice_regione, codice_disciplina, tipo_di_disciplina]
+        min_rows: 500
 
 validation:
   fail_on_error: true

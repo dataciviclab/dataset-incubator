@@ -9,6 +9,7 @@ dataset:
   source_id: "ministero_salute"
   tags: [sanita, farmacie]
   category: sanita
+  description: "Farmacie italiane (Ministero della Salute): anagrafica, tipologia, ubicazione e coordinate per farmacia e comune."
   years: [2026]
 
 
@@ -33,8 +34,15 @@ clean:
   sql: "sql/clean.sql"
   validate:
     not_null: [anno]
+    primary_key: [anno, cod_farmacia, data_inizio_validita]
 
 mart:
   tables:
     - name: "farmacie"
       sql: "sql/mart.sql"
+  validate:
+    table_rules:
+      farmacie:
+        required_columns: [cod_comune, comune, sigla_provincia, provincia, cod_regione, regione, codice_tipologia, descrizione_tipologia, n_farmacie]
+        primary_key: [cod_comune, comune, sigla_provincia, provincia, cod_regione, regione, codice_tipologia, descrizione_tipologia]
+        min_rows: 100

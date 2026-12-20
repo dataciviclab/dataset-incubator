@@ -1,3 +1,4 @@
+WITH base AS (
 -- INAIL malattie professionali — CLEAN
 -- Fonte: CSV semestrale Italia (24 colonne, delimiter ;).
 -- Microdati: ID lavoratore/caso NON inclusi nel clean (privacy).
@@ -28,3 +29,10 @@ SELECT
     normalize_string(Gestione) AS gestione
 FROM raw_input
 WHERE DataRilevazione IS NOT NULL
+)
+SELECT *,
+    ROW_NUMBER() OVER (
+        PARTITION BY data_rilevazione, data_protocollo, sede_inail, genere, luogo_nascita, settore_correlato, sub_settore_correlato, icd10_denunciato, agente_causale, grado_menomazione_caso
+        ORDER BY data_definizione, data_morte, icd10_accertato, qualificazione_legge, malattia_asbesto_correlata, definizione_caso, definizione_lavoratore, esito_mortale, indennizzo, grado_menomazione_lavoratore, giorni_indennizzati, gestione
+    ) AS occorrenza
+FROM base

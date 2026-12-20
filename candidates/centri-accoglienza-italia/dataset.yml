@@ -10,6 +10,7 @@ dataset:
   source_id: "centri_d_italia"
   tags: [immigrazione, centri, accoglienza]
   category: immigrazione
+  description: "Centri di accoglienza per migranti (CAS, CPA, hotspot): convenzioni, capienza, presenze e costi per centro e comune, 2018-2024."
   # File unico multi-anno (2018-2024); years indica l'anno del source file iterato da toolkit
   years: [2026]
   time_coverage:
@@ -37,12 +38,19 @@ clean:
     escape: '"'
     # columns: auto-detected from header
   read_mode: robust
-  required_columns: ["rilevazione_data", "centro_id", "centro_denominazione", "comune_id", "comune_denominazione"]
+  required_columns: ["rilevazione_data", "centro_id", "centro_denominazione", "comune_id", "comune_denominazione", "occorrenza"]
   sql: "sql/clean.sql"
   validate:
-    not_null: [anno]
+    not_null: [anno, occorrenza]
+    primary_key: [anno, centro_id, data_stipula_convenzione, tipologia_ospiti, occorrenza]
 
 mart:
   tables:
     - name: "centri_regione"
       sql: "sql/mart.sql"
+  validate:
+    table_rules:
+      centri_regione:
+        required_columns: [anno, regione_codice_istat, regione_denominazione, tipologia_centro, numero_centri, capienza_totale, presenze_totali, costo_medio_giornaliero, tasso_occupazione_pct]
+        primary_key: [anno, regione_codice_istat, regione_denominazione, tipologia_centro]
+        min_rows: 5

@@ -6,6 +6,7 @@ dataset:
   source_id: "istat_dbnomics"
   tags: [welfare-lavoro, istat, ipab, aree]
   category: welfare-lavoro
+  description: "Indice dei prezzi delle abitazioni per area geografica, trimestre e tipo di abitazione (ISTAT), 2010-2025."
   years: [2024]
   time_coverage:
     start_year: 2010
@@ -53,13 +54,18 @@ clean:
   validate:
     not_null: [area_codice, trimestre]
     min_rows: 900
+    primary_key: [trimestre, area_codice, tipo_abitazione]
 
 mart:
   tables:
     - name: "ipab_aree"
       sql: "sql/mart.sql"
   required_tables: ["ipab_aree"]
-  validate: {}
-
+  validate:
+    table_rules:
+      ipab_aree:
+        required_columns: [trimestre, area_codice, area, livello_geografico, tipo_abitazione, tipo_abitazione_label, indice_prezzi]
+        primary_key: [trimestre, area_codice, tipo_abitazione]
+        min_rows: 100
 validation:
   fail_on_error: true

@@ -6,6 +6,7 @@ dataset:
   source_id: "istat_sdmx"
   tags: [economia, istat, pil, territoriale]
   category: economia
+  description: "PIL, valore aggiunto e imposte nette per territorio e anno (ISTAT), 1995-2024."
   # Anno del run (non la copertura dati).
   # Copertura: nazionale/macro-aree/regioni 1995-2024 (edizione 2025M12),
   # province dal 2000 (ultima edizione disponibile sul canale SDMX).
@@ -57,7 +58,9 @@ clean:
     encoding: "utf-8"
     header: true
   validate:
+    not_null: [territorio_codice, anno, tipo_dato_codice]
     min_rows: 500
+    primary_key: [territorio_codice, anno, tipo_dato_codice]
 
 mart:
   tables:
@@ -70,5 +73,7 @@ mart:
       pil_territoriale:
         min_rows: 500
 
+        required_columns: [territorio_codice, territorio_nome, livello, anno, pil_mln_eu, va_mln_eu, imposte_nette_mln_eu]
+        primary_key: [territorio_codice, territorio_nome, livello, anno]
 validation:
   fail_on_error: true

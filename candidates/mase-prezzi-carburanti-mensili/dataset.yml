@@ -6,6 +6,7 @@ dataset:
   source_id: "mase_dgsaie"
   tags: [energia, carburanti, prezzi, accise, fiscalita, serie-storica]
   category: energia
+  description: "Prezzi medi mensili dei carburanti e accise per prodotto (MASE), 1996-2026."
   years: [2026]
   time_coverage:
     start_year: 1996

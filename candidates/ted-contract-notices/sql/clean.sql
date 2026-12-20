@@ -1,3 +1,4 @@
+WITH base AS (
 SELECT
     cast_bigint(ID_NOTICE_CN) AS id_notice_cn,
     TED_NOTICE_URL AS ted_notice_url,
@@ -71,3 +72,10 @@ SELECT
     TRY_CAST(B_RECURRENT_PROCUREMENT AS BOOLEAN) AS flag_appalto_ricorrente
 FROM raw_input
 WHERE ISO_COUNTRY_CODE = 'IT'
+)
+SELECT *,
+    ROW_NUMBER() OVER (
+        PARTITION BY id_notice_cn, id_lotto
+        ORDER BY future_can_id, id_tipo_notice, data_invio, ted_notice_url, xsd_version, flag_cancellato, n_correzioni, flag_future_can_estimated, flag_multipla_stazione, stazione_appaltante_nome, stazione_appaltante_codice_nazionale, stazione_appaltante_indirizzo, stazione_appaltante_citta, stazione_appaltante_cap, paese, flag_multi_paese, paesi_coinvolti, tipo_stazione_appaltante, codice_istituzione_ue, attivita_principale, flag_per_conto_terzi, flag_appalto_congiunto, flag_aggiudicato_centrale, tipo_contratto, nuts_luogo_esecuzione, flag_accordo_quadro, accordo_quadro_stima, flag_operatore_unico, n_operatori_accordo, n_max_operatori_accordo, flag_sistema_dinamico, cpv_codice, cpv_codici_aggiuntivi, flag_gpa, n_lotti, lotti_presentati, flag_varianti, valore_euro, valore_euro_fin_1, valore_euro_fin_2, flag_opzioni, flag_fondi_ue, flag_rinnovo, durata_mesi, data_inizio_contratto, data_fine_contratto, tipo_procedura, flag_accelerata, n_operatori_inviati, n_min_operatori, n_max_operatori, codice_criterio_aggiudicazione, peso_prezzo, criteri_qualitativi, pesi_criteri, flag_asta_elettronica, data_scadenza_offerte, flag_lingua_qualsiasi_ce, lingue_ammesse, altre_lingue_ammesse, flag_appalto_ricorrente
+    ) AS occorrenza
+FROM base

@@ -6,6 +6,7 @@ dataset:
   source_id: "istat_dbnomics"
   tags: [economia, istat, sbs, imprese, fatturato, valore-aggiunto, ore-lavorate, costo-lavoro, classi-dimensionali, quartili]
   category: economia
+  description: "Statistiche strutturali delle imprese (ISTAT SBS): fatturato, valore aggiunto, occupazione, costi e classi dimensionali per settore e territorio, 2008-2024."
   years: [2024]
   time_coverage:
     start_year: 2008

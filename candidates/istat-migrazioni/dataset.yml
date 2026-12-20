@@ -6,6 +6,7 @@ dataset:
   source_id: "istat_dbnomics"
   tags: [immigrazione, flussi, istat, province]
   category: immigrazione
+  description: "Immigrazioni per provincia di destinazione e anno (ISTAT), 2002-2024."
   years: [2026]
   time_coverage:
     start_year: 2002
@@ -56,6 +57,7 @@ clean:
   validate:
     not_null: [anno, territorio_codice, livello, immigrazioni]
     min_rows: 100
+    primary_key: [anno, territorio_codice]
 
 mart:
   tables:

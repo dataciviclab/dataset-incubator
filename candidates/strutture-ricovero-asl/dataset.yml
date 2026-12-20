@@ -6,6 +6,7 @@ dataset:
   source_id: "ministero_salute"
   tags: [sanita, strutture, ricovero, asl]
   category: sanita
+  description: "Strutture di ricovero ospedaliero per ASL e regione (Ministero della Salute): posti letto, personale e ricoveri."
   years: [2022]
 
 raw:
@@ -31,6 +32,7 @@ clean:
   validate:
     not_null: [anno]
     min_rows: 100
+    primary_key: [anno, codice_regione, codice_asl, codice_struttura]
 
 mart:
   tables:
@@ -38,7 +40,10 @@ mart:
       sql: "sql/mart.sql"
   validate:
     table_rules:
-      mart_regioni: { min_rows: 21 }
+      mart_regioni:
+        required_columns: [anno, codice_regione, regione, personale_ospedaliero, medici_ospedalieri, infermieri, posti_letto_previsti, posti_letto_utilizzati, ricoveri, giornate_degenza]
+        primary_key: [anno, codice_regione, regione]
+        min_rows: 21
 
 validation:
   fail_on_error: true

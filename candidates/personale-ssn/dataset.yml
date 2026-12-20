@@ -6,6 +6,7 @@ dataset:
   source_id: "ministero_salute"
   tags: [sanita, personale, ssn]
   category: sanita
+  description: "Personale del Servizio sanitario nazionale per regione, azienda e ruolo (Ministero della Salute): organico e part-time, 2010-2021."
   years: [2021]
   time_coverage:
     mode: full_series
@@ -34,6 +35,7 @@ clean:
   validate:
     not_null: [anno]
     min_rows: 15000
+    primary_key: [prospetto, anno, codice_regione, codice_azienda, ruolo_categoria]
 
 mart:
   tables:
@@ -46,5 +48,7 @@ mart:
       mart_personale_ssn_serie:
         min_rows: 1000
 
+        required_columns: [anno, codice_regione, denominazione_regione, ruolo_categoria, personale_totale, uomini_totali, donne_totali, tempo_pieno_totale, part_time_totale, quota_donne_pct, quota_part_time_pct]
+        primary_key: [anno, codice_regione, denominazione_regione, ruolo_categoria]
 validation:
   fail_on_error: true

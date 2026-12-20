@@ -6,6 +6,7 @@ dataset:
   source_id: "istat_dbnomics"
   tags: [immigrazione, popolazione-straniera, istat, province]
   category: immigrazione
+  description: "Stranieri residenti per provincia e cittadinanza (ISTAT), 2019-2023."
   years: [2026]
   time_coverage:
     start_year: 2019
@@ -54,6 +55,7 @@ clean:
   validate:
     not_null: [anno, territorio_codice, livello, residenti]
     min_rows: 100
+    primary_key: [anno, territorio_codice, cittadinanza_codice]
 
 mart:
   tables:

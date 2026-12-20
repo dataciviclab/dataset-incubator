@@ -6,6 +6,7 @@ dataset:
   source_id: "istat_demo"
   tags: [demografia, welfare-lavoro, istat, proiezioni, popolazione, forecast]
   category: welfare-lavoro
+  description: "Proiezioni demografiche ISTAT della popolazione residente per territorio, sesso ed età, 2025-2080."
   years: [2025]
   time_coverage:
     start_year: 2025

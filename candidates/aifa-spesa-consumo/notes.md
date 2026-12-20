@@ -47,13 +47,12 @@ non lo toglie, quindi `clean.sql` fa `replace(x, chr(160), ' ')` prima di
 normalizzare. Senza questo, le descrizioni restano "sporche" di un carattere
 invisibile.
 
-## Deroga `primary_key` sul clean
+## Chiave clean e `occorrenza`
 
-`clean.validate.primary_key` **non è dichiarata**, ed è una deroga esplicita.
-
-Motivo: 2016 e 2017 hanno più righe con la stessa
-`(anno, mese, codreg, classe, atc4)` e importi diversi. La fonte non espone la
-dimensione che le distingue.
+`clean.validate.primary_key` è dichiarata: `[anno, mese, codreg, classe, atc4, occorrenza]`.
+2016 e 2017 hanno più righe con la stessa `(anno, mese, codreg, classe, atc4)`
+e importi diversi; `occorrenza` = `ROW_NUMBER()` su quella chiave è un
+identificativo tecnico di riga, non un ranking, e preserva tutte le righe.
 
 | Anno | Righe | Chiavi distinte | Duplicati |
 |---|---:|---:|---:|

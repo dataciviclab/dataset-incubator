@@ -36,12 +36,14 @@ clean:
     mode: all
     header: true
     encoding: "utf-8"
-  required_columns: [tabella_id, tipo_agevolazione, indicatore, valore]
+  required_columns: [tabella_id, tipo_agevolazione, indicatore, valore, occorrenza]
   validate:
     min_rows: 100
-    not_null: [tabella_id, tipo_agevolazione, valore]
-    # primary_key deroga: schema long fuso — tabelle eterogenee con dimensioni
-    # parziali. L'unicità è garantita a livello di (tabella_id, dimensioni).
+    not_null: [tabella_id, tipo_agevolazione, valore, occorrenza]
+    # occorrenza = ROW_NUMBER() sullo schema long: tabelle eterogenee con
+    # dimensioni parziali; occorrenza è un identificativo tecnico di riga e
+    # preserva tutte le righe.
+    primary_key: [tabella_id, tipo_agevolazione, regione, mese, settore, tipologia_contratto, categoria, indicatore, anno, occorrenza]
 
 mart:
   tables:
@@ -57,6 +59,10 @@ mart:
         primary_key: [regione, anno, tipo_agevolazione]
         min_rows: 50
 
+      mart_agevolazioni_anno:
+        required_columns: [anno, tipo_agevolazione, n_dichiarazioni]
+        primary_key: [anno, tipo_agevolazione]
+        min_rows: 1
 validation:
   fail_on_error: true
 

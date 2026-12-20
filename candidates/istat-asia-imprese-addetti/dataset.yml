@@ -6,6 +6,7 @@ dataset:
   source_id: "istat_dbnomics"
   tags: [economia, istat, asia, imprese, addetti, nace, nuts1]
   category: economia
+  description: "Imprese e addetti delle imprese attive per territorio, sezione NACE e anno (ISTAT ASIA), 2012-2024."
   years: [2024]
   time_coverage:
     start_year: 2012

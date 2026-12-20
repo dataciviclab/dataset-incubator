@@ -11,6 +11,7 @@ dataset:
   source_id: "centri_d_italia"
   tags: [immigrazione, sai, strutture]
   category: immigrazione
+  description: "Strutture SAI (Sistema Accoglienza e Integrazione) per regione, progetto e tipologia: capienza e presenze, 2018-2024."
   years: [2026]
   time_coverage:
     start_year: 2018
@@ -39,8 +40,15 @@ clean:
   sql: "sql/clean.sql"
   validate:
     not_null: [anno]
+    primary_key: [anno, sai_struttura_id, data_rilevazione]
 
 mart:
   tables:
     - name: "strutture_regione"
       sql: "sql/mart.sql"
+  validate:
+    table_rules:
+      strutture_regione:
+        required_columns: [anno, regione_codice_istat, regione_denominazione, sai_struttura_tipologia, sai_progetto_tipologia, strutture, capienza_totale, presenze_totali]
+        primary_key: [anno, regione_codice_istat, regione_denominazione, sai_struttura_tipologia, sai_progetto_tipologia]
+        min_rows: 1

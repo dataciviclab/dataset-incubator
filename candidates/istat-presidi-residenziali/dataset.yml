@@ -6,6 +6,7 @@ dataset:
   source_id: "istat_sdmx"
   tags: [sanita, rsa, anziani, presidi-residenziali, posti-letto, istat]
   category: sanita
+  description: "Presidi residenziali socio-assistenziali e sanitari per regione, utenza e caratteristiche (ISTAT): strutture e posti letto, 2009-2023."
   years: [2023]
   time_coverage:
     start_year: 2009

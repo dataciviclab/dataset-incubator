@@ -79,6 +79,7 @@ mart:
         primary_key: [anno, codice_comune, ateco_sezione]
         min_rows: 100000
 
+        required_columns: [codice_comune, anno, ateco_sezione, unita_locali, addetti, denominazione, regione, sigla_provincia]
 validation:
   fail_on_error: true
 

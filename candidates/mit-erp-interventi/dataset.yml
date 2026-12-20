@@ -111,14 +111,17 @@ mart:
         primary_key: [codice_istat_comune]
         not_null: [codice_istat_comune, comune, regione, interventi, alloggi_previsti]
         min_rows: 800
+        required_columns: [codice_istat_comune, comune, provincia, regione, interventi, importo_mln, alloggi_previsti, alloggi_assegnati, quota_assegnati_pct, interventi_completati, interventi_non_realizzabili, assegnati_da_completati]
       mart_regioni_erp:
         primary_key: [regione, stato]
         not_null: [regione, stato, interventi]
         min_rows: 40
+        required_columns: [regione, stato, interventi, importo_mln, alloggi_previsti, alloggi_assegnati, quota_assegnati_pct, durata_mediana_giorni]
       mart_stati_intervento:
         primary_key: [stato]
         not_null: [stato, interventi, alloggi_previsti]
         min_rows: 4
 
+        required_columns: [stato, interventi, importo_mln, alloggi_previsti, alloggi_assegnati, quota_assegnati_pct, con_data_fine_lavori, durata_mediana_giorni]
 validation:
   fail_on_error: true

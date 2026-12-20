@@ -6,6 +6,7 @@ dataset:
   source_id: "mase_dgsaie"
   tags: [energia, gas, consumi, territorio, provincia, serie-storica]
   category: energia
+  description: "Consumi di gas naturale per provincia, settore e anno (MASE), 2004-2025."
   years: [2025]
   # Anno nominale: il preprocess scarica l'intera serie (2004-2025) in un unico
   # raw_input.csv. Non esistono file separati per anno: 2025 e' il rilascio piu recente.

@@ -6,6 +6,7 @@ dataset:
   source_id: "aifa"
   tags: [sanita, aifa, spesa, consumo, farmaceutica, serie-storica]
   category: sanita
+  description: "Spesa e consumo dei farmaci in regime convenzionato e acquisti diretti per regione, classe ATC e mese (AIFA), 2016-2025."
   years: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
   time_coverage: {start_year: 2016, end_year: 2025}
 
@@ -94,7 +95,7 @@ raw:
 
 clean:
   sql: "sql/clean.sql"
-  required_columns: [anno, mese, codreg, regione, classe, atc1, descrizione_atc1, atc2, descrizione_atc2, atc3, descrizione_atc3, atc4, descrizione_atc4, numero_confezioni_traccia, spesa_flusso_tracciabilita, numero_confezioni_convenzionata, spesa_convenzionata]
+  required_columns: [anno, mese, codreg, regione, classe, atc1, descrizione_atc1, atc2, descrizione_atc2, atc3, descrizione_atc3, atc4, descrizione_atc4, numero_confezioni_traccia, spesa_flusso_tracciabilita, numero_confezioni_convenzionata, spesa_convenzionata, occorrenza]
   read:
     source: auto
     mode: latest
@@ -111,12 +112,13 @@ clean:
     # Solo le chiavi territoriali sono sempre valorizzate: `classe` e `atc4`
     # mancano su poche righe reali (righe di sola tracciabilità senza ATC,
     # 10 nel 2021 e 41 nel 2023). Hanno i volumi del flusso tracciabilità.
-    not_null: [anno, mese, codreg]
+    not_null: [anno, mese, codreg, occorrenza]
     min_rows: 80000
-    # primary_key NON dichiarata: 2016 e 2017 contengono più righe con la
-    # stessa (anno, mese, codreg, classe, atc4) e importi diversi — la fonte
-    # non espone la dimensione che le distingue. Il mart le somma nel GROUP BY
-    # e lì la chiave torna univoca (dichiarata in mart.validate).
+    # occorrenza = ROW_NUMBER() sulla chiave (anno, mese, codreg, classe, atc4):
+    # 2016 e 2017 contengono più righe con la stessa chiave e importi diversi —
+    # occorrenza è un identificativo tecnico di riga, non un ranking, e preserva
+    # tutte le righe.
+    primary_key: [anno, mese, codreg, classe, atc4, occorrenza]
 
 mart:
   tables:

@@ -6,6 +6,7 @@ dataset:
   source_id: "istat_dbnomics"
   tags: [economia, istat, va, pil, branca, nace, conti-territoriali]
   category: economia
+  description: "Valore aggiunto per branca NACE, territorio e anno (ISTAT): prezzi correnti e costanti, 1995-2023."
   years: [2023]
   time_coverage:
     start_year: 1995
@@ -104,5 +105,6 @@ mart:
         not_null: [anno, territorio_codice, nace_codice]
         min_rows: 200
 
+        primary_key: [territorio_codice, anno, nace_codice]
 validation:
   fail_on_error: true

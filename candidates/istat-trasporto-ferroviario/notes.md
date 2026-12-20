@@ -20,3 +20,8 @@
 - Molte dimensioni sono costanti per serie (`ALL`, `WORLD`): restano nel clean e non vanno lette come dettaglio.
 - `unita` diversa da `GC_TKM` misura grandezze non confrontabili (tonnellate, viaggi): non aggregare unità diverse.
 - L'eventuale dettaglio per `area` va verificato prima di sommare: il mart aggrega per anno.
+
+## Chiave clean e `occorrenza`
+
+`clean.validate.primary_key`: `[anno, area, unita, merce_nst, unita_carico, paese_origine, paese_destinazione, categoria_trasporto, occorrenza]`.
+La fonte può avere più righe per la stessa combinazione di dimensioni; `occorrenza` = `ROW_NUMBER()` sulla chiave è un identificativo tecnico di riga, non un ranking, e preserva tutte le righe.

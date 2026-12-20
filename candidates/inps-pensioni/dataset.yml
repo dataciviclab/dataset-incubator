@@ -6,6 +6,7 @@ dataset:
   source_id: inps
   tags: [welfare-lavoro, inps, pensioni]
   category: welfare-lavoro
+  description: "Pensioni INPS per trimestre, regione, sesso, classe di età e classe di importo: numero di pensioni, 2020-2024."
   years: [2024] # serie 2020-2024
   time_coverage:
     start_year: 2020
@@ -39,6 +40,7 @@ clean:
   validate:
     not_null: [anno]
     min_rows: 100000
+    primary_key: [anno, trimestre, sesso, classe_eta, classe_importo, area_geografica, gestione, tipo_gestione, categoria, regione]
 
 mart:
   tables:
@@ -51,6 +53,8 @@ mart:
       mart_pensioni_regione_importo:
         min_rows: 5000
 
+        required_columns: [anno, trimestre, area_geografica, regione, sesso, classe_eta, classe_importo, numero_pensioni]
+        primary_key: [anno, trimestre, area_geografica, regione, sesso, classe_eta, classe_importo]
 validation:
   fail_on_error: true
 

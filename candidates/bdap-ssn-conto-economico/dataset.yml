@@ -6,6 +6,7 @@ dataset:
   source_id: "openbdap"
   tags: [sanita, bdap, ssn, conto-economico, bilanci]
   category: sanita
+  description: "Conto economico del Servizio sanitario nazionale per regione e voce di bilancio (BDAP): ricavi, costi e risultato d'esercizio, 2012-2024."
   years: [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
   # Copertura reale della serie: il catalogo OpenBDAP espone 2012-2024 per il
   # Conto Economico SSN a livello regionale (13 annualità).

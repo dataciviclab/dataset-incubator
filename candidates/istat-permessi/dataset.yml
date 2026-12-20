@@ -6,6 +6,7 @@ dataset:
   source_id: "istat_dbnomics"
   tags: [immigrazione, permessi-soggiorno, istat, province]
   category: immigrazione
+  description: "Permessi di soggiorno validi per provincia e cittadinanza (ISTAT), 2008-2024."
   years: [2026]
   time_coverage:
     start_year: 2008
@@ -58,6 +59,7 @@ clean:
   validate:
     not_null: [anno, territorio_codice, livello, permessi]
     min_rows: 100
+    primary_key: [anno, territorio_codice, cittadinanza_codice]
 
 mart:
   tables:

@@ -6,6 +6,7 @@ dataset:
   source_id: "mit_opendata"
   tags: [appalti, mit, opere, incompiute]
   category: appalti
+  description: "Opere pubbliche incompiute in Italia al 2020 (MIT): CUP, stazione appaltante, stato, avanzamento e importi."
   years: [2020]
 
 raw:
@@ -32,6 +33,7 @@ clean:
     not_null:
       - "codice_cup"
       - "titolo_opera_incompiuta"
+    primary_key: [codice_cup]
 
 mart:
   tables:
@@ -44,6 +46,8 @@ mart:
       mart_opere_snapshot:
         min_rows: 380
 
+        required_columns: [anno_di_riferimento, codice_cup, titolo_opera_incompiuta, stazione_appaltante, localizzazione_codice_istat, localizzazione_codice_nuts, ambito_oggettivo, stato_opera, livello_sviluppo, perc_avanzamento_lavori, importo_complessivo_qe, importo_lavori_qe, importo_lavori_sal, importo_oneri_ultimazione, flag_mancanza_fondi, flag_cause_tecniche, flag_sopravvenienza_norme, flag_fallimento_liquidazione, flag_mancato_interesse, flag_opera_fruibile, flag_uso_ridimensionato, flag_infrastruttura_rete, flag_discontinuita_rete]
+        primary_key: [codice_cup]
 validation:
   fail_on_error: true
 

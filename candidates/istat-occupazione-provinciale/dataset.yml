@@ -6,6 +6,7 @@ dataset:
   source_id: "istat_sdmx"
   tags: [welfare-lavoro, istat, occupazione]
   category: welfare-lavoro
+  description: "Tasso di occupazione per provincia, sesso e classe di età (ISTAT), 2018-2025."
   years: [2025]
   time_coverage:
     start_year: 2018
@@ -52,6 +53,7 @@ clean:
     promotion:
       max_row_drop_pct: 80
       fail_on_row_drop_exceeded: false
+    primary_key: [ref_area, anno, indicatore, sesso_codice, eta_codice]
 
 mart:
   tables:
@@ -64,5 +66,7 @@ mart:
       mart_occupazione_provinciale:
         min_rows: 10000
 
+        required_columns: [ref_area, territorio, anno, indicatore, sesso_codice, sesso, eta_codice, eta, valore]
+        primary_key: [ref_area, anno, indicatore, sesso_codice, eta_codice]
 validation:
   fail_on_error: true

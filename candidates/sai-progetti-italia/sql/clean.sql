@@ -1,3 +1,4 @@
+WITH base AS (
 -- SAI Progetti (Sistema Accoglienza e Integrazione) — clean
 -- Fonte: Centri d'Italia (ActionAid Italia + Fondazione Openpolis), CC-BY 4.0
 -- Un record = un progetto SAI a una data di riferimento; `anno` derivato da data_riferimento.
@@ -25,3 +26,10 @@ SELECT
     TRY_CAST("regione_codice_istat" AS BIGINT) AS regione_codice_istat,
     TRY_CAST("regione_abitanti" AS BIGINT) AS regione_abitanti
 FROM raw_input
+)
+SELECT *,
+    ROW_NUMBER() OVER (
+        PARTITION BY anno, progetto_codice, data_riferimento
+        ORDER BY ente_locale_progetto, tipologia, capienza, presenze, comune_id, comune_denominazione, comune_codice_istat, comune_abitanti, comune_codice_catastale, provincia_cm_id, provincia_cm_denominazione, provincia_cm_codice_istat, provincia_cm_abitanti, provincia_cm_sigla, regione_id, regione_denominazione, regione_codice_istat, regione_abitanti
+    ) AS occorrenza
+FROM base

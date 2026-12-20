@@ -1,3 +1,4 @@
+WITH base AS (
 -- MinLavoro flussi — CLEAN
 -- L'extract.py produce già schema long normalizzato; qui solo cast e pulizia.
 -- Genere 'Totale' è riga di subtotale fonte: tenuta ma marcata.
@@ -26,3 +27,10 @@ SELECT
 FROM raw_input
 WHERE cast_double(valore) IS NOT NULL
   AND cast_int(anno) IS NOT NULL
+)
+SELECT *,
+    ROW_NUMBER() OVER (
+        PARTITION BY fonte, tabella_id, tipo_flusso, anno, trimestre, geo_level, geo, genere, is_totale_genere, tipologia_contratto, settore, classe_eta, motivo_cessazione, durata_fascia, qualifica, indicatore
+        ORDER BY valore
+    ) AS occorrenza
+FROM base

@@ -6,6 +6,7 @@ dataset:
   source_id: "ministero_salute"
   tags: [sanita, reparti, ricovero]
   category: sanita
+  description: "Reparti di ricovero per regione, struttura e disciplina (Ministero della Salute): posti letto, ricoveri e giornate di degenza."
   years: [2022]
 
 raw:
@@ -30,6 +31,7 @@ clean:
   validate:
     not_null: [anno]
     min_rows: 100
+    primary_key: [anno, codice_regione, codice_asl, codice_struttura, codice_disciplina]
 
 mart:
   tables:
@@ -39,8 +41,14 @@ mart:
       sql: "sql/mart_regioni_disciplina.sql"
   validate:
     table_rules:
-      mart_regioni: { min_rows: 21 }
-      mart_regioni_disciplina: { min_rows: 500 }
+      mart_regioni:
+        required_columns: [anno, codice_regione, regione, n_reparti, n_strutture_con_reparti, n_discipline_attive, posti_letto_degenza_ordinaria, posti_letto_day_hospital, posti_letto_day_surgery, posti_letto_diurni, posti_letto_utilizzati]
+        primary_key: [anno, codice_regione, regione]
+        min_rows: 21
+      mart_regioni_disciplina:
+        required_columns: [anno, codice_regione, regione, codice_disciplina, disciplina, n_reparti, n_strutture_con_disciplina, posti_letto_degenza_ordinaria, posti_letto_day_hospital, posti_letto_day_surgery, posti_letto_diurni, posti_letto_utilizzati]
+        primary_key: [anno, codice_regione, regione, codice_disciplina, disciplina]
+        min_rows: 500
 
 validation:
   fail_on_error: true

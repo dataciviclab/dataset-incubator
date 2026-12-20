@@ -1,3 +1,4 @@
+WITH base AS (
 -- Centri di accoglienza per migranti (CAS, CPA, Hotspot) — clean
 -- Fonte: Centri d'Italia (ActionAid Italia + Fondazione Openpolis), CC-BY 4.0
 -- Un record = un centro x convenzione in una data di rilevazione (uno snapshot
@@ -38,3 +39,10 @@ SELECT DISTINCT
     trim(CAST("tipologia_centro" AS VARCHAR)) AS tipologia_centro,
     trim(CAST("tipologia_ospiti" AS VARCHAR)) AS tipologia_ospiti
 FROM raw_input
+)
+SELECT *,
+    ROW_NUMBER() OVER (
+        PARTITION BY anno, centro_id, data_stipula_convenzione, tipologia_ospiti
+        ORDER BY centro_denominazione, comune_id, ente_gestore, data_scadenza_convenzione, data_scadenza_proroga, costo_giornaliero_per_ospite, presenze_giornaliere, capienza, procedura_affidamento, operativita, tipologia_centro
+    ) AS occorrenza
+FROM base

@@ -6,6 +6,7 @@ dataset:
   source_id: "mase_dgsaie"
   tags: [energia, carburanti, prezzi, accise, fiscalita]
   category: energia
+  description: "Prezzi settimanali dei carburanti e accise per prodotto (MASE), 2005-2026."
   years: [2026]
   time_coverage:
     start_year: 2005

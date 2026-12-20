@@ -33,7 +33,7 @@ raw:
 
 clean:
   sql: "sql/clean.sql"
-  required_columns: [anno, area, unita, merce_nst, unita_carico, paese_origine, paese_destinazione, categoria_trasporto, valore]
+  required_columns: [anno, area, unita, merce_nst, unita_carico, paese_origine, paese_destinazione, categoria_trasporto, valore, occorrenza]
   read:
     source: auto
     mode: latest
@@ -41,8 +41,9 @@ clean:
     encoding: utf-8
     header: true
   validate:
-    not_null: [anno]
+    not_null: [anno, occorrenza]
     min_rows: 100
+    primary_key: [anno, area, unita, merce_nst, unita_carico, paese_origine, paese_destinazione, categoria_trasporto, occorrenza]
 
 mart:
   tables:

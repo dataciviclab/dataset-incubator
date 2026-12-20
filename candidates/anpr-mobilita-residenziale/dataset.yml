@@ -6,6 +6,7 @@ dataset:
   source_id: "anpr"
   tags: [pa, anpr, mobilita, residenziale]
   category: pa
+  description: "Trasferimenti di residenza tra comuni italiani (ANPR): flussi mensili per comune di partenza e arrivo, 2022-2026."
   years: [2026]
   time_coverage:
     start_year: 2022

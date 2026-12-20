@@ -43,6 +43,7 @@ clean:
   validate:
     not_null: [anno]
     min_rows: 1000
+    primary_key: [anno, regione_carico, regione_scarico, merce_nst, tipo_trasporto, unita, classe_distanza]
 
 mart:
   tables:

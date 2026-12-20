@@ -6,6 +6,7 @@ dataset:
   source_id: "istat_situas"
   tags: [pa, istat, elenco, comuni]
   category: pa
+  description: "Elenco dei comuni italiani (ISTAT SITUAS): codici ISTAT e catastali, superficie, popolazione, regione, provincia e caratteristiche territoriali."
   years: [2026]
 
 raw:
@@ -40,7 +41,9 @@ clean:
     delim: ","
     encoding: "utf-8"
   validate:
+    not_null: [codice_istat, denominazione]
     min_rows: 7000
+    primary_key: [codice_istat]
 
 mart:
   tables:
@@ -55,8 +58,12 @@ mart:
     table_rules:
       mart_superficie:
         min_rows: 7890
+        required_columns: [codice_istat, denominazione, superficie_km2, sigla_provincia, regione]
+        primary_key: [codice_istat]
       mart_codici_catastali:
         min_rows: 7890
 
+        required_columns: [codice_istat, denominazione, codice_catastale, sigla_provincia]
+        primary_key: [codice_istat]
 validation:
   fail_on_error: true

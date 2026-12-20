@@ -44,12 +44,15 @@ clean:
     - grado_menomazione_caso
     - giorni_indennizzati
     - gestione
+    - occorrenza
   validate:
     min_rows: 10000
     not_null:
       - data_rilevazione
       - genere
       - icd10_denunciato
+      - occorrenza
+    primary_key: [data_rilevazione, data_protocollo, sede_inail, genere, luogo_nascita, settore_correlato, sub_settore_correlato, icd10_denunciato, agente_causale, grado_menomazione_caso, occorrenza]
 
 mart:
   tables:

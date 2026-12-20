@@ -6,6 +6,7 @@ dataset:
   source_id: "mef_dag"
   tags: [welfare-lavoro, pensioni, pa, dag, mef]
   category: welfare-lavoro
+  description: "Pensioni della pubblica amministrazione (MEF-DAG): numero di partite e importi per regione, provincia, ufficio e tipo di pensione, 2017-2025."
   years: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
   time_coverage:
     start_year: 2017
