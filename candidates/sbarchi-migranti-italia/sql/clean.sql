@@ -18,15 +18,15 @@ SELECT
     fonte
 FROM (
     SELECT
-        TRY_CAST(Data AS DATE) AS data_sbarchi,
-        TRY_CAST(Valore AS BIGINT) AS valore,
+        safe_date(Data) AS data_sbarchi,
+        cast_bigint(Valore) AS valore,
         CAST(Note AS VARCHAR) AS note,
         CAST(Fonte AS VARCHAR) AS fonte,
         row_number() OVER (
-            PARTITION BY TRY_CAST(Data AS DATE)
-            ORDER BY TRY_CAST(Data_Report AS DATE) DESC
+            PARTITION BY safe_date(Data)
+            ORDER BY safe_date(Data_Report) DESC
         ) AS _rn
     FROM raw_input
-    WHERE TRY_CAST(Valore AS BIGINT) IS NOT NULL
+    WHERE cast_bigint(Valore) IS NOT NULL
 ) t
 WHERE _rn = 1

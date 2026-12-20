@@ -5,10 +5,10 @@ WITH base AS (
 -- Le date sono in formato gg/mm/aaaa.
 
 SELECT
-    TRY_CAST(DataRilevazione AS DATE) AS data_rilevazione,
-    TRY_CAST(DataProtocollo AS DATE) AS data_protocollo,
-    TRY_CAST(DataDefinizione AS DATE) AS data_definizione,
-    TRY_CAST(DataMorte AS DATE) AS data_morte,
+    safe_date(DataRilevazione) AS data_rilevazione,
+    safe_date(DataProtocollo) AS data_protocollo,
+    safe_date(DataDefinizione) AS data_definizione,
+    safe_date(DataMorte) AS data_morte,
     normalize_string(SedeInailCompetente) AS sede_inail,
     normalize_string(Genere) AS genere,
     normalize_string(LuogoNascita) AS luogo_nascita,
