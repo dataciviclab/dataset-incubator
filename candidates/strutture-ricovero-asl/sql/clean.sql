@@ -4,10 +4,10 @@
 
 SELECT
     anno,
-    TRIM(codice_struttura) AS codice_struttura,
-    TRIM(denominazione_struttura) AS denominazione_struttura,
-    TRIM(comune) AS comune,
-    TRIM(sigla_provincia_struttura) AS sigla_provincia_struttura,
+    normalize_string(codice_struttura) AS codice_struttura,
+    normalize_string(denominazione_struttura) AS denominazione_struttura,
+    normalize_string(comune) AS comune,
+    normalize_string(sigla_provincia_struttura) AS sigla_provincia_struttura,
     posti_letto_previsti,
     posti_letto_utilizzati,
     personale_uomini,
@@ -23,11 +23,11 @@ SELECT
     giornate_degenza,
     giornate_disponibili,
     codice_tipo_struttura,
-    CAST("Sottotipo struttura" AS INTEGER) AS sottotipo_struttura,
-    TRIM("Tipo struttura") AS tipo_struttura,
-    TRIM(codice_regione) AS codice_regione,
-    TRIM("Regione") AS regione,
+    cast_int("Sottotipo struttura") AS sottotipo_struttura,
+    normalize_string("Tipo struttura") AS tipo_struttura,
+    normalize_string(codice_regione) AS codice_regione,
+    normalize_string("Regione") AS regione,
     codice_asl,
-    TRIM(asl) AS asl
+    normalize_string(asl) AS asl
 FROM raw_input
 WHERE anno = {year}
