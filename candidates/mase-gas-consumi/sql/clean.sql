@@ -7,12 +7,12 @@
 
 WITH src AS (
     SELECT
-        TRY_CAST(NULLIF(TRIM(anno), '') AS INTEGER) AS anno,
+        cast_int(normalize_string(anno)) AS anno,
         normalize_string(regione) AS regione,
         normalize_string(provincia) AS provincia,
-        TRY_CAST(NULLIF(TRIM(industriale), '') AS DOUBLE) AS industriale,
-        TRY_CAST(NULLIF(TRIM(termoelettrico), '') AS DOUBLE) AS termoelettrico,
-        TRY_CAST(NULLIF(TRIM(reti), '') AS DOUBLE) AS reti
+        cast_double(normalize_string(industriale)) AS industriale,
+        cast_double(normalize_string(termoelettrico)) AS termoelettrico,
+        cast_double(normalize_string(reti)) AS reti
     FROM raw_input
     WHERE normalize_string(provincia) IS NOT NULL
 ),

@@ -6,11 +6,11 @@
 -- (in Sm3 grezzi nonostante il titolo "Miliardi").
 
 SELECT
-    TRY_CAST(NULLIF(TRIM(anno), '') AS INTEGER) AS anno,
-    TRY_CAST(NULLIF(TRIM(mese), '') AS INTEGER) AS mese,
-    CASE WHEN NULLIF(TRIM(mese), '') IS NULL THEN 'annuale' ELSE 'mensile' END AS granularita,
+    cast_int(normalize_string(anno)) AS anno,
+    cast_int(normalize_string(mese)) AS mese,
+    CASE WHEN normalize_string(mese) IS NULL THEN 'annuale' ELSE 'mensile' END AS granularita,
     normalize_string(paese_origine) AS paese_origine,
-    TRY_CAST(NULLIF(TRIM(import_msmc), '') AS DOUBLE) AS import_msmc
+    cast_double(normalize_string(import_msmc)) AS import_msmc
 FROM raw_input
 WHERE normalize_string(paese_origine) IS NOT NULL
-  AND TRY_CAST(NULLIF(TRIM(import_msmc), '') AS DOUBLE) IS NOT NULL
+  AND cast_double(normalize_string(import_msmc)) IS NOT NULL
