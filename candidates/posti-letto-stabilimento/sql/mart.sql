@@ -6,8 +6,9 @@ SELECT
     ci.descrizione_disciplina,
     ci.codice_disciplina,
     ci.tipo_di_disciplina,
-    -- codice_struttura non è univoco tra aziende: identità = azienda|struttura|subcodice
-    COUNT(DISTINCT ci.codice_azienda || '|' || ci.codice_struttura || '|' || ci.subcodice) AS strutture_con_reparto,
+    -- codice_struttura non è univoco tra aziende e subcodice è spesso NULL:
+    -- identità = azienda|struttura|subcodice con COALESCE (|| con NULL darebbe NULL)
+    COUNT(DISTINCT COALESCE(CAST(ci.codice_azienda AS VARCHAR), '') || '|' || COALESCE(CAST(ci.codice_struttura AS VARCHAR), '') || '|' || COALESCE(CAST(ci.subcodice AS VARCHAR), '')) AS strutture_con_reparto,
     SUM(ci.posti_letto_degenza_ordinaria) AS tot_posti_letto_degenza_ordinaria,
     SUM(ci.posti_letto_day_hospital) AS tot_posti_letto_day_hospital,
     SUM(ci.posti_letto_day_surgery) AS tot_posti_letto_day_surgery,

@@ -8,7 +8,10 @@ WITH centri AS (
         centro_id,
         MAX(regione_codice_istat) AS regione_codice_istat,
         MAX(regione_denominazione) AS regione_denominazione,
-        MAX(tipologia_centro) AS tipologia_centro,
+        -- se il centro ha più tipologie nello stesso anno, etichetta esplicita
+        -- invece di sceglierne una arbitrariamente
+        CASE WHEN COUNT(DISTINCT tipologia_centro) > 1 THEN 'MULTIPLA'
+             ELSE MAX(tipologia_centro) END AS tipologia_centro,
         MAX(capienza) AS capienza,
         MAX(presenze_giornaliere) AS presenze,
         AVG(costo_giornaliero_per_ospite) AS costo_giornaliero_per_ospite

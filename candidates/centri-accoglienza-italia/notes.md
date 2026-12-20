@@ -53,3 +53,6 @@ File unico CSV multi-anno (2018-2024), **uno snapshot per anno al 31/12**.
   centro sono convenzioni/categorie con valori diversi, non additivi. Il dizionario
   della fonte (`metadati_centri_v2026.xlsx`) definisce `capienza` come capienza
   massima del centro e `comune_codice_istat` come testo. Dizionario completo: `METADATI.md`.
+- `tipologia_centro`: se un centro ha più tipologie nello stesso anno (8 coppie
+  anno/centro nel 2023-2024), la riga è etichettata `MULTIPLA` invece di sceglierne
+  una arbitrariamente.

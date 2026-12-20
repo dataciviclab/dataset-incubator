@@ -10,7 +10,7 @@ SELECT
     MAX(ci.sigla_provincia) AS sigla_provincia,
     MAX(ci.codice_regione) AS codice_regione,
     MAX(ci.descrizione_regione) AS descrizione_regione,
-    COUNT(DISTINCT ci.codice_azienda || '|' || ci.codice_struttura || '|' || ci.subcodice) AS n_strutture,
+    COUNT(DISTINCT COALESCE(CAST(ci.codice_azienda AS VARCHAR), '') || '|' || COALESCE(CAST(ci.codice_struttura AS VARCHAR), '') || '|' || COALESCE(CAST(ci.subcodice AS VARCHAR), '')) AS n_strutture,
     SUM(ci.n_reparti) AS tot_reparti,
     SUM(ci.posti_letto_degenza_ordinaria) AS tot_posti_letto_degenza_ordinaria,
     SUM(ci.posti_letto_day_hospital) AS tot_posti_letto_day_hospital,
