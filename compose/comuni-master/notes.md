@@ -2,7 +2,7 @@
 
 ## Join
 
-- **Chiave per IPA**: codice catastale (Belfiore), via `upper(trim(h.codice_catastale)) = upper(trim(ip.cod_cat))`
+- **Chiave per IPA**: codice catastale (Belfiore), via `upper(normalize_string(h.codice_catastale)) = upper(normalize_string(ip.cod_cat))`
 - **Chiave per ISTAT CSV**: codice catastale (stessa logica)
 - **Perché non codice ISTAT**: i codici ISTAT non coincidono tra SITUAS e IPA per tutte le regioni (es. Cagliari: 118006 in SITUAS vs 092009 in IPA). Il codice catastale è universale.
 - **Copertura NUTS**: 7.768/7.894 (98,4%)

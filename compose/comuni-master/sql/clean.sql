@@ -38,25 +38,25 @@ hub AS (
 -- con fallback al hub per le righe non joinate.
 istat_nuts AS (
     SELECT
-        lpad(trim(col_cod_istat), 6, '0') AS codice_istat,
-        upper(trim(col_cod_catastale)) AS codice_catastale,
-        trim(col_sigla_provincia) AS sigla_provincia,
-        trim(col_denominazione_regione) AS regione,
-        trim(col_nuts1_2021) AS nuts1_2021,
-        trim(col_nuts2_2021) AS nuts2_2021,
-        trim(col_nuts3_2021) AS nuts3_2021,
-        trim(col_nuts1_2024) AS nuts1_2024,
-        trim(col_nuts2_2024) AS nuts2_2024,
-        trim(col_nuts3_2024) AS nuts3_2024,
-        try_cast(col_cod_ripartizione AS INTEGER) AS codice_ripartizione,
-        trim(col_ripartizione) AS ripartizione,
-        CASE WHEN trim(col_flag_capoluogo) = '1' THEN TRUE ELSE FALSE END AS flag_capoluogo,
-        try_cast(col_tipologia_uts AS INTEGER) AS codice_tipologia_uts,
-        trim(col_denominazione_uts) AS denominazione_uts,
-        nullif(trim(col_denominazione_altra), '') AS denominazione_altra_lingua,
-        lpad(trim(col_cod_110province), 6, '0') AS codice_110_province,
-        lpad(trim(col_cod_107province), 6, '0') AS codice_107_province,
-        lpad(trim(col_cod_103province), 6, '0') AS codice_103_province
+        pad_code(col_cod_istat, 6) AS codice_istat,
+        upper(normalize_string(col_cod_catastale)) AS codice_catastale,
+        normalize_string(col_sigla_provincia) AS sigla_provincia,
+        normalize_string(col_denominazione_regione) AS regione,
+        normalize_string(col_nuts1_2021) AS nuts1_2021,
+        normalize_string(col_nuts2_2021) AS nuts2_2021,
+        normalize_string(col_nuts3_2021) AS nuts3_2021,
+        normalize_string(col_nuts1_2024) AS nuts1_2024,
+        normalize_string(col_nuts2_2024) AS nuts2_2024,
+        normalize_string(col_nuts3_2024) AS nuts3_2024,
+        cast_int(col_cod_ripartizione) AS codice_ripartizione,
+        normalize_string(col_ripartizione) AS ripartizione,
+        decode_flag(col_flag_capoluogo, '1') AS flag_capoluogo,
+        cast_int(col_tipologia_uts) AS codice_tipologia_uts,
+        normalize_string(col_denominazione_uts) AS denominazione_uts,
+        normalize_string(col_denominazione_altra) AS denominazione_altra_lingua,
+        pad_code(col_cod_110province, 6) AS codice_110_province,
+        pad_code(col_cod_107province, 6) AS codice_107_province,
+        pad_code(col_cod_103province, 6) AS codice_103_province
     FROM read_csv(
         '{root}/data/raw/{dataset}/{year}/istat_codici.csv',
         -- skip=2: l'intestazione ISTAT è UNA riga logica che occupa 3 righe
@@ -89,19 +89,19 @@ istat_nuts AS (
             'col_nuts2_2024': 'VARCHAR', 'col_nuts3_2024': 'VARCHAR'
         }
     )
-    WHERE col_cod_istat IS NOT NULL AND trim(col_cod_istat) != ''
+    WHERE normalize_string(col_cod_istat) IS NOT NULL
 ),
 
 -- IPA enti (da GCS): solo categoria L6 (Comuni)
 -- Raggruppa per codice catastale per prendere il miglior match
 ipa AS (
     SELECT
-        trim(codice_catastale_comune) AS cod_cat,
+        normalize_string(codice_catastale_comune) AS cod_cat,
         any_value(codice_ipa ORDER BY CASE WHEN lower(codice_ipa) LIKE 'c\_%' ESCAPE '\' THEN 0 ELSE 1 END, codice_ipa) AS codice_ipa,
         any_value(codice_fiscale_ente ORDER BY CASE WHEN lower(codice_ipa) LIKE 'c\_%' ESCAPE '\' THEN 0 ELSE 1 END, codice_ipa) AS codice_fiscale,
         any_value(denominazione_ente ORDER BY CASE WHEN lower(codice_ipa) LIKE 'c\_%' ESCAPE '\' THEN 0 ELSE 1 END, codice_ipa) AS denominazione_ipa,
         any_value(codice_categoria ORDER BY CASE WHEN lower(codice_ipa) LIKE 'c\_%' ESCAPE '\' THEN 0 ELSE 1 END, codice_ipa) AS codice_categoria,
-        any_value(trim(codice_catastale_comune) ORDER BY CASE WHEN lower(codice_ipa) LIKE 'c\_%' ESCAPE '\' THEN 0 ELSE 1 END, codice_ipa) AS codice_catastale_comune,
+        any_value(normalize_string(codice_catastale_comune) ORDER BY CASE WHEN lower(codice_ipa) LIKE 'c\_%' ESCAPE '\' THEN 0 ELSE 1 END, codice_ipa) AS codice_catastale_comune,
         any_value(codice_istat ORDER BY CASE WHEN lower(codice_ipa) LIKE 'c\_%' ESCAPE '\' THEN 0 ELSE 1 END, codice_ipa) AS codice_istat_ipa,
         any_value(acronimo ORDER BY CASE WHEN lower(codice_ipa) LIKE 'c\_%' ESCAPE '\' THEN 0 ELSE 1 END, codice_ipa) AS acronimo,
         any_value(indirizzo ORDER BY CASE WHEN lower(codice_ipa) LIKE 'c\_%' ESCAPE '\' THEN 0 ELSE 1 END, codice_ipa) AS indirizzo,
@@ -112,7 +112,7 @@ ipa AS (
         union_by_name=true
     )
     WHERE codice_categoria = 'L6'
-      AND codice_catastale_comune IS NOT NULL AND trim(codice_catastale_comune) != ''
+      AND normalize_string(codice_catastale_comune) IS NOT NULL
     GROUP BY codice_catastale_comune
 )
 
@@ -159,6 +159,6 @@ SELECT
     ip.indirizzo, ip.cap, ip.sito_istituzionale
 
 FROM hub h
-LEFT JOIN istat_nuts n ON upper(trim(h.codice_catastale)) = n.codice_catastale
-LEFT JOIN ipa ip ON upper(trim(h.codice_catastale)) = upper(trim(ip.cod_cat))
+LEFT JOIN istat_nuts n ON upper(normalize_string(h.codice_catastale)) = n.codice_catastale
+LEFT JOIN ipa ip ON upper(normalize_string(h.codice_catastale)) = upper(normalize_string(ip.cod_cat))
 ORDER BY h.codice_istat
