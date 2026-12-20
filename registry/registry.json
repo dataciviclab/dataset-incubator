@@ -3013,7 +3013,7 @@
         "inail_malattie_professionali__mart_genere"
       ],
       "last_run": {
-        "at": "2026-12-20T16:40:51.489805+00:00",
+        "at": "2026-12-20T22:13:38.296847+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -6364,7 +6364,7 @@
         "mortalita_istat_evitabile__mart_regioni_v3"
       ],
       "last_run": {
-        "at": "2026-12-20T17:01:35.124765+00:00",
+        "at": "2026-12-20T22:14:15.331064+00:00",
         "year": 2022,
         "status": "SUCCESS"
       }
@@ -7281,7 +7281,7 @@
         "reparti_ricovero__mart_regioni_disciplina"
       ],
       "last_run": {
-        "at": "2026-12-20T17:03:41.139214+00:00",
+        "at": "2026-12-20T22:14:40.940530+00:00",
         "year": 2022,
         "status": "SUCCESS"
       }
@@ -7693,7 +7693,7 @@
         "sbarchi_migranti_italia__mart_sbarchi_mensili"
       ],
       "last_run": {
-        "at": "2026-12-20T17:03:54.752775+00:00",
+        "at": "2026-12-20T22:15:45.846720+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -7954,7 +7954,7 @@
         "strutture_asl__mart_regioni"
       ],
       "last_run": {
-        "at": "2026-12-20T17:03:59.195804+00:00",
+        "at": "2026-12-20T22:15:59.051178+00:00",
         "year": 2022,
         "status": "SUCCESS"
       }
@@ -8145,7 +8145,7 @@
         "strutture_ricovero_asl__mart_regioni"
       ],
       "last_run": {
-        "at": "2026-12-20T17:04:06.888030+00:00",
+        "at": "2026-12-20T22:17:14.746559+00:00",
         "year": 2022,
         "status": "SUCCESS"
       }
