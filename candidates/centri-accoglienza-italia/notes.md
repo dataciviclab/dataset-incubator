@@ -1,9 +1,11 @@
 # centri-accoglienza-italia
 
 ## Issue
+
 DataCivicLab/dataset-incubator#595
 
 ## Fonte
+
 Centri d'Italia (ActionAid Italia + Fondazione Openpolis), CC-BY 4.0.
 File unico CSV multi-anno (2018-2024), **uno snapshot per anno al 31/12**.
 
@@ -13,10 +15,11 @@ File unico CSV multi-anno (2018-2024), **uno snapshot per anno al 31/12**.
 - 47.419 righe raw, 29 colonne → **47.213 dopo la dedup** delle 206 righe esatte
   duplicate della fonte (concentrate nel 2023-24)
 - **Granularità**: centro × **convenzione** in una rilevazione annuale. Lo stesso
-  `centro_id` compare più volte (più contratti con capienza e date diverse):
-  il mart conta `COUNT(DISTINCT centro_id)` come numero di centri e
-  `SUM(capienza)` su tutte le convenzioni.
-- Geografia con codici ISTAT a tutti i livelli (comune, provincia, regione)
+  `centro_id` compare più volte (più contratti/categorie con capienza e date
+  diverse): i mart usano una base **per centro** (una riga, `MAX(capienza)`,
+  `MAX(presenze)`, `AVG(costo)`), non la somma delle righe.
+- Geografia con codici ISTAT a tutti i livelli (comune, provincia, regione);
+  `comune_codice_istat` è VARCHAR a 6 cifre (codice, non numero).
 
 ## Analitico
 
@@ -28,8 +31,8 @@ File unico CSV multi-anno (2018-2024), **uno snapshot per anno al 31/12**.
   gli estremi sono Friuli/Basilicata 3,42 e Puglia 0,77 posti/1.000 ab.
 - **Sovraffollamento** (convenzioni con presenze > capienza): 6,2% (2018) → 12,2%
   (2022) → **22,8% (2023)** → 16,2% (2024).
-- Capacità CAS attiva in calo dal 2018 (133.590 posti) al 2021 (62.926), poi
-  risalita a 106.439 nel 2024.
+- Capacità CAS attiva: 133.590 posti nel 2018, minimo 62.926 nel 2021,
+  101.302 nel 2024 (base per centro).
 
 ## Cautele
 
@@ -39,10 +42,17 @@ File unico CSV multi-anno (2018-2024), **uno snapshot per anno al 31/12**.
 - SAI/SIPROIMI non sono in questo CSV (file separati).
 - `tipologia_centro` ha varianti testuali (es. "CAS ADULTI", "CAS ADULTI UOMINI").
 - Il file bandi ANAC non è accessibile (Access Denied).
+- Nel 2018 ci sono 1.346 righe INATTIVO (escluse dai mart, che filtrano ATTIVO).
 
-## Chiave clean e `occorrenza`
+## Mart (2026-12-20)
 
-`clean.validate.primary_key`: `[anno, centro_id, data_stipula_convenzione, tipologia_ospiti, occorrenza]`.
-Lo stesso centro/convenzione può comparire con più tipologie di ospiti e con
-capienza/presenze diverse; `occorrenza` = `ROW_NUMBER()` sulla chiave è un
-identificativo tecnico di riga, non un ranking, e preserva tutte le righe.
+- `centri_regione`: regione × anno × tipologia, capienza/presenze sommate sui centri.
+- `mart_comuni`: comune × anno; `codice_istat_comune` joinabile con
+  `comuni_master.codice_istat`; `tasso_occupazione_pct = SUM(presenze)/SUM(capienza)`.
+- Base per centro = `MAX(capienza)`/`MAX(presenze)`: le righe multiple dello stesso
+  centro sono convenzioni/categorie con valori diversi, non additivi. Il dizionario
+  della fonte (`metadati_centri_v2026.xlsx`) definisce `capienza` come capienza
+  massima del centro e `comune_codice_istat` come testo. Dizionario completo: `METADATI.md`.
+- `tipologia_centro`: se un centro ha più tipologie nello stesso anno (8 coppie
+  anno/centro nel 2023-2024), la riga è etichettata `MULTIPLA` invece di sceglierne
+  una arbitrariamente.
