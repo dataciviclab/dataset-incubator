@@ -6,6 +6,7 @@ dataset:
   source_id: "openbdap"
   tags: [welfare-lavoro, dipendenti, pubblici]
   category: welfare-lavoro
+  description: "Dipendenti pubblici per ente, comparto, contratto e categoria (BDAP/RGS): organico, genere, part-time, assunzioni e cessazioni, 2010-2024."
   years: [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
   # Copertura reale della serie. Dichiararla esplicitamente fa vincere il
   # period derivato dal config su quello editoriale preservato nel registry
@@ -42,6 +43,7 @@ clean:
       - "anno"
       - "ente"
       - "comparto"
+    primary_key: [anno, tipo_istituzione, codice_istituzione, codice_ente_bdap, codice_comparto, codice_contratto, codice_macrocategoria, codice_categoria]
 
 mart:
   tables:
@@ -63,9 +65,25 @@ mart:
     table_rules:
       mart_comparti_anno:
         min_rows: 6
+        required_columns: [anno, comparto, dipendenti_totali, assunti_totali, cessati_totali, saldo_netto, tasso_assunzione_pct, tasso_uscita_pct, tasso_turnover_lordo_pct, quota_donne_pct]
+        primary_key: [anno, comparto]
       mart_genere_categoria:
         min_rows: 5
 
+        required_columns: [anno, macrocategoria, dipendenti_totali, donne, uomini, quota_donne_pct, delta_quota_donne_pct]
+        primary_key: [anno, macrocategoria]
+      mart_turnover_enti:
+        required_columns: [anno, ente, comparto, tipo_istituzione, organico_totale, assunti_totali, cessati_totali, saldo_netto, tasso_turnover_pct, tasso_assunzione_pct, tasso_uscita_pct, rank_turnover]
+        primary_key: [anno, ente, comparto, tipo_istituzione]
+        min_rows: 1
+      mart_part_time:
+        required_columns: [anno, comparto, dipendenti_totali, donne_part_time, donne_pt_pct, uomini_part_time, uomini_pt_pct, pt_totale, pt_su_totale_pct, donne_su_pt_pct]
+        primary_key: [anno, comparto]
+        min_rows: 1
+      mart_tipo_istituzione:
+        required_columns: [anno, tipo_istituzione, organico_totale, organico_medio_per_ente, enti, assunti_totali, cessati_totali, saldo_netto, var_organico_pct]
+        primary_key: [anno, tipo_istituzione]
+        min_rows: 1
 validation:
   fail_on_error: true
 

@@ -1,3 +1,4 @@
+WITH base AS (
 -- clean.sql: trasporto ferroviario (ISTAT 117_1057 via DBnomics).
 -- Molte dimensioni sono costanti per serie (ALL/WORLD): restano in chiaro e il
 -- mart seleziona quelle che contano.
@@ -14,3 +15,10 @@ select
     cast_double(OBS_VALUE) as valore
 from raw_input
 where cast_double(OBS_VALUE) is not null
+)
+SELECT *,
+    ROW_NUMBER() OVER (
+        PARTITION BY anno, area, unita, merce_nst, unita_carico, paese_origine, paese_destinazione, categoria_trasporto
+        ORDER BY valore
+    ) AS occorrenza
+FROM base

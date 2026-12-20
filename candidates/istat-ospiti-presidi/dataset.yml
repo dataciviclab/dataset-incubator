@@ -6,6 +6,7 @@ dataset:
   source_id: "istat_dbnomics"
   tags: [sanita, rsa, anziani, ospiti, presidi-residenziali, istat]
   category: sanita
+  description: "Ospiti dei presidi residenziali socio-assistenziali per regione, età e livello di assistenza (ISTAT), 2009-2023."
   years: [2023]
   time_coverage:
     start_year: 2009

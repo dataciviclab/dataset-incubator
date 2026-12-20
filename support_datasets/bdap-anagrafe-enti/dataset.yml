@@ -6,6 +6,7 @@ dataset:
   source_id: "openbdap"
   tags: [pa, bdap, anagrafe, enti]
   category: pa
+  description: "Anagrafe degli enti pubblici italiani (BDAP): anagrafica, codici IPA/SIOPE/ISTAT e dati territoriali per ente."
   years: [2026]
 
 raw:
@@ -38,7 +39,9 @@ clean:
     delim: ";"
     encoding: "cp1252"
   validate:
+    not_null: [id_ente]
     min_rows: 30000
+    primary_key: [id_ente]
 
 mart:
   tables:
@@ -51,5 +54,7 @@ mart:
       mart_anagrafe_enti:
         min_rows: 30000
 
+        required_columns: [id_ente, denominazione, cf, piva, codice_istat_comune, codice_comune, codice_catastale, codice_provincia, sigla_provincia, codice_regione, codice_ente_ipa, codice_ente_siope]
+        primary_key: [id_ente]
 validation:
   fail_on_error: true

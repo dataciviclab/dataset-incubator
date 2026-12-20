@@ -1,3 +1,4 @@
+WITH base AS (
 SELECT
     cast_int(cast_bigint(anno)) AS anno,
     budget::VARCHAR AS budget,
@@ -32,7 +33,7 @@ SELECT
     -- Flag RRF (Recovery and Resilience Facility): trasferimenti di bilancio
     -- UE→Stato, NON grant analitici — distorcono trend e classifiche (2023:
     -- 23,9 mld su 27,9 = 86%). Tenuto nel clean (dato completo), escluso
-    -- dalle mart analitiche. Decisione civic-director 2026-08-03.
+    -- dalle mart analitiche. Decisione di progetto 2026-08-03.
     CASE WHEN UPPER(nome_programma::VARCHAR) LIKE '%RECOVERY%' THEN 'SI' ELSE 'NO' END AS is_rrf,
     tipo_finanziamento::VARCHAR AS tipo_finanziamento,
     codice_gruppo_beneficiario::VARCHAR AS codice_gruppo_beneficiario,
@@ -59,3 +60,10 @@ SELECT
     END AS project_id
 FROM raw_input
 WHERE UPPER(paese_beneficiario::VARCHAR) = 'ITALY'
+)
+SELECT *,
+    ROW_NUMBER() OVER (
+        PARTITION BY anno, rif_impegno_giuridico, beneficiario_nome, beneficiario_partita_iva, nome_programma, importo_contrattato, oggetto_contributo, data_inizio_progetto, data_fine_progetto
+        ORDER BY budget, rif_bilancio, flag_no_profit, flag_ong, flag_coordinatore, beneficiario_indirizzo, beneficiario_citta, beneficiario_cap, paese_beneficiario, nuts2, zona_geografica, luogo_azione, importo_contrattato_stimato, importo_consumato_stimato, impegno_importo_a, importo_aggiuntivo_ridotto_b, impegno_totale_a_plus_b, impegno_consumato, fonte_dettaglio, tipo_spesa, dipartimento_responsabile, linea_bilancio_codice, linea_bilancio_nome, is_rrf, tipo_finanziamento, codice_gruppo_beneficiario, tipo_beneficiario, tipo_contratto, tipo_gestione, paese_beneficiante, call_id, project_id
+    ) AS occorrenza
+FROM base

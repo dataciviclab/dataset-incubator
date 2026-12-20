@@ -6,6 +6,7 @@ dataset:
   source_id: "mit_opendata"
   tags: [ambiente, mit, incidentalita]
   category: ambiente
+  description: "Incidentalità stradale in Italia per mese e anno (MIT): incidenti, morti, feriti e indici, 2001-2018."
   years: [2001]
   time_coverage:
     start_year: 2001
@@ -54,6 +55,7 @@ clean:
       - "incidenti"
       - "morti"
       - "feriti"
+    primary_key: [anno, mese]
 
 mart:
   tables:
@@ -66,6 +68,8 @@ mart:
       mart_mensile:
         min_rows: 200
 
+        required_columns: [anno, mese, mese_num, incidenti, morti, feriti, incidenti_mortali, indice_mortalita, indice_gravita, indice_lesivita]
+        primary_key: [anno, mese]
 validation:
   fail_on_error: true
 

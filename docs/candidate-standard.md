@@ -131,6 +131,11 @@ parquet). In `table_rules` usa `min_rows: 0` quando 0 righe è un risultato legi
 (naz/reg/prv/com) da un solo config. Va usata quando la gerarchia territoriale è il
 prodotto principale; per mart analitici misti restano le tabelle esplicite.
 
+**Naming**: in questo pattern `mart_trend` è un **growth** multi-anno (CAGR/delta),
+non una serie temporale. Per le serie usare `mart_serie_*` (`anno × entità × misura`).
+La distinzione e le forme canoniche sono in
+[`lab-ops/operations/mart-design.md`](https://github.com/dataciviclab/lab-ops/blob/main/operations/mart-design.md).
+
 ### 2.5 Esempio minimo completo
 
 ```yaml

@@ -6,6 +6,7 @@ dataset:
   source_id: "fts"
   tags: [finanza-pubblica, fts, eu, grants]
   category: finanza-pubblica
+  description: "Grant diretti dell'Unione europea in Italia (FTS): beneficiario, programma, importi, date e riferimento di gara, 2020-2025."
   years: [2025, 2024, 2023, 2022, 2021, 2020]
   time_coverage: {start_year: 2020, end_year: 2025}
 
@@ -22,7 +23,7 @@ raw:
 
 clean:
   sql: "sql/clean.sql"
-  required_columns: [anno, budget, rif_impegno_giuridico, rif_bilancio, beneficiario_nome, beneficiario_partita_iva, flag_no_profit, flag_ong, flag_coordinatore, beneficiario_indirizzo, beneficiario_citta, beneficiario_cap, paese_beneficiario, nuts2, zona_geografica, luogo_azione, importo_contrattato, importo_contrattato_stimato, importo_consumato_stimato, impegno_importo_a, importo_aggiuntivo_ridotto_b, impegno_totale_a_plus_b, impegno_consumato, fonte_dettaglio, tipo_spesa, oggetto_contributo, dipartimento_responsabile, linea_bilancio_codice, linea_bilancio_nome, nome_programma, is_rrf, tipo_finanziamento, codice_gruppo_beneficiario, tipo_beneficiario, data_inizio_progetto, data_fine_progetto, tipo_contratto, tipo_gestione, paese_beneficiante, call_id, project_id]
+  required_columns: [anno, budget, rif_impegno_giuridico, rif_bilancio, beneficiario_nome, beneficiario_partita_iva, flag_no_profit, flag_ong, flag_coordinatore, beneficiario_indirizzo, beneficiario_citta, beneficiario_cap, paese_beneficiario, nuts2, zona_geografica, luogo_azione, importo_contrattato, importo_contrattato_stimato, importo_consumato_stimato, impegno_importo_a, importo_aggiuntivo_ridotto_b, impegno_totale_a_plus_b, impegno_consumato, fonte_dettaglio, tipo_spesa, oggetto_contributo, dipartimento_responsabile, linea_bilancio_codice, linea_bilancio_nome, nome_programma, is_rrf, tipo_finanziamento, codice_gruppo_beneficiario, tipo_beneficiario, data_inizio_progetto, data_fine_progetto, tipo_contratto, tipo_gestione, paese_beneficiante, call_id, project_id, occorrenza]
   read:
     source: auto
     mode: latest
@@ -34,15 +35,16 @@ clean:
     strict_mode: false
     ignore_errors: true
   validate:
-    not_null: [anno, beneficiario_nome]
+    not_null: [anno, beneficiario_nome, occorrenza]
     min_rows: 3000
-    # ⚠ DER0GA primary_key: il sorgente FTS contiene righe duplicate reali
-    # (stesso rif_impegno_giuridico + beneficiario + importi + oggetto +
-    # programma + date) — anche con 8 campi restano 38 duplicati identici
-    # su 8.559 righe Italy (2023). PK non dichiarabile: vedi notes.md.
+    # occorrenza = ROW_NUMBER() sulla chiave naturale: il sorgente FTS contiene
+    # righe duplicate reali (stesso rif_impegno_giuridico + beneficiario +
+    # importi + oggetto + programma + date) — occorrenza le distingue e
+    # preserva tutte le righe.
     promotion:
       max_row_drop_pct: 100.0
       fail_on_row_drop_exceeded: false
+    primary_key: [anno, rif_impegno_giuridico, beneficiario_nome, beneficiario_partita_iva, nome_programma, importo_contrattato, oggetto_contributo, data_inizio_progetto, data_fine_progetto, occorrenza]
 
 mart:
   tables:

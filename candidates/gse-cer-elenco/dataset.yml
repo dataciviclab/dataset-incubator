@@ -10,6 +10,7 @@ dataset:
   source_id: "gse_opendata"
   tags: [energia, cer, comunita-energetiche, rinnovabili, pnrr]
   category: energia
+  description: "Comunità energetiche rinnovabili (CER) italiane (GSE): denominazione, potenza, impianti, utenze, comune e regione, snapshot 2025."
   years: [2025]
 
 raw:
@@ -30,6 +31,7 @@ clean:
   validate:
     not_null: [denominazione, comune, regione]
     min_rows: 800
+    primary_key: [denominazione, comune, potenza_kw, n_impianti, n_utenze, latitudine, longitudine]
 
 mart:
   tables:

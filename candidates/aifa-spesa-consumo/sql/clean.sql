@@ -1,3 +1,4 @@
+WITH base AS (
 -- clean.sql - aifa_spesa_consumo
 -- Input: CSV pipe-separated, header presente, 17 colonne (2016-2025)
 -- Output: raw-faithful con normalizzazione delle stringhe
@@ -56,3 +57,10 @@ SELECT
     numero_confezioni_convenzionata,
     spesa_convenzionata
 FROM src
+)
+SELECT *,
+    ROW_NUMBER() OVER (
+        PARTITION BY anno, mese, codreg, classe, atc4
+        ORDER BY atc1, descrizione_atc1, atc2, descrizione_atc2, atc3, descrizione_atc3, descrizione_atc4, numero_confezioni_traccia, spesa_flusso_tracciabilita, numero_confezioni_convenzionata, spesa_convenzionata, regione
+    ) AS occorrenza
+FROM base

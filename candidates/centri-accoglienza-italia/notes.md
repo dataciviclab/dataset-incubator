@@ -39,3 +39,10 @@ File unico CSV multi-anno (2018-2024), **uno snapshot per anno al 31/12**.
 - SAI/SIPROIMI non sono in questo CSV (file separati).
 - `tipologia_centro` ha varianti testuali (es. "CAS ADULTI", "CAS ADULTI UOMINI").
 - Il file bandi ANAC non è accessibile (Access Denied).
+
+## Chiave clean e `occorrenza`
+
+`clean.validate.primary_key`: `[anno, centro_id, data_stipula_convenzione, tipologia_ospiti, occorrenza]`.
+Lo stesso centro/convenzione può comparire con più tipologie di ospiti e con
+capienza/presenze diverse; `occorrenza` = `ROW_NUMBER()` sulla chiave è un
+identificativo tecnico di riga, non un ranking, e preserva tutte le righe.

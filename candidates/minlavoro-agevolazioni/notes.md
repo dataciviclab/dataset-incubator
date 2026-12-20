@@ -12,7 +12,7 @@
 - **tipologia_contratto / categoria / settore come campi nullable**: non tutte le tabelle hanno tutte le dimensioni. Lo schema long le rende tutte opzionali.
 - **Solo decontribuzione e detassazione nei mart**: le altre agevolazioni (omnicomprensività ecc.) hanno volumi bassi e non hanno serie storica.
 - **Filtro anno NOT NULL nel clean**: le tabelle cross-section senza serie storica non producono righe utili ai mart; escluirle evita righe con anno NULL nelle aggregazioni.
-- **primary_key deroga (clean)**: non dichiarata — tabelle eterogenee con dimensioni parziali. PK dichiarate nei mart.
+- **Chiave clean**: `[tabella_id, tipo_agevolazione, regione, mese, settore, tipologia_contratto, categoria, indicatore, anno, occorrenza]`. Tabelle eterogenee con dimensioni parziali; `occorrenza` = `ROW_NUMBER()` sulla chiave è un identificativo tecnico di riga, non un ranking, e preserva tutte le righe.
 
 ## Rischi noti
 

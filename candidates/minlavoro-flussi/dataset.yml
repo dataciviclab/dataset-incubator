@@ -36,13 +36,15 @@ clean:
     mode: all
     header: true
     encoding: "utf-8"
-  required_columns: [fonte, tabella_id, tipo_flusso, anno, indicatore, valore]
+  required_columns: [fonte, tabella_id, tipo_flusso, anno, indicatore, valore, occorrenza]
   validate:
     min_rows: 10000
-    not_null: [anno, tipo_flusso, valore]
-    # primary_key deroga: schema long fuso — la stessa combinazione di dimensioni
-    # può comparire in più tabelle fonte (NOTA e RA) e con indicatori diversi.
-    # L'unicità è garantita a livello di (tabella_id, indicatore, dimensioni).
+    not_null: [anno, tipo_flusso, valore, occorrenza]
+    # occorrenza = ROW_NUMBER() sullo schema long: la stessa combinazione di
+    # dimensioni può comparire in più tabelle fonte (NOTA e RA) e con indicatori
+    # diversi; occorrenza è un identificativo tecnico di riga e preserva tutte
+    # le righe.
+    primary_key: [fonte, tabella_id, tipo_flusso, anno, trimestre, geo_level, geo, genere, is_totale_genere, tipologia_contratto, settore, classe_eta, motivo_cessazione, durata_fascia, qualifica, indicatore, occorrenza]
 
 mart:
   tables:
@@ -66,6 +68,14 @@ mart:
         primary_key: [anno, territorio, tipo_flusso]
         min_rows: 100
 
+      mart_trasformazioni:
+        required_columns: [anno, geo_level, territorio, genere, n_trasformazioni]
+        primary_key: [anno, geo_level, territorio, genere]
+        min_rows: 1
+      mart_gap_genere:
+        required_columns: [anno, tipo_flusso, n_maschi, n_femmine, delta_assoluto, gap_pct]
+        primary_key: [anno, tipo_flusso]
+        min_rows: 1
 validation:
   fail_on_error: true
 

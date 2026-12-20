@@ -6,6 +6,7 @@ dataset:
   source_id: "istat_dbnomics"
   tags: [trasporti, ferrovia, merci, intermodale, istat, dbnomics]
   category: trasporti
+  description: "Trasporto ferroviario di merci in Italia (ISTAT 117_1057): tonnellate-km per area, merceologia, unità di carico e paese di origine/destinazione, 2004-2024."
   years: [2026]
   time_coverage:
     start_year: 2004
@@ -33,7 +34,7 @@ raw:
 
 clean:
   sql: "sql/clean.sql"
-  required_columns: [anno, area, unita, merce_nst, unita_carico, paese_origine, paese_destinazione, categoria_trasporto, valore]
+  required_columns: [anno, area, unita, merce_nst, unita_carico, paese_origine, paese_destinazione, categoria_trasporto, valore, occorrenza]
   read:
     source: auto
     mode: latest
@@ -41,8 +42,9 @@ clean:
     encoding: utf-8
     header: true
   validate:
-    not_null: [anno]
+    not_null: [anno, occorrenza]
     min_rows: 100
+    primary_key: [anno, area, unita, merce_nst, unita_carico, paese_origine, paese_destinazione, categoria_trasporto, occorrenza]
 
 mart:
   tables:

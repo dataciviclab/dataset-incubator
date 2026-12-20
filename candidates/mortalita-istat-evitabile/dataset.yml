@@ -6,6 +6,7 @@ dataset:
   source_id: "istat_sdmx"
   tags: [sanita, mortalita, istat, evitabile]
   category: sanita
+  description: "Mortalità evitabile per regione, sesso, età, istruzione e causa (ISTAT): decessi, popolazione e tassi standardizzati, 2022."
   years: [2022]
 
 raw:
@@ -42,9 +43,18 @@ mart:
       sql: "sql/mart_regioni_v3.sql"
   validate:
     table_rules:
-      mart_regioni_v1: { min_rows: 21 }
-      mart_regioni_v2: { min_rows: 21 }
-      mart_regioni_v3: { min_rows: 21 }
+      mart_regioni_v1:
+        required_columns: [anno, cod_territorio, territorio, decessi_30plus, pop_media_30plus, tasso_grezzo_10000_30plus]
+        primary_key: [anno, cod_territorio, territorio]
+        min_rows: 21
+      mart_regioni_v2:
+        required_columns: [anno, cod_territorio, territorio, decessi_evitabili_30plus, pop_media_30plus, tasso_grezzo_evitabile_10000_30plus]
+        primary_key: [anno, cod_territorio, territorio]
+        min_rows: 21
+      mart_regioni_v3:
+        required_columns: [anno, cod_territorio, territorio, decessi_evitabili_30plus, pop_media_30plus, tasso_grezzo_evitabile_10000_30plus, tasso_std_broad_evitabile_10000_30plus]
+        primary_key: [anno, cod_territorio, territorio]
+        min_rows: 21
 
 validation:
   fail_on_error: true

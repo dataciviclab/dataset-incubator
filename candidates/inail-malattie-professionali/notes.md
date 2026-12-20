@@ -24,3 +24,9 @@
 - **Snapshot unico**: senza storico, un'analisi temporale richiede più run nel tempo.
 - **Codici regione INAIL**: numerici (es. "19" = Lombardia), non ISO. Il clean usa `SedeInailCompetente` come stringa libera.
 - **Valori sentinella**: `grado_menomazione_caso = -1` appare in 1 riga — valore sentinella della fonte per "non calcolabile". Non bloccante, filtrato nei mart per `IS NOT NULL` ma non per `> 0`.
+
+## Chiave clean e `occorrenza`
+
+`clean.validate.primary_key`: `[data_rilevazione, data_protocollo, sede_inail, genere, luogo_nascita, settore_correlato, sub_settore_correlato, icd10_denunciato, agente_causale, grado_menomazione_caso, occorrenza]`.
+Microdati senza identificativi: `occorrenza` = `ROW_NUMBER()` sulla chiave è un
+identificativo tecnico di riga, non un ranking, e preserva tutte le righe.

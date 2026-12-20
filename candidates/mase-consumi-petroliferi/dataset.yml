@@ -6,6 +6,7 @@ dataset:
   source_id: "mase_dgsaie"
   tags: [energia, petrolio, carburanti, consumi, serie-storica]
   category: energia
+  description: "Consumi mensili di prodotti petroliferi per prodotto e anno (MASE), 2002-2025."
   years: [2025]
   # Anno nominale: il preprocess scarica l'intera serie (2002-2025) in un unico
   # raw_input.csv. Non esistono file separati per anno: 2025 e' il rilascio piu recente.

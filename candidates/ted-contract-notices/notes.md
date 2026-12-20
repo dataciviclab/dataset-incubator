@@ -46,3 +46,11 @@ Il filtro `ISO_COUNTRY_CODE = 'IT'` cattura i bandi pubblicati da stazioni appal
 ## Rischio schema drift
 
 Il formato TED CSV è stabile (stesse 64 colonne identificate in anni diversi), ma cambi di schema XSD potrebbero introdurre variazioni. Usare `toolkit schema_diff` per monitorare.
+
+## Chiave clean e `occorrenza`
+
+`clean.validate.primary_key`: `[id_notice_cn, id_lotto, occorrenza]`.
+Lo stesso bando/lotto può comparire in più righe di fonte con `future_can_id`
+diverso; `occorrenza` = `ROW_NUMBER()` su `[id_notice_cn, id_lotto]` è un
+identificativo tecnico di riga, non un ranking, e preserva tutte le righe.
+Il mart `mart_bandi_ue_italia` espone `occorrenza` e la usa nella propria PK.

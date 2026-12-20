@@ -6,6 +6,7 @@ dataset:
   source_id: "istat_sdmx"
   tags: [welfare-lavoro, istat, housing, censimento, sfitto, abitazioni]
   category: welfare-lavoro
+  description: "Abitazioni per comune e titolo di possesso (Censimento ISTAT): stock, occupate, sfitte e tasso di sfitto, 2019-2023."
   # years = vintage dell'output, non il perimetro dati (che sta in time_coverage).
   # Stessa convenzione di istat-migrazioni: file unico, serie 2019-2023, partizione 2026.
   years: [2026]
@@ -100,14 +101,17 @@ mart:
         primary_key: [codice_istat_comune, anno]
         not_null: [codice_istat_comune, anno, abitazioni, tasso_sfitto_pct]
         min_rows: 20000
+        required_columns: [codice_istat_comune, anno, abitazioni, abitazioni_occupate, abitazioni_non_occupate, tasso_sfitto_pct, tipo_rilevazione]
       mart_italia_serie:
         primary_key: [anno, misura_codice]
         not_null: [anno, misura_codice, valore]
         min_rows: 9
+        required_columns: [anno, misura_codice, misura, valore, tipo_rilevazione]
       mart_affitto_2019:
         primary_key: [codice_istat_comune, anno]
         not_null: [codice_istat_comune, anno]
         min_rows: 7000
 
+        required_columns: [codice_istat_comune, anno, occupate_proprieta, occupate_affitto, occupate_altro, quota_affitto_pct, tipo_rilevazione]
 validation:
   fail_on_error: true

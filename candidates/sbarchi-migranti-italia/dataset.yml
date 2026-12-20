@@ -13,6 +13,7 @@ dataset:
   years: [2026]
   tags: [immigrazione, migranti, sbarchi]
   category: immigrazione
+  description: "Sbarchi di migranti in Italia per giorno (Ministero dell'Interno), 2019-2026."
   # La fonte pubblica l'intera serie: se aggiunge un anno va aggiornato end_year,
   # altrimenti il metadato resta indietro rispetto ai dati.
   time_coverage:
@@ -49,3 +50,9 @@ mart:
   tables:
     - name: "mart_sbarchi_mensili"
       sql: "sql/mart_sbarchi.sql"
+  validate:
+    table_rules:
+      mart_sbarchi_mensili:
+        required_columns: [mese, giorni_con_sbarchi, tot_sbarchi, media_giornaliera, picco_giornaliero, minimo_giornaliero]
+        primary_key: [mese]
+        min_rows: 1

@@ -12,7 +12,7 @@
 
 - **Fusione NOTA+RA**: le due pubblicazioni sono lo stesso fenomeno (comunicazioni obbligatorie). I totali nazionali coincidono esattamente sugli anni sovrapposti (2021-2023). La fusione in un'unica tabella long evita ambiguità su quale fonte usare.
 - **Schema long**: 16 colonne con dimensioni nullable. Ogni riga traccia la tabella di origine via `tabella_id` per traceability completa.
-- **primary_key deroga (clean)**: non dichiarata — schema long fuso con indicatori multipli e tabelle fonte sovrapposte. L'unicità reale è (tabella_id, indicatore, dimensioni). Le PK sono dichiarate nei mart.
+- **Chiave clean**: schema long con `occorrenza` = `ROW_NUMBER()` su `[fonte, tabella_id, tipo_flusso, anno, trimestre, geo_level, geo, genere, is_totale_genere, tipologia_contratto, settore, classe_eta, motivo_cessazione, durata_fascia, qualifica, indicatore]`; identificativo tecnico di riga, non un ranking, preserva tutte le righe.
 
 ## Rischi noti
 

@@ -6,6 +6,7 @@ dataset:
   source_id: "istat_sdmx"
   tags: [welfare-lavoro, istat, housing, crowding]
   category: welfare-lavoro
+  description: "Indice di affollamento abitativo per titolo di godimento e caratteristiche della famiglia (ISTAT), 2004-2025."
   years: [2024]
   time_coverage:
     start_year: 2004
@@ -57,6 +58,7 @@ clean:
   validate:
     not_null: [anno, titolo_godimento_codice]
     min_rows: 100
+    primary_key: [anno, ref_area_codice, indicatore_codice, misura_codice, titolo_godimento_codice, numero_componenti_nucleo, tipologia_nucleo_codice, numero_figli, numero_anziani, quintile_reddito_codice, sesso_percettore_principale_codice, eta_percettore_principale_codice, titolo_studio_percettore_codice, condizione_professionale_percettore_codice]
 
 mart:
   tables:
@@ -70,5 +72,7 @@ mart:
         not_null: [anno, titolo_godimento_codice]
         min_rows: 35
 
+        required_columns: [anno, ref_area_codice, ref_area, titolo_godimento_codice, titolo_godimento, componenti_per_100mq]
+        primary_key: [anno, ref_area_codice, titolo_godimento_codice]
 validation:
   fail_on_error: true

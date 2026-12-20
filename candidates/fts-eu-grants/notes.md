@@ -38,7 +38,7 @@ Gli importi XLSX sono già numerici con **punto decimale** (`29759799.09`), ness
 
 ## RRF — Recovery and Resilience Facility
 
-Flag `is_rrf` nel clean ('SI'/'NO' su `nome_programma LIKE '%Recovery%'`). Il RRF è un trasferimento di bilancio UE→Stato (non un grant analitico): 2023 = 23,9 mld su 27,9 totali (86%). **Escluso dalle mart analitiche** ma esposto come `importo_rrf_eur` nel trend. Decisione civic-director 2026-08-03 (opzione 3: flag, dato completo preservato).
+Flag `is_rrf` nel clean ('SI'/'NO' su `nome_programma LIKE '%Recovery%'`). Il RRF è un trasferimento di bilancio UE→Stato (non un grant analitico): 2023 = 23,9 mld su 27,9 totali (86%). **Escluso dalle mart analitiche** ma esposto come `importo_rrf_eur` nel trend. Decisione di progetto 2026-08-03 (opzione 3: flag, dato completo preservato).
 
 ## Discrepanza vs discussion #395
 
@@ -76,4 +76,4 @@ Il clean espone `call_id` e `project_id` per il join con le call del portale F&T
 - Alcuni beneficiari sono offuscati (`*****`) per motivi di privacy.
 - I nomi dei programmi non sono normalizzati — il raggruppamento per categoria è fatto nel mart.
 - Le date progetto possono essere vuote o `-` (normalizzate a vuoto dallo script, ~1.100 righe in data_fine 2020).
-- **PK non dichiarabile a livello riga**: il sorgente FTS contiene righe duplicate reali (stesso rif_impegno + beneficiario + importi + oggetto + date). Anche con 8 campi restano 38 duplicati identici su 8.559 righe (2023). Deroga primary_key (§4 candidate-standard).
+- **Chiave clean**: `[anno, rif_impegno_giuridico, beneficiario_nome, beneficiario_partita_iva, nome_programma, importo_contrattato, oggetto_contributo, data_inizio_progetto, data_fine_progetto, occorrenza]`. Il sorgente FTS contiene righe duplicate reali (stesso rif_impegno + beneficiario + importi + oggetto + date); `occorrenza` = `ROW_NUMBER()` sulla chiave naturale è un identificativo tecnico di riga, non un ranking, e preserva tutte le righe.

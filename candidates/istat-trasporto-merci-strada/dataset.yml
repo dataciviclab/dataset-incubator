@@ -6,6 +6,7 @@ dataset:
   source_id: "istat_dbnomics"
   tags: [trasporti, merci, strada, istat, dbnomics, origine-destinazione]
   category: trasporti
+  description: "Trasporto merci su strada per regione di carico e scarico, merceologia, tipo di trasporto e classe di distanza (ISTAT 121_330), 2008-2024."
   years: [2026]
   time_coverage:
     start_year: 2008
@@ -43,6 +44,7 @@ clean:
   validate:
     not_null: [anno]
     min_rows: 1000
+    primary_key: [anno, regione_carico, regione_scarico, merce_nst, tipo_trasporto, unita, classe_distanza]
 
 mart:
   tables:

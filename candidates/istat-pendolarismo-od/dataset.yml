@@ -93,10 +93,12 @@ mart:
         primary_key: [codice_istat]
         not_null: [codice_istat, lavoro_entranti, lavoro_uscenti, lavoro_auto_contenimento_pct]
         min_rows: 7500
+        required_columns: [codice_istat, comune, provincia, regione, popolazione_residente, in_anagrafica, lavoro_intra, lavoro_uscenti, lavoro_entranti, lavoro_saldo, lavoro_auto_contenimento_pct, studio_uscenti, studio_entranti]
       mart_flussi_top:
         primary_key: [motivo, comune_residenza, comune_destinazione]
         not_null: [motivo, comune_residenza, comune_destinazione, pendolari]
         min_rows: 200
 
+        required_columns: [motivo, comune_residenza, comune_residenza_nome, provincia_residenza, comune_destinazione, comune_destinazione_nome, provincia_destinazione, pendolari]
 validation:
   fail_on_error: true

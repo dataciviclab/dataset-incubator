@@ -14,6 +14,7 @@ SELECT
     cpv_codice,
     cpv_codici_aggiuntivi,
     id_lotto,
+    occorrenza,
     n_lotti,
     valore_euro,
     valore_euro_fin_1,

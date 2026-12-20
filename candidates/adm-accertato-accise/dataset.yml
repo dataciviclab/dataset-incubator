@@ -6,6 +6,7 @@ dataset:
   source_id: "adm_opendata"
   tags: [finanza-pubblica, accise, dogane, fiscalita, energia, regioni]
   category: finanza-pubblica
+  description: "Accertamenti di accisa su energia elettrica e gas per regione, settore e anno (ADM), 2022-2024."
   years: [2024]
   time_coverage:
     start_year: 2022

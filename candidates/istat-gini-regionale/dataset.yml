@@ -6,6 +6,7 @@ dataset:
   source_id: "istat_dbnomics"
   tags: [finanza-pubblica, istat, gini]
   category: finanza-pubblica
+  description: "Indice di Gini del reddito netto per regione e anno (ISTAT): disuguaglianza con e senza fitti imputati, 2003-2024."
   years: [2023]
   time_coverage:
     start_year: 2003
@@ -45,6 +46,7 @@ clean:
   validate:
     not_null: [anno, regione_codice, pres_aff_imp]
     min_rows: 50
+    primary_key: [anno, regione_codice, pres_aff_imp]
 
 mart:
   tables:
@@ -58,5 +60,7 @@ mart:
         not_null: [anno, regione_codice, pres_aff_imp]
         min_rows: 400
 
+        required_columns: [anno, regione_codice, regione, pres_aff_imp, gini]
+        primary_key: [anno, regione_codice, pres_aff_imp]
 validation:
   fail_on_error: true

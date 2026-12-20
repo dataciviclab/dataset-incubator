@@ -11,6 +11,7 @@ dataset:
   source_id: "centri_d_italia"
   tags: [immigrazione, sai, progetti]
   category: immigrazione
+  description: "Progetti SAI (Sistema Accoglienza e Integrazione) per regione, comune e tipologia: capienza e presenze, 2018-2024."
   years: [2026]
   time_coverage:
     start_year: 2018
@@ -35,12 +36,19 @@ clean:
     quote: '"'
     escape: '"'
   read_mode: robust
-  required_columns: ["progetto_codice", "data_riferimento", "ente_locale_progetto", "tipologia", "capienza"]
+  required_columns: ["progetto_codice", "data_riferimento", "ente_locale_progetto", "tipologia", "capienza", "occorrenza"]
   sql: "sql/clean.sql"
   validate:
-    not_null: [anno]
+    not_null: [anno, occorrenza]
+    primary_key: [anno, progetto_codice, data_riferimento, occorrenza]
 
 mart:
   tables:
     - name: "progetti_regione"
       sql: "sql/mart.sql"
+  validate:
+    table_rules:
+      progetti_regione:
+        required_columns: [anno, regione_codice_istat, regione_denominazione, tipologia, progetti, capienza_totale, presenze_totali, capienza_media_progetto]
+        primary_key: [anno, regione_codice_istat, regione_denominazione, tipologia]
+        min_rows: 1

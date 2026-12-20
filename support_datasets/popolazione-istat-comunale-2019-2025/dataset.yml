@@ -6,6 +6,7 @@ dataset:
   source_id: "istat_sdmx"
   tags: [welfare-lavoro, popolazione, istat]
   category: welfare-lavoro
+  description: "Popolazione residente per comune, età e stato civile (ISTAT POSAS), 2019-2025."
   years: [2019, 2020, 2021, 2022, 2023, 2024, 2025]
 
 raw:
@@ -40,6 +41,7 @@ clean:
       - "comune"
       - "eta"
     min_rows: 1000
+    primary_key: [anno, codice_comune, eta]
 
 mart:
   tables:
@@ -61,7 +63,27 @@ mart:
         grain: [codice_comune, comune, fascia_eta]
         exclude_metrics: [anno, eta]
   required_tables: ["popolazione_by_comune", "popolazione_by_eta"]
-  validate: {}
-
+  validate:
+    table_rules:
+      popolazione_by_comune:
+        required_columns: [anno_riferimento, codice_comune, comune, popolazione_residente, popolazione_maschile, popolazione_femminile]
+        primary_key: [anno_riferimento, codice_comune, comune]
+        min_rows: 1
+      popolazione_by_eta:
+        required_columns: [anno_riferimento, codice_comune, comune, eta, popolazione_residente, popolazione_maschile, popolazione_femminile]
+        primary_key: [anno_riferimento, codice_comune, eta]
+        min_rows: 1
+      popolazione_by_regione:
+        required_columns: [anno_riferimento, regione, popolazione_residente, popolazione_maschile, popolazione_femminile, numero_comuni, superficie_km2, densita_ab_km2]
+        primary_key: [anno_riferimento, regione]
+        min_rows: 1
+      popolazione_by_provincia:
+        required_columns: [anno_riferimento, sigla_provincia, provincia, regione, popolazione_residente, popolazione_maschile, popolazione_femminile, numero_comuni, superficie_km2, densita_ab_km2]
+        primary_key: [anno_riferimento, sigla_provincia, provincia, regione]
+        min_rows: 1
+      popolazione_indicatori:
+        required_columns: [anno_riferimento, codice_comune, comune, popolazione_totale, pop_0_14, pop_15_64, pop_65_plus, pop_under_18, pop_75_plus, indice_vecchiaia, rapporto_dipendenza, pct_under_18, pct_over_65, pct_over_75]
+        primary_key: [anno_riferimento, codice_comune, comune]
+        min_rows: 1
 validation:
   fail_on_error: true

@@ -6,6 +6,7 @@ dataset:
   source_id: "ec_ameco"
   tags: [economia, previsioni, commissione-europea, debito, pil, ameco]
   category: economia
+  description: "Indicatori macroeconomici AMECO della Commissione europea (PIL, debito, disoccupazione, investimenti, previsioni) per 6 paesi, 1960-2028."
   years: [2026]
   time_coverage:
     start_year: 1960

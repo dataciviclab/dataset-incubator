@@ -6,6 +6,7 @@ dataset:
   source_id: "istat_situas"
   tags: [pa, comuni, master]
   category: pa
+  description: "Master dei comuni italiani: codici ISTAT e catastali, superficie, popolazione, confini NUTS, provincia, regione e codici IPA."
   years: [2026]
 
 raw:
@@ -84,5 +85,7 @@ mart:
       mart_comuni_master:
         min_rows: 7894
 
+        required_columns: [codice_istat, denominazione, codice_catastale, sigla_provincia, provincia, regione, superficie_km2, popolazione_residente, popolazione_legale, zona_altimetrica, altitudine, comune_litoraneo, comune_isolano, nuts1_2021, nuts2_2021, nuts3_2021, nuts1_2024, nuts2_2024, nuts3_2024, codice_ripartizione, ripartizione, flag_capoluogo, codice_tipologia_uts, denominazione_uts, denominazione_altra_lingua, codice_110_province, codice_107_province, codice_103_province, codice_ipa, codice_fiscale, denominazione_ipa, codice_categoria, codice_catastale_comune, codice_istat_ipa, acronimo, indirizzo, cap, sito_istituzionale]
+        primary_key: [codice_istat]
 validation:
   fail_on_error: true

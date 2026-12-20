@@ -1,3 +1,4 @@
+WITH base AS (
 -- MinLavoro agevolazioni — CLEAN
 -- Esclude righe senza anno (tabelle cross-section senza serie storica:
 -- altre_agevolazioni, obiettivi decontribuzione, contratti attivi detassazione).
@@ -16,3 +17,10 @@ SELECT
 FROM raw_input
 WHERE cast_double(valore) IS NOT NULL
   AND cast_int(anno) IS NOT NULL
+)
+SELECT *,
+    ROW_NUMBER() OVER (
+        PARTITION BY tabella_id, tipo_agevolazione, regione, mese, settore, tipologia_contratto, categoria, indicatore, anno
+        ORDER BY valore
+    ) AS occorrenza
+FROM base
