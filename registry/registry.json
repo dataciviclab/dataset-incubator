@@ -83,7 +83,7 @@
         "adm_accertato_accise__mart_trend_regioni"
       ],
       "last_run": {
-        "at": "2026-12-20T16:18:22.777101+00:00",
+        "at": "2026-12-20T22:30:48.981850+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -443,7 +443,7 @@
         "art_taxi_ncc__mart_taxi_ncc_per_capite"
       ],
       "last_run": {
-        "at": "2026-12-20T16:22:56.676896+00:00",
+        "at": "2026-12-20T22:30:53.197008+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -2000,7 +2000,7 @@
         "comuni_master__mart_comuni_master"
       ],
       "last_run": {
-        "at": "2026-12-20T17:07:03.776346+00:00",
+        "at": "2026-12-20T22:30:58.288337+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
