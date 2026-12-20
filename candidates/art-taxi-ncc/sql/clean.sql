@@ -6,9 +6,9 @@
 --   toolkit run clean -c dataset.yml
 
 SELECT
-    {year}::INTEGER AS anno,
-    trim(CAST("Comune" AS VARCHAR)) AS comune,
-    TRY_CAST("TAXI" AS BIGINT) AS taxi,
-    TRY_CAST("NCC" AS BIGINT) AS ncc,
-    TRY_CAST("Popolazione residente" AS BIGINT) AS popolazione_residente
+    cast_int({year}) AS anno,
+    normalize_string("Comune") AS comune,
+    cast_bigint("TAXI") AS taxi,
+    cast_bigint("NCC") AS ncc,
+    cast_bigint("Popolazione residente") AS popolazione_residente
 FROM raw_input
