@@ -18,7 +18,7 @@ trend mensile). Run passed con years: [2026]. 22.176 righe, 7 colonne.
 ## Note tecniche
 
 - Fonte: http_file standard (GitHub raw, ANPR opendata)
-- clean.sql: macro standard (cast_int, normalize_string, LPAD codici ISTAT)
+- clean.sql: macro standard (cast_int, normalize_string, pad_code codici ISTAT)
 - Il dataset è un file unico con tutti gli anni: le mart leggono `FROM clean_input`
   (nessun multi-year necessario — i 5 anni sono nello stesso parquet)
 - ESTERO è una entità valida (arrivo e partenza) — non filtrata
