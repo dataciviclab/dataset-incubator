@@ -6,7 +6,8 @@ SELECT
     ci.descrizione_disciplina,
     ci.codice_disciplina,
     ci.tipo_di_disciplina,
-    COUNT(DISTINCT ci.codice_struttura) AS strutture_con_reparto,
+    -- codice_struttura non è univoco tra aziende: identità = azienda|struttura|subcodice
+    COUNT(DISTINCT ci.codice_azienda || '|' || ci.codice_struttura || '|' || ci.subcodice) AS strutture_con_reparto,
     SUM(ci.posti_letto_degenza_ordinaria) AS tot_posti_letto_degenza_ordinaria,
     SUM(ci.posti_letto_day_hospital) AS tot_posti_letto_day_hospital,
     SUM(ci.posti_letto_day_surgery) AS tot_posti_letto_day_surgery,

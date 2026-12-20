@@ -46,9 +46,16 @@ mart:
   tables:
     - name: "strutture_regione"
       sql: "sql/mart.sql"
+    - name: "mart_comuni"
+      sql: "sql/mart_comuni.sql"
   validate:
     table_rules:
       strutture_regione:
         required_columns: [anno, regione_codice_istat, regione_denominazione, sai_struttura_tipologia, sai_progetto_tipologia, strutture, capienza_totale, presenze_totali]
         primary_key: [anno, regione_codice_istat, regione_denominazione, sai_struttura_tipologia, sai_progetto_tipologia]
         min_rows: 1
+      mart_comuni:
+        required_columns: [anno, codice_istat_comune, comune, regione_denominazione, strutture, capienza_totale, presenze_totali]
+        not_null: [anno, codice_istat_comune, comune]
+        primary_key: [anno, codice_istat_comune]
+        min_rows: 400

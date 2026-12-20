@@ -44,12 +44,19 @@ mart:
   tables:
     - name: "mart_regioni_disciplina"
       sql: "sql/mart.sql"
+    - name: "mart_comuni"
+      sql: "sql/mart_comuni.sql"
   validate:
     table_rules:
       mart_regioni_disciplina:
         required_columns: [anno, descrizione_regione, codice_regione, descrizione_disciplina, codice_disciplina, tipo_di_disciplina, strutture_con_reparto, tot_posti_letto_degenza_ordinaria, tot_posti_letto_day_hospital, tot_posti_letto_day_surgery, tot_posti_letto, tot_reparti]
         primary_key: [anno, codice_regione, codice_disciplina, tipo_di_disciplina]
         min_rows: 500
+      mart_comuni:
+        required_columns: [anno, codice_istat_comune, comune, sigla_provincia, descrizione_regione, n_strutture, tot_reparti, tot_posti_letto_degenza_ordinaria, tot_posti_letto_day_hospital, tot_posti_letto_day_surgery, tot_posti_letto_degenza_a_pagamento, tot_posti_letto]
+        not_null: [anno, codice_istat_comune, comune]
+        primary_key: [anno, codice_istat_comune]
+        min_rows: 600
 
 validation:
   fail_on_error: true

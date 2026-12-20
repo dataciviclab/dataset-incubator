@@ -12,7 +12,8 @@ SELECT
     TRY_CAST("Subcodice" AS INTEGER) AS subcodice,
     TRIM("Denominazione Struttura/Stabilimento") AS denominazione_struttura_stabilimento,
     TRIM("Indirizzo") AS indirizzo,
-    TRY_CAST("Codice Comune" AS INTEGER) AS codice_comune,
+    -- Codice ISTAT del comune: resta un codice, non un numero (zeri iniziali)
+    LPAD(CAST(TRY_CAST("Codice Comune" AS INTEGER) AS VARCHAR), 6, '0') AS codice_comune,
     TRIM("Comune") AS comune,
     TRIM("Sigla Provincia") AS sigla_provincia,
     TRY_CAST("Codice tipo struttura" AS DOUBLE) AS codice_tipo_struttura,

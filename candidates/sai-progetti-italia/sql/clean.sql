@@ -13,7 +13,8 @@ SELECT
     TRY_CAST("presenze" AS BIGINT) AS presenze,
     TRY_CAST("comune_id" AS BIGINT) AS comune_id,
     trim(CAST("comune_denominazione" AS VARCHAR)) AS comune_denominazione,
-    TRY_CAST("comune_codice_istat" AS BIGINT) AS comune_codice_istat,
+    -- Codice ISTAT del comune: codice, non numero (zeri iniziali)
+    LPAD(CAST(TRY_CAST("comune_codice_istat" AS BIGINT) AS VARCHAR), 6, '0') AS comune_codice_istat,
     TRY_CAST("comune_abitanti" AS BIGINT) AS comune_abitanti,
     trim(CAST("comune_codice_catastale" AS VARCHAR)) AS comune_codice_catastale,
     TRY_CAST("provincia_cm_id" AS BIGINT) AS provincia_cm_id,

@@ -48,9 +48,16 @@ mart:
   tables:
     - name: "centri_regione"
       sql: "sql/mart.sql"
+    - name: "mart_comuni"
+      sql: "sql/mart_comuni.sql"
   validate:
     table_rules:
       centri_regione:
         required_columns: [anno, regione_codice_istat, regione_denominazione, tipologia_centro, numero_centri, capienza_totale, presenze_totali, costo_medio_giornaliero, tasso_occupazione_pct]
         primary_key: [anno, regione_codice_istat, regione_denominazione, tipologia_centro]
         min_rows: 5
+      mart_comuni:
+        required_columns: [anno, codice_istat_comune, comune, regione_denominazione, numero_centri, capienza_totale, presenze_totali, costo_medio_giornaliero, tasso_occupazione_pct]
+        not_null: [anno, codice_istat_comune]
+        primary_key: [anno, codice_istat_comune]
+        min_rows: 1000
