@@ -1583,7 +1583,7 @@
         },
         {
           "name": "comune_codice_istat",
-          "type": "BIGINT",
+          "type": "VARCHAR",
           "role": "dimension",
           "description": "Codice ISTAT del comune (6 cifre, join con comuni_master)",
           "semantic_type": "municipality_code"
@@ -1730,10 +1730,11 @@
         }
       ],
       "mart_refs": [
-        "centri_accoglienza_italia__centri_regione"
+        "centri_accoglienza_italia__centri_regione",
+        "centri_accoglienza_italia__mart_comuni"
       ],
       "last_run": {
-        "at": "2026-12-20T16:27:25.075712+00:00",
+        "at": "2026-12-20T21:55:06.125456+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -7004,7 +7005,7 @@
         },
         {
           "name": "codice_comune",
-          "type": "INTEGER",
+          "type": "VARCHAR",
           "role": "dimension",
           "description": "Codice ISTAT comune",
           "semantic_type": "municipality_code"
@@ -7091,10 +7092,11 @@
         }
       ],
       "mart_refs": [
-        "posti_letto_stabilimento__mart_regioni_disciplina"
+        "posti_letto_stabilimento__mart_regioni_disciplina",
+        "posti_letto_stabilimento__mart_comuni"
       ],
       "last_run": {
-        "at": "2026-12-20T17:03:28.606760+00:00",
+        "at": "2026-12-20T21:56:07.216206+00:00",
         "year": 2023,
         "status": "SUCCESS"
       }
@@ -7361,7 +7363,7 @@
         },
         {
           "name": "comune_codice_istat",
-          "type": "BIGINT",
+          "type": "VARCHAR",
           "role": "dimension",
           "description": "Codice ISTAT del comune (6 cifre, join con comuni_master)",
           "semantic_type": "municipality_code"
@@ -7442,10 +7444,11 @@
         }
       ],
       "mart_refs": [
-        "sai_progetti_italia__progetti_regione"
+        "sai_progetti_italia__progetti_regione",
+        "sai_progetti_italia__mart_comuni"
       ],
       "last_run": {
-        "at": "2026-12-20T17:03:48.555353+00:00",
+        "at": "2026-12-20T21:56:16.301838+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -7503,7 +7506,7 @@
         },
         {
           "name": "comune_codice_istat",
-          "type": "BIGINT",
+          "type": "VARCHAR",
           "role": "dimension",
           "description": "Codice ISTAT del comune (6 cifre, join con comuni_master)",
           "semantic_type": "municipality_code"
@@ -7609,7 +7612,7 @@
         },
         {
           "name": "data_fine",
-          "type": "VARCHAR",
+          "type": "DATE",
           "role": "dimension",
           "description": "Data di fine attività (vuota se ancora attiva)"
         },
@@ -7633,10 +7636,11 @@
         }
       ],
       "mart_refs": [
-        "sai_strutture_italia__strutture_regione"
+        "sai_strutture_italia__strutture_regione",
+        "sai_strutture_italia__mart_comuni"
       ],
       "last_run": {
-        "at": "2026-12-20T17:03:51.421152+00:00",
+        "at": "2026-12-20T21:56:19.510359+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -8778,6 +8782,17 @@
         "regione_codice_istat",
         "regione_denominazione",
         "tipologia_centro"
+      ]
+    },
+    {
+      "slug": "centri_accoglienza_italia__mart_comuni",
+      "dataset": "centri_accoglienza_italia",
+      "table": "mart_comuni",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "codice_istat_comune"
       ]
     },
     {
@@ -9960,6 +9975,16 @@
       ]
     },
     {
+      "slug": "posti_letto_stabilimento__mart_comuni",
+      "dataset": "posti_letto_stabilimento",
+      "table": "mart_comuni",
+      "layout": "glob",
+      "primary_key": [
+        "anno",
+        "codice_istat_comune"
+      ]
+    },
+    {
       "slug": "posti_letto_stabilimento__mart_regioni_disciplina",
       "dataset": "posti_letto_stabilimento",
       "table": "mart_regioni_disciplina",
@@ -9998,6 +10023,17 @@
       ]
     },
     {
+      "slug": "sai_progetti_italia__mart_comuni",
+      "dataset": "sai_progetti_italia",
+      "table": "mart_comuni",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "codice_istat_comune"
+      ]
+    },
+    {
       "slug": "sai_progetti_italia__progetti_regione",
       "dataset": "sai_progetti_italia",
       "table": "progetti_regione",
@@ -10008,6 +10044,17 @@
         "regione_codice_istat",
         "regione_denominazione",
         "tipologia"
+      ]
+    },
+    {
+      "slug": "sai_strutture_italia__mart_comuni",
+      "dataset": "sai_strutture_italia",
+      "table": "mart_comuni",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "codice_istat_comune"
       ]
     },
     {
