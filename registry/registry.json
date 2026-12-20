@@ -83,7 +83,7 @@
         "adm_accertato_accise__mart_trend_regioni"
       ],
       "last_run": {
-        "at": "2026-11-29T20:39:46.272652+00:00",
+        "at": "2026-12-20T16:18:22.777101+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -223,6 +223,11 @@
           "type": "DOUBLE",
           "role": "metric",
           "description": "Spesa convenzionata SSN (euro)"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
@@ -231,7 +236,7 @@
         "aifa_spesa_consumo__mart_trend_regione"
       ],
       "last_run": {
-        "at": "2026-11-29T22:15:59.886888+00:00",
+        "at": "2026-12-20T16:22:14.662740+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -305,7 +310,7 @@
         "ameco__mart_sintesi_paese"
       ],
       "last_run": {
-        "at": "2026-11-29T21:35:38.789051+00:00",
+        "at": "2026-12-20T16:22:39.335995+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -327,7 +332,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 23885
+        "2026": 24307
       },
       "columns": [
         {
@@ -381,7 +386,7 @@
         "anpr_mobilita_residenziale__mart_trend_mensile"
       ],
       "last_run": {
-        "at": "2026-11-29T20:55:19.821511+00:00",
+        "at": "2026-12-20T16:22:55.129097+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -438,7 +443,7 @@
         "art_taxi_ncc__mart_taxi_ncc_per_capite"
       ],
       "last_run": {
-        "at": "2026-11-26T12:26:51.403162+00:00",
+        "at": "2026-12-20T16:22:56.676896+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -1717,13 +1722,18 @@
           "type": "VARCHAR",
           "role": "dimension",
           "description": "Tipologia di ospiti accolti (UOMINI, NUCLEI FAMILIARI, ecc.)"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
         "centri_accoglienza_italia__centri_regione"
       ],
       "last_run": {
-        "at": "2026-11-29T20:57:12.003145+00:00",
+        "at": "2026-12-20T16:27:25.075712+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1989,7 +1999,7 @@
         "comuni_master__mart_comuni_master"
       ],
       "last_run": {
-        "at": "2026-11-26T12:39:46.071003+00:00",
+        "at": "2026-12-20T17:07:03.776346+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -2467,7 +2477,7 @@
         "farmacie__farmacie"
       ],
       "last_run": {
-        "at": "2026-11-26T10:09:46.193764+00:00",
+        "at": "2026-12-20T16:36:10.981636+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -2494,7 +2504,7 @@
         "2022": 10323,
         "2023": 8559,
         "2024": 6934,
-        "2025": 6764
+        "2025": 6970
       },
       "columns": [
         {
@@ -2743,6 +2753,11 @@
           "name": "project_id",
           "type": "VARCHAR",
           "role": "dimension"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
@@ -2753,7 +2768,7 @@
         "fts_eu_grants__mart_top_call"
       ],
       "last_run": {
-        "at": "2026-11-26T11:51:11.396178+00:00",
+        "at": "2026-12-20T16:40:00.523080+00:00",
         "year": 2020,
         "status": "SUCCESS"
       }
@@ -2847,7 +2862,7 @@
         "gse_cer_elenco__mart_cer_riepilogo"
       ],
       "last_run": {
-        "at": "2026-11-25T18:14:40.545904+00:00",
+        "at": "2026-12-20T16:40:44.222375+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -2983,6 +2998,11 @@
           "name": "gestione",
           "type": "VARCHAR",
           "role": "dimension"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
@@ -2992,7 +3012,7 @@
         "inail_malattie_professionali__mart_genere"
       ],
       "last_run": {
-        "at": "2026-11-29T20:47:58.773089+00:00",
+        "at": "2026-12-20T16:40:51.489805+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -3090,7 +3110,7 @@
         "inps_pensioni_trimestrale__mart_pensioni_regione_importo"
       ],
       "last_run": {
-        "at": "2026-12-16T13:26:52.910160+00:00",
+        "at": "2026-12-20T16:41:31.458156+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -3238,7 +3258,7 @@
         "istat_abitazioni_censimento__mart_affitto_2019"
       ],
       "last_run": {
-        "at": "2026-11-29T21:28:17.400654+00:00",
+        "at": "2026-12-20T16:42:47.101368+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -3396,7 +3416,7 @@
         "istat_asia_ul__mart_asia_ul_comuni"
       ],
       "last_run": {
-        "at": "2026-11-29T21:20:29.757294+00:00",
+        "at": "2026-12-20T16:43:58.042371+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -3693,7 +3713,7 @@
         "istat_elenco_comuni__mart_codici_catastali"
       ],
       "last_run": {
-        "at": "2026-11-26T12:40:26.434679+00:00",
+        "at": "2026-12-20T17:07:17.580503+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -3941,7 +3961,7 @@
         "istat_housing_crowding__mart_crowding_tenure_italy"
       ],
       "last_run": {
-        "at": "2026-11-29T22:25:39.956477+00:00",
+        "at": "2026-12-20T16:52:27.496866+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -4161,7 +4181,7 @@
         "istat_occupazione_provinciale__mart_occupazione_provinciale"
       ],
       "last_run": {
-        "at": "2026-11-29T20:40:07.872131+00:00",
+        "at": "2026-12-20T16:53:01.480053+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -4310,7 +4330,7 @@
         "istat_pendolarismo_od__mart_flussi_top"
       ],
       "last_run": {
-        "at": "2026-11-29T21:29:27.465500+00:00",
+        "at": "2026-12-20T16:55:40.192642+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -4467,7 +4487,7 @@
         "istat_pil_territoriale__pil_territoriale"
       ],
       "last_run": {
-        "at": "2026-11-29T22:23:39.258692+00:00",
+        "at": "2026-12-20T17:07:18.115795+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -4613,7 +4633,7 @@
         "istat_presidi_residenziali__mart_trend"
       ],
       "last_run": {
-        "at": "2026-11-25T18:52:27.156161+00:00",
+        "at": "2026-12-20T16:55:49.953816+00:00",
         "year": 2023,
         "status": "SUCCESS"
       }
@@ -4672,7 +4692,7 @@
         "istat_proiezioni_demografiche__mart_italia"
       ],
       "last_run": {
-        "at": "2026-11-29T21:36:00.956735+00:00",
+        "at": "2026-12-20T16:57:02.769778+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -5092,13 +5112,148 @@
         "start": 2022,
         "end": 2022
       },
+      "columns": [
+        {
+          "name": "anno",
+          "type": "INTEGER",
+          "role": "dimension",
+          "semantic_type": "year"
+        },
+        {
+          "name": "codice_regione",
+          "type": "VARCHAR",
+          "role": "dimension",
+          "semantic_type": "region_code"
+        },
+        {
+          "name": "cod_territorio",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "regione",
+          "type": "VARCHAR",
+          "role": "dimension",
+          "semantic_type": "region_code"
+        },
+        {
+          "name": "territorio_istat",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "pop_residente",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "medici_mmg",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "pediatri",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "personale_ospedaliero",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "medici_ospedalieri",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "infermieri",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "posti_letto_previsti",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "posti_letto_utilizzati",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "decessi_regionali",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "pop_media_30plus",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "tasso_grezzo_10000_30plus",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "medici_mmg_per_100k",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "pediatri_per_100k",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "medici_osp_per_100k",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "infermieri_per_100k",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "personale_osp_per_100k",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "posti_letto_previsti_per_100k",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "posti_letto_utilizzati_per_100k",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "decessi_30plus_per_100k_pop_totale",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "join_c_ok",
+          "type": "BOOLEAN",
+          "role": "dimension"
+        },
+        {
+          "name": "join_d_ok",
+          "type": "BOOLEAN",
+          "role": "dimension"
+        }
+      ],
       "mart_refs": [
         "malasanita_compose__mart_compose_regioni_v1",
         "malasanita_compose__mart_compose_regioni_v2",
         "malasanita_compose__mart_compose_regioni_v3"
       ],
       "last_run": {
-        "at": "2026-11-29T21:32:05.568749+00:00",
+        "at": "2026-12-20T17:07:10.747076+00:00",
         "year": 2022,
         "status": "SUCCESS"
       }
@@ -5154,7 +5309,7 @@
         "mase_consumi_petroliferi__mart_stagionalita"
       ],
       "last_run": {
-        "at": "2026-11-29T21:36:26.068881+00:00",
+        "at": "2026-12-20T16:57:28.550284+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -5217,7 +5372,7 @@
         "mase_gas_consumi__mart_trend_provincia"
       ],
       "last_run": {
-        "at": "2026-11-29T21:37:03.466567+00:00",
+        "at": "2026-12-20T16:57:52.837311+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -5278,7 +5433,7 @@
         "mase_gas_import__mart_concentrazione"
       ],
       "last_run": {
-        "at": "2026-11-29T21:37:40.111512+00:00",
+        "at": "2026-12-20T16:58:13.032807+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -5302,7 +5457,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 2290
+        "2026": 2298
       },
       "columns": [
         {
@@ -5362,7 +5517,7 @@
         "mase_prezzi_carburanti_mensili__mart_mensile_prodotto"
       ],
       "last_run": {
-        "at": "2026-11-29T20:47:42.391125+00:00",
+        "at": "2026-12-20T16:58:32.754122+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -5385,7 +5540,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 6944
+        "2026": 6960
       },
       "columns": [
         {
@@ -5439,7 +5594,7 @@
         "mase_prezzi_carburanti_settimanali__mart_tagli_accisa"
       ],
       "last_run": {
-        "at": "2026-12-01T17:49:17.482876+00:00",
+        "at": "2026-12-20T16:58:38.342617+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -5519,6 +5674,11 @@
           "name": "valore",
           "type": "DOUBLE",
           "role": "metric"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
@@ -5526,7 +5686,7 @@
         "minlavoro_agevolazioni__mart_agevolazioni_anno"
       ],
       "last_run": {
-        "at": "2026-11-29T20:48:33.500257+00:00",
+        "at": "2026-12-20T16:58:41.441977+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -5642,6 +5802,11 @@
           "name": "valore",
           "type": "DOUBLE",
           "role": "metric"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
@@ -5651,7 +5816,7 @@
         "minlavoro_flussi__mart_gap_genere"
       ],
       "last_run": {
-        "at": "2026-11-29T20:49:40.259888+00:00",
+        "at": "2026-12-20T16:59:14.878325+00:00",
         "year": 2023,
         "status": "SUCCESS"
       }
@@ -6198,7 +6363,7 @@
         "mortalita_istat_evitabile__mart_regioni_v3"
       ],
       "last_run": {
-        "at": "2026-11-29T21:28:07.196953+00:00",
+        "at": "2026-12-20T17:01:35.124765+00:00",
         "year": 2022,
         "status": "SUCCESS"
       }
@@ -6458,7 +6623,7 @@
         "pensioni_pa_dag__mart_territori_dicembre"
       ],
       "last_run": {
-        "at": "2026-12-02T22:52:48.508865+00:00",
+        "at": "2026-12-20T17:02:24.821589+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -6579,7 +6744,7 @@
         "personale_ssn__mart_personale_ssn_serie"
       ],
       "last_run": {
-        "at": "2026-11-29T21:04:03.317275+00:00",
+        "at": "2026-12-20T17:02:29.175776+00:00",
         "year": 2021,
         "status": "SUCCESS"
       }
@@ -6753,7 +6918,7 @@
         "popolazione_istat_comunale_2019_2025__popolazione_indicatori"
       ],
       "last_run": {
-        "at": "2026-11-29T22:29:47.565596+00:00",
+        "at": "2026-12-20T17:09:45.104736+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -6929,7 +7094,7 @@
         "posti_letto_stabilimento__mart_regioni_disciplina"
       ],
       "last_run": {
-        "at": "2026-11-29T22:43:17.393788+00:00",
+        "at": "2026-12-20T17:03:28.606760+00:00",
         "year": 2023,
         "status": "SUCCESS"
       }
@@ -7114,7 +7279,7 @@
         "reparti_ricovero__mart_regioni_disciplina"
       ],
       "last_run": {
-        "at": "2026-11-29T22:43:33.662095+00:00",
+        "at": "2026-12-20T17:03:41.139214+00:00",
         "year": 2022,
         "status": "SUCCESS"
       }
@@ -7269,13 +7434,18 @@
           "type": "BIGINT",
           "role": "metric",
           "description": "Popolazione residente della regione"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
         "sai_progetti_italia__progetti_regione"
       ],
       "last_run": {
-        "at": "2026-11-29T21:03:53.918830+00:00",
+        "at": "2026-12-20T17:03:48.555353+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -7466,7 +7636,7 @@
         "sai_strutture_italia__strutture_regione"
       ],
       "last_run": {
-        "at": "2026-11-29T21:03:58.894537+00:00",
+        "at": "2026-12-20T17:03:51.421152+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -7519,7 +7689,7 @@
         "sbarchi_migranti_italia__mart_sbarchi_mensili"
       ],
       "last_run": {
-        "at": "2026-11-29T21:04:02.722028+00:00",
+        "at": "2026-12-20T17:03:54.752775+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -7780,7 +7950,7 @@
         "strutture_asl__mart_regioni"
       ],
       "last_run": {
-        "at": "2026-11-29T21:29:58.039507+00:00",
+        "at": "2026-12-20T17:03:59.195804+00:00",
         "year": 2022,
         "status": "SUCCESS"
       }
@@ -7971,7 +8141,7 @@
         "strutture_ricovero_asl__mart_regioni"
       ],
       "last_run": {
-        "at": "2026-11-29T21:31:02.026008+00:00",
+        "at": "2026-12-20T17:04:06.888030+00:00",
         "year": 2022,
         "status": "SUCCESS"
       }
@@ -8383,13 +8553,18 @@
           "type": "BOOLEAN",
           "role": "dimension",
           "description": "Appalto ricorrente"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
         "ted_contract_notices__mart_bandi_ue_italia"
       ],
       "last_run": {
-        "at": "2026-11-29T22:09:43.924988+00:00",
+        "at": "2026-12-20T17:06:19.691688+00:00",
         "year": 2020,
         "status": "SUCCESS"
       }
