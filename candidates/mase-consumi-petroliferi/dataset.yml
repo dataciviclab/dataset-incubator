@@ -17,6 +17,8 @@ raw:
   sources:
     - name: "mase_consumi_petroliferi_cmis"
       type: script
+      purpose: "format_parse"
+      reason: "serie 2002-2025 in XLS/XLSX CMIS con layout a due semestri e anno nel titolo"
       args:
         command: "python preprocess.py raw_input.csv"
         output: "raw_input.csv"

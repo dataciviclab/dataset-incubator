@@ -22,6 +22,8 @@ raw:
   sources:
     - name: "minlavoro_odata_flussi"
       type: "script"
+      purpose: "api_harvest"
+      reason: "tabelle OData MinLavoro eterogenee (77) normalizzate in un CSV long con fallback locale"
       args:
         command: "python3 extract.py raw.csv"
         output: "raw.csv"

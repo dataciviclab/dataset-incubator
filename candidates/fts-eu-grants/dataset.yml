@@ -15,6 +15,8 @@ raw:
   sources:
     - name: "fts_script"
       type: "script"
+      purpose: "format_parse"
+      reason: "XLSX FTS annuale con schema variabile: normalizzazione colonne per nome e header stabile"
       args:
         command: "python scripts/convert_xlsx_to_csv.py --year {year} --output fts_{year}.csv"
         output: "fts_{year}.csv"

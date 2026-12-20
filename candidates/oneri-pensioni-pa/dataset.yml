@@ -17,6 +17,8 @@ raw:
   sources:
     - name: "dag_oneri_dicembre"
       type: "script"
+      purpose: "api_harvest"
+      reason: "DAG MEF senza URL statici: POST form-encoded mensile per anno"
       args:
         command: "python scripts/download_dag_oneri.py --year {year} --output dag_oneri_{year}.csv"
         output: "dag_oneri_{year}.csv"

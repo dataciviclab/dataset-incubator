@@ -22,6 +22,8 @@ raw:
   sources:
     - name: "minlavoro_odata_agevolazioni"
       type: "script"
+      purpose: "api_harvest"
+      reason: "tabelle OData MinLavoro eterogenee (6) normalizzate in un CSV long"
       args:
         command: "python3 extract.py raw.csv"
         output: "raw.csv"
