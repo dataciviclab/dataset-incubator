@@ -2211,7 +2211,7 @@
         "end": 2027
       },
       "partitions": {
-        "2026": 965
+        "2026": 1064
       },
       "columns": [
         {
@@ -2310,7 +2310,7 @@
         "eu_call_open__mart_per_programma"
       ],
       "last_run": {
-        "at": "2026-11-26T11:47:50.624080+00:00",
+        "at": "2026-12-20T22:56:58.419402+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -2769,7 +2769,7 @@
         "fts_eu_grants__mart_top_call"
       ],
       "last_run": {
-        "at": "2026-12-20T16:40:00.523080+00:00",
+        "at": "2026-12-20T23:01:05.515419+00:00",
         "year": 2020,
         "status": "SUCCESS"
       }
@@ -3179,7 +3179,7 @@
         "ispra_emissioni_ghg__mart_trend_settori"
       ],
       "last_run": {
-        "at": "2026-11-29T22:16:16.017628+00:00",
+        "at": "2026-12-20T23:01:45.482321+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -3417,7 +3417,7 @@
         "istat_asia_ul__mart_asia_ul_comuni"
       ],
       "last_run": {
-        "at": "2026-12-20T16:43:58.042371+00:00",
+        "at": "2026-12-20T23:01:47.676549+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -4693,7 +4693,7 @@
         "istat_proiezioni_demografiche__mart_italia"
       ],
       "last_run": {
-        "at": "2026-12-20T16:57:02.769778+00:00",
+        "at": "2026-12-20T23:10:42.851822+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -5310,7 +5310,7 @@
         "mase_consumi_petroliferi__mart_stagionalita"
       ],
       "last_run": {
-        "at": "2026-12-20T22:10:16.586432+00:00",
+        "at": "2026-12-20T23:11:06.397697+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -5373,7 +5373,7 @@
         "mase_gas_consumi__mart_trend_provincia"
       ],
       "last_run": {
-        "at": "2026-12-20T16:57:52.837311+00:00",
+        "at": "2026-12-20T23:11:37.919825+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -5434,7 +5434,7 @@
         "mase_gas_import__mart_concentrazione"
       ],
       "last_run": {
-        "at": "2026-12-20T16:58:13.032807+00:00",
+        "at": "2026-12-20T23:12:05.402651+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -5687,7 +5687,7 @@
         "minlavoro_agevolazioni__mart_agevolazioni_anno"
       ],
       "last_run": {
-        "at": "2026-12-20T16:58:41.441977+00:00",
+        "at": "2026-12-20T23:12:26.189285+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -5817,7 +5817,7 @@
         "minlavoro_flussi__mart_gap_genere"
       ],
       "last_run": {
-        "at": "2026-12-20T16:59:14.878325+00:00",
+        "at": "2026-12-20T23:13:12.507888+00:00",
         "year": 2023,
         "status": "SUCCESS"
       }
@@ -6473,7 +6473,7 @@
         "oneri_pensioni_pa__mart_oneri_per_rts"
       ],
       "last_run": {
-        "at": "2026-11-26T14:01:40.516825+00:00",
+        "at": "2026-12-20T23:15:09.424928+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -6624,7 +6624,7 @@
         "pensioni_pa_dag__mart_territori_dicembre"
       ],
       "last_run": {
-        "at": "2026-12-20T17:02:24.821589+00:00",
+        "at": "2026-12-20T23:16:14.846618+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -6745,7 +6745,7 @@
         "personale_ssn__mart_personale_ssn_serie"
       ],
       "last_run": {
-        "at": "2026-12-20T17:02:29.175776+00:00",
+        "at": "2026-12-20T23:16:21.840792+00:00",
         "year": 2021,
         "status": "SUCCESS"
       }
