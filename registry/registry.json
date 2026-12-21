@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "dataset-incubator",
   "source_repo": "dataciviclab/dataset-incubator",
-  "updated_at": "2026-12-20",
+  "updated_at": "2026-12-21",
   "gcs": {
     "clean": "year"
   },
@@ -3339,7 +3339,7 @@
         "istat_asia_imprese_addetti__mart_asia_imprese_anno"
       ],
       "last_run": {
-        "at": "2026-11-29T20:54:42.948592+00:00",
+        "at": "2026-12-21T15:16:24.889504+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -3782,7 +3782,7 @@
         "istat_gini_regionale__mart_gini_regionale"
       ],
       "last_run": {
-        "at": "2026-11-29T22:26:57.686001+00:00",
+        "at": "2026-12-21T15:16:35.424194+00:00",
         "year": 2023,
         "status": "SUCCESS"
       }
@@ -4035,7 +4035,7 @@
         "istat_ipab_aree__ipab_aree"
       ],
       "last_run": {
-        "at": "2026-11-29T22:26:55.131437+00:00",
+        "at": "2026-12-21T15:16:38.138009+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -4097,7 +4097,7 @@
         "istat_migrazioni__mart_migrazioni_serie"
       ],
       "last_run": {
-        "at": "2026-11-26T12:26:51.730155+00:00",
+        "at": "2026-12-21T15:16:40.018056+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -4278,7 +4278,7 @@
         "istat_ospiti_presidi__mart_trend"
       ],
       "last_run": {
-        "at": "2026-11-26T11:53:54.164294+00:00",
+        "at": "2026-12-21T15:16:42.987111+00:00",
         "year": 2023,
         "status": "SUCCESS"
       }
@@ -4403,7 +4403,7 @@
         "istat_permessi__mart_permessi_serie"
       ],
       "last_run": {
-        "at": "2026-11-26T12:26:54.819670+00:00",
+        "at": "2026-12-21T15:16:49.518734+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -4790,7 +4790,7 @@
         "istat_sbs_imprese__mart_sbs_distribuzione"
       ],
       "last_run": {
-        "at": "2026-11-29T20:55:44.343583+00:00",
+        "at": "2026-12-21T15:18:04.628760+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -4862,7 +4862,7 @@
         "istat_stranieri_residenti__mart_stranieri_residenti_serie"
       ],
       "last_run": {
-        "at": "2026-11-26T12:29:07.556299+00:00",
+        "at": "2026-12-21T15:18:43.330017+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -4934,13 +4934,18 @@
           "name": "valore",
           "type": "DOUBLE",
           "role": "metric"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
         "istat_trasporto_ferroviario__mart_ferrovia_intermodale"
       ],
       "last_run": {
-        "at": "2026-11-26T12:37:21.531587+00:00",
+        "at": "2026-12-21T15:25:59.929816+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -5013,7 +5018,7 @@
         "istat_trasporto_merci_strada__mart_merci_per_direttrice"
       ],
       "last_run": {
-        "at": "2026-11-26T12:37:28.793292+00:00",
+        "at": "2026-12-21T15:26:03.508830+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -5093,7 +5098,7 @@
         "istat_va_branca__mart_va_branca_share"
       ],
       "last_run": {
-        "at": "2026-11-29T20:54:55.257515+00:00",
+        "at": "2026-12-21T15:27:05.052432+00:00",
         "year": 2023,
         "status": "SUCCESS"
       }
