@@ -2778,7 +2778,7 @@
       "slug": "gse_cer_elenco",
       "name": "Gse Cer Elenco",
       "description": "Comunità energetiche rinnovabili (CER) italiane (GSE): denominazione, potenza, impianti, utenze, comune e regione, snapshot 2025.",
-      "source_id": "gse_opendata",
+      "source_id": "gse",
       "tags": [
         "energia",
         "cer",
