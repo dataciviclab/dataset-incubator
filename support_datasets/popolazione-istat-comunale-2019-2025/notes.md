@@ -25,7 +25,6 @@ Tutti e 7 gli anni: raw ✅ clean ✅ mart ✅
 - `popolazione_by_regione`: aggregazione regionale con densità (JOIN comuni-master per codice + denominazione)
 - `popolazione_by_provincia`: aggregazione provinciale con densità (JOIN comuni-master per codice + denominazione)
 - `popolazione_indicatori`: indicatori demografici per comune (indice vecchiaia, rapporto dipendenza, % under_18, % over_65, % over_75)
-- `h_fascia` (hierarchy): 1 riga per comune per fascia d'età, 17 metriche — generato automaticamente dal toolkit
 
 ## Cautele
 
