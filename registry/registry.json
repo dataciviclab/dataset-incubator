@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "dataset-incubator",
   "source_repo": "dataciviclab/dataset-incubator",
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-26",
   "gcs": {
     "clean": "year"
   },
@@ -6924,7 +6924,7 @@
         "popolazione_istat_comunale_2019_2025__popolazione_indicatori"
       ],
       "last_run": {
-        "at": "2026-12-20T17:09:45.104736+00:00",
+        "at": "2026-12-26T11:33:40.166485+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
