@@ -4,7 +4,7 @@ schema_version: 1
 
 dataset:
   name: "ispra_emissioni_ghg"
-  source_id: "ispra"
+  source_id: "ispra_indicatori"
   tags: [ambiente, ispra, emissioni, ghg]
   category: ambiente
   description: "Emissioni di gas serra da processi energetici per settore economico (1990-2024). ISPRA, Indicatori ambientali."
