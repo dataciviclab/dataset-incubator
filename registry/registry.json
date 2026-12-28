@@ -3120,7 +3120,7 @@
       "slug": "ispra_emissioni_ghg",
       "name": "ISPRA — Emissioni GHG da processi energetici per settore (1990-2024)",
       "description": "Emissioni di gas serra da processi energetici in Italia, per settore economico (industrie energetiche, manifatturiere, residenziale, trasporti). Fonte ISPRA Inventario Nazionale UNFCCC/EEA. Mt CO₂ equivalente.",
-      "source_id": "ispra",
+      "source_id": "ispra_indicatori",
       "tags": [
         "ambiente",
         "ispra",
