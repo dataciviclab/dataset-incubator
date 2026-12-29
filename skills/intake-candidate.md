@@ -135,7 +135,7 @@ reale o un check da allineare al perimetro.
 Se la pipeline fallisce → diagnostica rapida:
 
 ```bash
-toolkit inspect config -c candidates/{slug}/dataset.yml -l raw -m profile --json
+toolkit inspect config -c candidates/{slug}/dataset.yml -l raw -m profile --regenerate-profile --json
 toolkit inspect config -c candidates/{slug}/dataset.yml -l clean -m schema --json
 toolkit inspect config -c candidates/{slug}/dataset.yml --diff --json          → drift colonne tra anni
 toolkit inspect runs -c candidates/{slug}/dataset.yml --json                   → run falliti

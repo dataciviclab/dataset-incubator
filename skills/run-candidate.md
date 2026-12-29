@@ -76,7 +76,7 @@ da allineare al perimetro del dataset?
 ### 4. Diagnostica (se fallisce o il verdict non torna)
 
 ```bash
-toolkit inspect config -c candidates/{slug}/dataset.yml -l raw -m profile --json
+toolkit inspect config -c candidates/{slug}/dataset.yml -l raw -m profile --regenerate-profile --json
 toolkit inspect config -c candidates/{slug}/dataset.yml -l clean -m schema --json
 toolkit inspect config -c candidates/{slug}/dataset.yml --diff --json          → drift colonne tra anni
 toolkit inspect runs -c candidates/{slug}/dataset.yml --json                   → run e pattern di fallimento
