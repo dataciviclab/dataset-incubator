@@ -47,11 +47,15 @@ mart:
     # Serie storica long: anno x settore con quota % sul totale nazionale
     - name: "mart_settori_anno"
       sql: "sql/mart_settori_anno.sql"
+    # Serie storica del totale nazionale: anno -> emissioni totali
+    - name: "mart_serie_totale"
+      sql: "sql/mart_serie_totale.sql"
     # Trend per settore: delta 1990->ultimo anno, CAGR, picco, benchmark
     - name: "mart_trend_settori"
       sql: "sql/mart_trend_settori.sql"
   required_tables:
     - "mart_settori_anno"
+    - "mart_serie_totale"
     - "mart_trend_settori"
   validate:
     table_rules:
@@ -59,9 +63,15 @@ mart:
         required_columns: [anno, settore, emissioni_mt, quota_pct]
         primary_key: [anno, settore]
         min_rows: 100
+      mart_serie_totale:
+        required_columns: [anno, emissioni_mt]
+        primary_key: [anno]
+        not_null: [anno, emissioni_mt]
+        min_rows: 30
       mart_trend_settori:
-        required_columns: [settore, emissioni_1990, emissioni_ultimo, delta_pct, cagr_annuale]
+        required_columns: [settore, livello, anno_primo, anno_ultimo, emissioni_1990, emissioni_ultimo, delta_assoluto_mt, delta_pct, cagr_annuale, emissioni_picco, anno_picco, emissioni_minimo, anno_minimo]
         primary_key: [settore]
+        not_null: [settore, livello]
         min_rows: 5
 
 validation:

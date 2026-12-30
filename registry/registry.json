@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "dataset-incubator",
   "source_repo": "dataciviclab/dataset-incubator",
-  "updated_at": "2026-12-26",
+  "updated_at": "2026-12-30",
   "gcs": {
     "clean": "year"
   },
@@ -3176,12 +3176,21 @@
       ],
       "mart_refs": [
         "ispra_emissioni_ghg__mart_settori_anno",
+        "ispra_emissioni_ghg__mart_serie_totale",
         "ispra_emissioni_ghg__mart_trend_settori"
       ],
       "last_run": {
-        "at": "2026-12-20T23:01:45.482321+00:00",
+        "at": "2026-12-30T17:19:49.843358+00:00",
         "year": 2024,
         "status": "SUCCESS"
+      },
+      "last_pipeline_run": {
+        "pipeline_run_id": "20261230T171949Z_880bc2c3",
+        "at": "2026-12-30T17:19:49.750214+00:00",
+        "status": "SUCCESS",
+        "years": [
+          2024
+        ]
       }
     },
     {
@@ -9012,6 +9021,16 @@
         "sesso",
         "classe_eta",
         "classe_importo"
+      ]
+    },
+    {
+      "slug": "ispra_emissioni_ghg__mart_serie_totale",
+      "dataset": "ispra_emissioni_ghg",
+      "table": "mart_serie_totale",
+      "layout": "year",
+      "year": 2024,
+      "primary_key": [
+        "anno"
       ]
     },
     {

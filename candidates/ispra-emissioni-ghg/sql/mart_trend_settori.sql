@@ -6,6 +6,10 @@
 -- picco 2005 (D2), -47% industrie energetiche (D3), trasporti in crescita
 -- (D4), residenziale stabile (D7), manifatturiero -45% (D8).
 --
+-- `livello` distingue 'settore' da 'totale': senza filtro i blocchi che
+-- ordinano per delta mescolano i settori con il totale.
+-- `emissioni_1990` è il valore all'`anno_primo` (non un anno cablato).
+--
 -- PK: (settore)
 
 WITH settori AS (
@@ -35,6 +39,7 @@ con_finestre AS (
 )
 SELECT
     settore,
+    CASE WHEN settore = 'totale' THEN 'totale' ELSE 'settore' END AS livello,
     MIN(anno_primo) AS anno_primo,
     MAX(anno_ultimo) AS anno_ultimo,
     ROUND(SUM(CASE WHEN anno = anno_primo THEN emissioni_mt END), 1) AS emissioni_1990,

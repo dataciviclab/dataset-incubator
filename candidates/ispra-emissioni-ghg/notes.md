@@ -39,6 +39,19 @@ Lo script `preprocess.py`:
 Per aggiornare i dati: `python preprocess.py raw_input.csv`
 A ogni nuovo rilascio va aggiornato `RELEASE_URL` in `preprocess.py`.
 
+## Mart (aggiornato 2026-12-30)
+
+- `mart_settori_anno` — long `anno × settore` (4 settori), `emissioni_mt`, `quota_pct`
+  sul totale nazionale. Non contiene la riga `totale` (per `series_by`/`composition`).
+- `mart_serie_totale` — serie del totale nazionale: `anno`, `emissioni_mt` (somma dei
+  4 settori). Per KPI/serie del totale senza sommare i settori.
+- `mart_trend_settori` — `growth` per `settore` (4 settori + `totale`): `livello`
+  (`settore`/`totale`) distingue le righe; `anno_primo`/`anno_ultimo`,
+  `emissioni_1990`/`emissioni_ultimo` (valori agli anni primo/ultimo; il nome
+  `emissioni_1990` resta per compatibilità), `delta_assoluto_mt`, `delta_pct`,
+  `cagr_annuale`, picco/minimo con anno. Nome storico `trend` = forma `growth`
+  (mart-design §3): non è una serie per anno.
+
 ## Analitico
 
 Trend chiave 1990→2024:
