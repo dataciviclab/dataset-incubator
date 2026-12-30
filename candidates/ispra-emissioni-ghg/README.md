@@ -37,7 +37,7 @@ Come si sono evolute le emissioni di gas serra da processi energetici in Italia 
 
 ## Criterio di promozione
 
-- Run full passato (RAW→CLEAN→MART), readiness 5/5
+- Run full passato (RAW→CLEAN→MART), readiness 8/8
 - 35 anni, 6 colonne, dati coerenti col trend atteso
 
 ## Limitazioni note
