@@ -37,7 +37,7 @@ Come si sono evolute le emissioni di gas serra da processi energetici in Italia 
 
 ## Criterio di promozione
 
-- Run full passato (RAW→CLEAN→MART), readiness 5/5
+- Run full passato (RAW→CLEAN→MART), readiness 8/8
 - 35 anni, 6 colonne, dati coerenti col trend atteso
 
 ## Limitazioni note
@@ -53,7 +53,7 @@ Come si sono evolute le emissioni di gas serra da processi energetici in Italia 
 
 - ✅ Run full passato (RAW→CLEAN→MART)
 - ✅ 35 righe, 6 colonne (1990-2024)
-- ✅ Mart: 145 righe (140 settori×anno + 5 trend)
+- ✅ Mart: 180 righe (140 settori×anno + 35 totale anno + 5 trend)
 - ⏳ Da pubblicare su explorer
 
 ## Prossimo passo
