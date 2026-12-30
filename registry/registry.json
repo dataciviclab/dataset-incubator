@@ -3180,17 +3180,9 @@
         "ispra_emissioni_ghg__mart_trend_settori"
       ],
       "last_run": {
-        "at": "2026-12-30T17:19:49.843358+00:00",
+        "at": "2026-12-30T17:33:11.725366+00:00",
         "year": 2024,
         "status": "SUCCESS"
-      },
-      "last_pipeline_run": {
-        "pipeline_run_id": "20261230T171949Z_880bc2c3",
-        "at": "2026-12-30T17:19:49.750214+00:00",
-        "status": "SUCCESS",
-        "years": [
-          2024
-        ]
       }
     },
     {
